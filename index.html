@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+<title>MUHAMMAD ROMA</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="wow.css" />
+<link rel="stylesheet" href="fix.css" />
+<link rel="stylesheet" href="fix.css" />
+<link rel="stylesheet" href="idcard.css" />
+<link rel="stylesheet" href="preloader.css" />
+<link rel="stylesheet" href="wow.css" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body class="dark">
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<canvas id="matrix"></canvas>
+<div class="scanlines"></div>
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <canvas id="matrixPreloader"></canvas>
+
+  <div class="hacker-terminal">
+    <div class="hacker-head">
+      <span class="hacker-dot red"></span>
+      <span class="hacker-dot yellow"></span>
+      <span class="hacker-dot green"></span>
+      <span class="hacker-title">root@roma:~#</span>
+    </div>
+
+    <div class="hacker-body">
+      <p class="hacker-line" data-delay="300">$ <span class="hacker-cmd">./init.sh</span></p>
+      <p class="hacker-line" data-delay="800"><span class="hacker-ok">[OK]</span> booting...</p>
+      <p class="hacker-line" data-delay="1300">$ <span class="hacker-cmd">nc -zv 127.0.0.1 443</span></p>
+      <p class="hacker-line" data-delay="1800"><span class="hacker-ok">[OK]</span> connected</p>
+      <p class="hacker-line" data-delay="2300">$ <span class="hacker-cmd">load --profile</span></p>
+      <p class="hacker-line" data-delay="2800"><span class="hacker-ok">[OK]</span> data loaded</p>
+      <p class="hacker-line" data-delay="3300">$ <span class="hacker-cmd">decrypt -v</span></p>
+      <p class="hacker-line" data-delay="3800"><span class="hacker-ok">[OK]</span> 1024 records</p>
+      <p class="hacker-line hacker-final" data-delay="4300">> <span class="hacker-cmd">ACCESS GRANTED</span><span class="hacker-blink">_</span></p>
+    </div>
+
+    <div class="hacker-progress">
+      <div class="hacker-progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="hacker-logo">
+    <span>[</span>MUHAMMAD<span>.</span>ROMA<span>]</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo">
+      <span class="bracket">[</span>DEVELOPER<span class="bracket">]</span>
+    </a>
+    <nav id="navMenu">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#skills">ENV</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a href="login.html" class="icon-btn" title="Login">
+        <i class="fa-solid fa-fingerprint"></i>
+      </a>
+      <button class="icon-btn menu-btn" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-scan"></div>
+
+  <div class="container hero-wrap">
+    <div class="hero-text reveal">
+
+      <div class="status-line">
+        <span class="live-dot"></span>
+        <span>STATUS: ONLINE</span>
+      </div>
+
+      <p class="greet">&gt; whoami</p>
+
+      <h1 class="glitch" data-text="MUHAMMAD ROMA">MUHAMMAD ROMA</h1>
+
+      <div class="idcard-scene">
+        <div class="hud-portrait">
+          <span class="hud-corner tl"></span>
+          <span class="hud-corner tr"></span>
+          <span class="hud-corner bl"></span>
+          <span class="hud-corner br"></span>
+
+          <div class="hud-ring r1"></div>
+          <div class="hud-ring r2"></div>
+          <div class="hud-ring r3"></div>
+
+          <div class="hud-avatar">
+            <img src="assets/profile.jpg" alt="Muhammad Roma"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Roma&size=400&background=05070d&color=00fff0&bold=true'">
+            <div class="hud-scanline"></div>
+            <div class="hud-crosshair"></div>
+          </div>
+
+          <div class="hud-orbit">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+
+        <div class="hud-data">
+          <div class="hud-data-item">
+            <span>NAME</span>
+            <b>ROMA</b>
+          </div>
+          <div class="hud-data-item">
+            <span>ROLE</span>
+            <b>WEB DEV</b>
+          </div>
+          <div class="hud-data-item">
+            <span>STATUS</span>
+            <b class="ok">ONLINE</b>
+          </div>
+        </div>
+      </div>
+
+<h2 class="role-line">
+  <span class="prompt">&lt;/&gt;</span>
+  <span id="typed" class="typed"></span>
+  <span class="caret">▊</span>
+</h2>
+      <p class="desc">
+        <span class="c-prompt">$</span> cat profile.txt<br>
+        Web dev · Tools · User · Indonesia
+      </p>
+
+      <div class="hero-btn">
+        <a href="#projects" class="btn primary">
+          <i class="fa-solid fa-terminal"></i> PROJECTS
+          <span class="btn-shine"></span>
+        </a>
+        <a href="#contact" class="btn outline">
+          <i class="fa-solid fa-paper-plane"></i> CONTACT
+        </a>
+      </div>
+
+      <div class="socials">
+        <a href="https://wa.me/6283893897346" target="_blank" data-tip="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://instagram.com/syfz.zama._" target="_blank" data-tip="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://tiktok.com/@syfz.zama_" target="_blank" data-tip="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" data-tip="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" data-tip="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="bar"><span></span></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>◆ WEB DEV</span><span>◆ TOOLS</span><span>◆ AUTOMATION</span>
+    <span>◆ SECURITY</span><span>◆ LINUX</span><span>◆ OPEN SOURCE</span>
+    <span>◆ WEB DEV</span><span>◆ TOOLS</span><span>◆ AUTOMATION</span>
+    <span>◆ SECURITY</span><span>◆ LINUX</span><span>◆ OPEN SOURCE</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">01</span>
+      <div>
+        <p class="section-tag">// ABOUT</p>
+        <h2 class="section-title">Profile</h2>
+      </div>
+    </div>
+
+    <div class="about-wrap">
+      <div class="terminal reveal">
+        <div class="terminal-head">
+          <span class="tdot red"></span><span class="tdot yellow"></span><span class="tdot green"></span>
+          <span class="t-title">~/whoami</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="c-prompt">$</span> <span class="c-cmd">whoami</span></p>
+          <p class="c-out">Muhammad Roma — 21 — ID</p>
+          <p><span class="c-prompt">$</span> <span class="c-cmd">cat stack.txt</span></p>
+          <p class="c-out">HTML · CSS · JS · Node · Python</p>
+          <p><span class="c-prompt">$</span> <span class="c-cmd">cat focus.txt</span></p>
+          <p class="c-out">Web · Tools · Automation · Security</p>
+          <p><span class="c-prompt">$</span> <span class="c-cmd">cat status.txt</span></p>
+          <p class="c-out">Open for work</p>
+          <p class="c-blink"><span class="c-prompt">$</span> <span class="caret">▊</span></p>
+        </div>
+      </div>
+
+      <div class="info-grid reveal">
+        <div class="info-card">
+          <i class="fa-solid fa-user"></i>
+          <div><span>NAME</span><b>Muhammad Roma</b></div>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-cake-candles"></i>
+          <div><span>AGE</span><b>21</b></div>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><span>LOC</span><b>Indonesia</b></div>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-circle-check"></i>
+          <div><span>STATUS</span><b class="green">Open</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><h3 data-count="16">0</h3><p>PROJECTS</p></div>
+      <div class="stat"><h3 data-count="9">0</h3><p>CLIENTS</p></div>
+      <div class="stat"><h3 data-count="3">0</h3><p>YEARS</p></div>
+      <div class="stat"><h3 data-count="5">0</h3><p>TOOLS</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section bg-alt" id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">02</span>
+      <div>
+        <p class="section-tag">// ENV</p>
+        <h2 class="section-title">Languages &amp; Tools</h2>
+      </div>
+    </div>
+
+    <div class="skills-wrap">
+      <div class="skills-bars reveal">
+        <div class="skill-bar">
+          <div class="bar-head"><span>HTML / CSS</span><span class="pct">95%</span></div>
+          <div class="bar"><div class="bar-fill" data-w="95"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="bar-head"><span>JavaScript</span><span class="pct">88%</span></div>
+          <div class="bar"><div class="bar-fill" data-w="88"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="bar-head"><span>Node.js</span><span class="pct">82%</span></div>
+          <div class="bar"><div class="bar-fill" data-w="82"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="bar-head"><span>UI / UX</span><span class="pct">90%</span></div>
+          <div class="bar"><div class="bar-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="bar-head"><span>Python</span><span class="pct">78%</span></div>
+          <div class="bar"><div class="bar-fill" data-w="78"></div></div>
+        </div>
+      </div>
+
+      <div class="skills-cards reveal">
+        <div class="skill-card"><i class="fa-brands fa-html5"></i><p>HTML</p></div>
+        <div class="skill-card"><i class="fa-brands fa-css3-alt"></i><p>CSS</p></div>
+        <div class="skill-card"><i class="fa-brands fa-js"></i><p>JavaScript</p></div>
+        <div class="skill-card"><i class="fa-brands fa-python"></i><p>Python</p></div>
+        <div class="skill-card"><i class="fa-brands fa-node-js"></i><p>Node.js</p></div>
+        <div class="skill-card">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="#00fff0">
+            <path d="M1.81 10.55c-.07 0-.09-.03-.06-.1l.42-.55c.04-.06.1-.1.17-.1h6.99c.07 0 .09.04.06.1l-.34.54c-.03.06-.1.1-.16.1zM1.42 13c-.07 0-.09-.03-.06-.1l.42-.55c.04-.06.1-.1.17-.1h7.95c.07 0 .1.05.08.11l-.16.5c-.02.07-.08.11-.15.11zM5.55 15.45c-.07 0-.09-.04-.06-.1l.28-.5c.04-.06.1-.1.17-.1h3.63c.07 0 .11.05.11.11l-.05.49c0 .07-.06.12-.12.12zM18.06 10.09c-1.14.29-1.92.5-3.04.79-.27.07-.29.08-.53-.18-.27-.31-.48-.51-.86-.69-1.15-.57-2.26-.4-3.3.27-1.24.81-1.87 2-1.86 3.48.01 1.47 1.03 2.68 2.48 2.88 1.25.17 2.29-.27 3.12-1.2.16-.19.31-.4.49-.64h-3.54c-.38 0-.47-.23-.34-.53.23-.55.66-1.47.91-1.93.05-.1.17-.28.41-.28h6.67c-.04.5-.04 1-.12 1.5-.22 1.32-.76 2.53-1.63 3.55-1.43 1.68-3.3 2.72-5.51 3-1.82.23-3.51-.11-5.05-1.2-1.42-1.01-2.24-2.36-2.45-4.1-.25-2.05.36-3.9 1.58-5.52 1.32-1.75 3.08-2.85 5.25-3.25 1.78-.33 3.47-.11 4.99.93 1 .67 1.7 1.59 2.17 2.7.11.19.05.28-.21.34z"/>
+          </svg>
+          <p>Golang</p>
+        </div>
+        <div class="skill-card"><i class="fa-brands fa-git-alt"></i><p>Git</p></div>
+        <div class="skill-card"><i class="fa-brands fa-linux"></i><p>Linux</p></div>
+        <div class="skill-card"><i class="fa-brands fa-figma"></i><p>Figma</p></div>
+        <div class="skill-card"><i class="fa-brands fa-react"></i><p>React</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">03</span>
+      <div>
+        <p class="section-tag">// PROJECTS</p>
+        <h2 class="section-title">Works</h2>
+      </div>
+    </div>
+    <p class="slider-hint reveal">[ swipe / click ► ]</p>
+  </div>
+
+  <div class="slider-wrap reveal">
+    <button class="slider-btn prev" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="slider-viewport">
+      <div class="slider" id="slider">
+        <article class="project-card">
+          <div class="thumb g1"><i class="fa-solid fa-ring"></i></div>
+          <div class="project-body">
+            <span class="tag">WEB</span>
+            <h3>Web Undangan</h3>
+            <p>Digital invitation. Countdown, gallery, event info.</p>
+            <div class="p-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <a href="undangan.html" class="btn small">OPEN <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="thumb g2"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="project-body">
+            <span class="tag">TOOLS</span>
+            <h3>Network Tester</h3>
+            <p>Stress test server. Learning security only.</p>
+            <div class="p-tags"><span>Python</span><span>Socket</span></div>
+            <a href="#" class="btn small">OPEN <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="thumb g3"><i class="fa-solid fa-cart-shopping"></i></div>
+          <div class="project-body">
+            <span class="tag">WEB</span>
+            <h3>Online Shop</h3>
+            <p>Cart, product page, checkout via WhatsApp.</p>
+            <div class="p-tags"><span>HTML</span><span>JS</span></div>
+            <a href="#" class="btn small">OPEN <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="thumb g4"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <div class="project-body">
+            <span class="tag">WEB</span>
+            <h3>Landing Page</h3>
+            <p>Small business promo page. Fast load on mobile.</p>
+            <div class="p-tags"><span>HTML</span><span>CSS</span></div>
+            <a href="#" class="btn small">OPEN <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="thumb g5"><i class="fa-solid fa-terminal"></i></div>
+          <div class="project-body">
+            <span class="tag">TOOLS</span>
+            <h3>Auto Script</h3>
+            <p>Linux utility scripts. Backup, rename, cleanup.</p>
+            <div class="p-tags"><span>Bash</span><span>Python</span></div>
+            <a href="#" class="btn small">OPEN <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <button class="slider-btn next" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="section bg-alt" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">04</span>
+      <div>
+        <p class="section-tag">// CONTACT</p>
+        <h2 class="section-title">Contact me</h2>
+      </div>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <h3>Channels</h3>
+        <p>Open for work. Response within 24h.</p>
+        <a href="mailto:romazamzama@gmail.com" class="cinfo">
+          <i class="fa-solid fa-envelope"></i>
+          <div><span>EMAIL</span><b>romazamzama@gmail.com</b></div>
+        </a>
+        <a href="https://wa.me/6283893897346" target="_blank" class="cinfo">
+          <i class="fa-brands fa-whatsapp"></i>
+          <div><span>WA</span><b>0838-9389-7346</b></div>
+        </a>
+        <a href="#" class="cinfo">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><span>LOC</span><b>Indonesia</b></div>
+        </a>
+      </div>
+
+<form class="contact-form reveal" onsubmit="handleSubmit(event)">
+  <input type="hidden" name="_subject" value="Pesan Baru dari Portfolio ROMA">
+  <div class="form-row">
+    <input type="text" name="name" placeholder="name" required>
+    <input type="email" name="email" placeholder="email" required>
+  </div>
+  <input type="text" name="subject" placeholder="subject" required>
+  <textarea name="message" rows="5" placeholder="message..." required></textarea>
+  <button type="submit" class="btn primary">
+    <i class="fa-solid fa-paper-plane"></i> SEND
+    <span class="btn-shine"></span>
+  </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<button class="back-top" id="backTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+<footer>
+  <div class="container">
+    <p>© 2025 HBW</p>
+    <div class="footer-tags">
+      <span>&lt;/&gt;</span><span>◆</span><span>CODE</span><span>◆</span><span>DEPLOY</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="wow.js"></script>
+</body>
+</html>
