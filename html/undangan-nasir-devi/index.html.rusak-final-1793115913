@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fff8fa">
+<meta name="description" content="Undangan Pernikahan Nasir & Devi — 20 Juni 2026">
+<title>The Wedding of Nasir & Devi — Sakura Blossom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" class="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-blossom">
+      <svg viewBox="0 0 100 100" class="blossom-svg">
+        <defs>
+          <radialGradient id="petalGrad" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#ffd6e0"/>
+            <stop offset="60%" stop-color="#e8b4bc"/>
+            <stop offset="100%" stop-color="#d4748f"/>
+          </radialGradient>
+        </defs>
+        <g class="petal petal-1" transform="translate(50 50)">
+          <ellipse cx="0" cy="-22" rx="12" ry="20" fill="url(#petalGrad)" opacity="0.9"/>
+        </g>
+        <g class="petal petal-2" transform="translate(50 50) rotate(72)">
+          <ellipse cx="0" cy="-22" rx="12" ry="20" fill="url(#petalGrad)" opacity="0.9"/>
+        </g>
+        <g class="petal petal-3" transform="translate(50 50) rotate(144)">
+          <ellipse cx="0" cy="-22" rx="12" ry="20" fill="url(#petalGrad)" opacity="0.9"/>
+        </g>
+        <g class="petal petal-4" transform="translate(50 50) rotate(216)">
+          <ellipse cx="0" cy="-22" rx="12" ry="20" fill="url(#petalGrad)" opacity="0.9"/>
+        </g>
+        <g class="petal petal-5" transform="translate(50 50) rotate(288)">
+          <ellipse cx="0" cy="-22" rx="12" ry="20" fill="url(#petalGrad)" opacity="0.9"/>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#fff5d0"/>
+        <circle cx="50" cy="50" r="3" fill="#f4d58d"/>
+      </svg>
+    </div>
+    <div class="preloader-monogram">
+      <span class="mono-script">N</span>
+      <em>&amp;</em>
+      <span class="mono-script">D</span>
+    </div>
+    <div class="preloader-bar"><span id="preloader-progress"></span></div>
+    <p class="preloader-text" data-bind="preloaderName">وَلِيْمَةُ الْعُرْسِ</p>
+    <p class="preloader-sub" data-bind="wedding.dateShort">20 · 06 · 2026</p>
+  </div>
+</div>
+
+<!-- ============ AUDIO ============ -->
+<audio id="bg-music" loop preload="auto">
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ============ VINYL MUSIC ============ -->
+<button id="music-btn" class="vinyl-btn" onclick="toggleMusic()" aria-label="Toggle Music">
+  <div class="vinyl">
+    <div class="vinyl-grooves"></div>
+    <div class="vinyl-label"><i id="music-icon" class="fas fa-music"></i></div>
+  </div>
+</button>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="scroll-progress"><span id="scroll-progress-bar"></span></div>
+
+<!-- ============ SIDE NAV ============ -->
+<nav class="side-nav">
+  <a href="#hero" data-section="hero" class="side-dot active"><span>Beranda</span></a>
+  <a href="#bismillah" data-section="bismillah" class="side-dot"><span>Bismillah</span></a>
+  <a href="#mempelai" data-section="mempelai" class="side-dot"><span>Mempelai</span></a>
+  <a href="#acara" data-section="acara" class="side-dot"><span>Acara</span></a>
+  <a href="#countdown" data-section="countdown" class="side-dot"><span>Hitung Hari</span></a>
+  <a href="#kisah" data-section="kisah" class="side-dot"><span>Kisah</span></a>
+  <a href="#galeri" data-section="galeri" class="side-dot"><span>Galeri</span></a>
+  <a href="#ucapan" data-section="ucapan" class="side-dot"><span>Ucapan</span></a>
+  <a href="#gift" data-section="gift" class="side-dot"><span>Kado</span></a>
+</nav>
+
+<!-- ============ COVER — SAKURA BLOOM + PETAL RAIN ============ -->
+<div id="welcome-cover" class="welcome-cover">
+  <div class="cover-bg-layer">
+    <img src="foto-pasangan.jpg" alt="" class="cover-bg-img">
+    <div class="cover-bg-overlay"></div>
+    <div class="cover-vignette"></div>
+  </div>
+
+  <!-- Petal rain canvas -->
+  <canvas id="petal-rain" class="petal-rain"></canvas>
+
+  <!-- Floating sakura SVG decorations -->
+  <div class="sakura-float top-left"></div>
+  <div class="sakura-float top-right"></div>
+  <div class="sakura-float bottom-left"></div>
+  <div class="sakura-float bottom-right"></div>
+
+  <div class="cover-stage" id="cover-stage">
+    <!-- Blooming Sakura Flower (large, center) -->
+    <div class="bloom-flower" id="bloom-flower">
+      <svg viewBox="0 0 300 300" class="bloom-svg">
+        <defs>
+          <radialGradient id="bigPetal" cx="50%" cy="80%">
+            <stop offset="0%" stop-color="#fff8fa"/>
+            <stop offset="40%" stop-color="#ffd6e0"/>
+            <stop offset="80%" stop-color="#e8b4bc"/>
+            <stop offset="100%" stop-color="#d4748f"/>
+          </radialGradient>
+          <radialGradient id="petalShine" cx="30%" cy="30%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.9)"/>
+            <stop offset="50%" stop-color="rgba(255,255,255,0)"/>
+          </radialGradient>
+        </defs>
+
+        <g class="big-petal" transform="translate(150 150)">
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#bigPetal)"/>
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#petalShine)"/>
+        </g>
+        <g class="big-petal" transform="translate(150 150) rotate(60)">
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#bigPetal)"/>
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#petalShine)"/>
+        </g>
+        <g class="big-petal" transform="translate(150 150) rotate(120)">
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#bigPetal)"/>
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#petalShine)"/>
+        </g>
+        <g class="big-petal" transform="translate(150 150) rotate(180)">
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#bigPetal)"/>
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#petalShine)"/>
+        </g>
+        <g class="big-petal" transform="translate(150 150) rotate(240)">
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#bigPetal)"/>
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#petalShine)"/>
+        </g>
+        <g class="big-petal" transform="translate(150 150) rotate(300)">
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#bigPetal)"/>
+          <ellipse cx="0" cy="-60" rx="35" ry="55" fill="url(#petalShine)"/>
+        </g>
+
+        <circle cx="150" cy="150" r="22" fill="#fff5d0" opacity="0.95"/>
+        <circle cx="150" cy="150" r="14" fill="#f4d58d"/>
+        <circle cx="150" cy="150" r="6" fill="#e8b4bc"/>
+
+        <g class="stamen">
+          <line x1="150" y1="150" x2="150" y2="128" stroke="#f4d58d" stroke-width="1.5"/>
+          <circle cx="150" cy="126" r="3" fill="#f4d58d"/>
+          <line x1="150" y1="150" x2="165" y2="138" stroke="#f4d58d" stroke-width="1.5"/>
+          <circle cx="166" cy="137" r="3" fill="#f4d58d"/>
+          <line x1="150" y1="150" x2="135" y2="138" stroke="#f4d58d" stroke-width="1.5"/>
+          <circle cx="134" cy="137" r="3" fill="#f4d58d"/>
+          <line x1="150" y1="150" x2="150" y2="172" stroke="#f4d58d" stroke-width="1.5"/>
+          <circle cx="150" cy="174" r="3" fill="#f4d58d"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Cover text (muncul setelah bloom) -->
+    <div class="cover-paper" id="cover-paper">
+      <div class="paper-content">
+        <p class="cover-eyebrow" data-bind="wedding.coverEyebrow">وَلِيْمَةُ الْعُرْسِ</p>
+        <h1 class="cover-title">
+          <span class="cover-script" data-bind="groom.name">Nasir</span>
+          <em class="cover-amp">&amp;</em>
+          <span class="cover-script" data-bind="bride.name">Devi</span>
+        </h1>
+        <div class="cover-divider">
+          <span class="divider-dot"></span>
+          <i class="fas fa-seedling"></i>
+          <span class="divider-dot"></span>
+        </div>
+        <p class="cover-date" data-bind="wedding.dateDisplay">Selasa, 15 Desember 2026</p>
+        <div class="cover-guest">
+          <p class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <h3 id="cover-guest-name">Tamu Undangan</h3>
+          <small>*) Mohon maaf apabila ada kesalahan penulisan nama/gelar</small>
+        </div>
+        <button class="open-btn" onclick="openInvitation()">
+          <i class="fas fa-spa"></i>
+          <span>Buka Undangan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tap to bloom -->
+    <div class="bloom-tap" id="bloom-tap" onclick="bloomFlower()">
+      <i class="fas fa-hand-pointer"></i>
+      <span>Sentuh bunga untuk mekar</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero-full" id="hero">
+  <img src="bg-hero.jpg" alt="" class="hero-bg-img" id="hero-bg">
+  <div class="hero-overlay"></div>
+
+  <!-- Floating sakura petals -->
+  <div class="hero-petals" id="hero-petals"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow hero-anim" data-bind="wedding.coverEyebrow">وَلِيْمَةُ الْعُرْسِ</p>
+    <h1 class="hero-title hero-anim">
+      <span class="hero-script" data-bind="groom.name">Nasir</span>
+      <em class="hero-amp">&amp;</em>
+      <span class="hero-script" data-bind="bride.name">Devi</span>
+    </h1>
+    <div class="hero-divider hero-anim">
+      <span></span>
+      <i class="fas fa-seedling"></i>
+      <span></span>
+    </div>
+    <p class="hero-date hero-anim"><i class="far fa-calendar-alt"></i> <span data-bind="wedding.dateDisplay">Selasa, 15 Desember 2026</span></p>
+    <a href="#bismillah" class="hero-scroll hero-anim">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </div>
+</section>
+
+<!-- ============ BISMILLAH ============ -->
+<section id="bismillah" class="section-bismillah reveal-on-scroll">
+  <div class="branch-ornament top-left"></div>
+  <div class="branch-ornament top-right"></div>
+  <div class="section-inner">
+    <p class="arabic reveal-item" data-bind="wedding.ayatArab">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <p class="bismillah-text reveal-item" data-bind="wedding.ayatTerjemah">
+      "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+    </p>
+    <span class="bismillah-ref reveal-item" data-bind="wedding.ayatSumber">— QS. Ar-Rum : 21 —</span>
+  </div>
+</section>
+
+<!-- [LANJUT HTML PART 2] -->
+
+
+<main id="main-content">
+
+<!-- ============ MEMPELAI — FULL WIDTH OVERLAY ============ -->
+<section id="mempelai" class="section section-mempelai reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">The Bride &amp; Groom</span>
+    <h2 class="section-title reveal-item">Mempelai</h2>
+    <p class="section-desc reveal-item">
+      Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, insyaaAllah kami akan menyelenggarakan acara pernikahan:
+    </p>
+  </div>
+
+  <div class="mempelai-showcase">
+    <!-- Pria -->
+    <article class="mempelai-full reveal-item">
+      <div class="mempelai-photo-full">
+        <img src="pria.jpg" alt="Nasir">
+        <div class="photo-watercolor"></div>
+        <div class="photo-frame">
+          <span class="corner-deco tl"></span>
+          <span class="corner-deco tr"></span>
+          <span class="corner-deco bl"></span>
+          <span class="corner-deco br"></span>
+        </div>
+      </div>
+      <div class="mempelai-info">
+        <span class="mempelai-role">العريس</span>
+        <h3 class="mempelai-name-script" data-bind="groom.name">Nasir</h3>
+        <p class="mempelai-full-name" data-bind="groom.fullName">Muhammad Nasir, S.Kom.</p>
+        <p class="mempelai-label" data-bind="groom.parentLabel">Putra kedua dari</p>
+        <p class="mempelai-parents" data-bind="groom.parents">Hj Asep Abdul Muhyi & Ai Nurjanah</p>
+        <a href="#" class="mempelai-social" aria-label="Instagram Nasir">
+          <i class="fab fa-instagram"></i>
+          <span data-bind="groom.instagram">@mhmdnasir</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Divider -->
+    <div class="mempelai-divider reveal-item">
+      <span class="divider-branch left"></span>
+      <span class="divider-flower">
+        <svg viewBox="0 0 60 60" width="50" height="50">
+          <defs>
+            <radialGradient id="divPetal" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#fff8fa"/>
+              <stop offset="60%" stop-color="#e8b4bc"/>
+              <stop offset="100%" stop-color="#d4748f"/>
+            </radialGradient>
+          </defs>
+          <g transform="translate(30 30)">
+            <ellipse cx="0" cy="-12" rx="7" ry="12" fill="url(#divPetal)"/>
+            <ellipse cx="0" cy="-12" rx="7" ry="12" fill="url(#divPetal)" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-12" rx="7" ry="12" fill="url(#divPetal)" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-12" rx="7" ry="12" fill="url(#divPetal)" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-12" rx="7" ry="12" fill="url(#divPetal)" transform="rotate(288)"/>
+            <circle cx="0" cy="0" r="4" fill="#fff5d0"/>
+          </g>
+        </svg>
+      </span>
+      <span class="divider-branch right"></span>
+    </div>
+
+    <!-- Wanita -->
+    <article class="mempelai-full reverse reveal-item">
+      <div class="mempelai-photo-full">
+        <img src="wanita.jpg" alt="Devi">
+        <div class="photo-watercolor"></div>
+        <div class="photo-frame">
+          <span class="corner-deco tl"></span>
+          <span class="corner-deco tr"></span>
+          <span class="corner-deco bl"></span>
+          <span class="corner-deco br"></span>
+        </div>
+      </div>
+      <div class="mempelai-info">
+        <span class="mempelai-role">العروس</span>
+        <h3 class="mempelai-name-script" data-bind="bride.name">Devi</h3>
+        <p class="mempelai-full-name" data-bind="bride.fullName">Devi Nurbayanti, S.Pd.</p>
+        <p class="mempelai-label" data-bind="bride.parentLabel">Putri kedua dari</p>
+        <p class="mempelai-parents" data-bind="bride.parents">Iyan Maryana & Eti Rohayati</p>
+        <a href="#" class="mempelai-social" aria-label="Instagram Devi">
+          <i class="fab fa-instagram"></i>
+          <span data-bind="bride.instagram">@dhevi</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ACARA — HORIZONTAL SCROLL ============ -->
+<section id="acara" class="section section-acara reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Save The Date</span>
+    <h2 class="section-title reveal-item">Rangkaian Acara</h2>
+    <p class="section-desc reveal-item">Geser untuk melihat detail acara kami</p>
+  </div>
+
+  <div class="acara-carousel">
+    <div class="acara-track" id="acara-track" data-list="rundown">
+      <!-- Card 1: Akad -->
+      <div class="acara-card reveal-item">
+        <div class="acara-card-bg">
+          <div class="acara-card-blob"></div>
+          <span class="acara-icon-wrap"><i class="fas fa-ring"></i></span>
+        </div>
+        <div class="acara-card-content">
+          <span class="acara-badge">Akad Nikah</span>
+          <h3 data-bind="wedding.dateDisplay">Selasa, 15 Desember 2026</h3>
+          <p class="acara-time"><i class="far fa-clock"></i> 09.00 WIB — Selesai</p>
+          <p class="acara-loc">
+            <i class="fas fa-map-marker-alt"></i><br>
+            Gedung Graha Wisata, Jl. Raya TMII<br>
+            Ceger, Cipayung, Jakarta Timur
+          </p>
+          <a href="https://maps.google.com/?q=Graha+Wisata+TMII+Jakarta" target="_blank" rel="noopener" class="acara-btn">
+            <i class="fas fa-map-marked-alt"></i> Lihat Lokasi
+          </a>
+        </div>
+        <span class="acara-number">01</span>
+      </div>
+
+      <!-- Card 2: Resepsi -->
+      <div class="acara-card reveal-item">
+        <div class="acara-card-bg">
+          <div class="acara-card-blob"></div>
+          <span class="acara-icon-wrap"><i class="fas fa-glass-cheers"></i></span>
+        </div>
+        <div class="acara-card-content">
+          <span class="acara-badge">Resepsi</span>
+          <h3 data-bind="wedding.dateDisplay">Selasa, 15 Desember 2026</h3>
+          <p class="acara-time"><i class="far fa-clock"></i> 10.00 WIB — Selesai</p>
+          <p class="acara-loc">
+            <i class="fas fa-map-marker-alt"></i><br>
+            Gedung Graha Wisata, Jl. Raya TMII<br>
+            Ceger, Cipayung, Jakarta Timur
+          </p>
+          <a href="https://maps.google.com/?q=Graha+Wisata+TMII+Jakarta" target="_blank" rel="noopener" class="acara-btn">
+            <i class="fas fa-map-marked-alt"></i> Lihat Lokasi
+          </a>
+        </div>
+        <span class="acara-number">02</span>
+      </div>
+    </div>
+
+    <div class="carousel-dots" id="acara-dots">
+      <span class="carousel-dot active" data-index="0"></span>
+      <span class="carousel-dot" data-index="1"></span>
+    </div>
+  </div>
+
+  <div class="section-inner">
+    <button onclick="saveToCalendar()" class="btn-calendar reveal-item">
+      <i class="far fa-calendar-plus"></i> Simpan ke Kalender
+    </button>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN — WATERCOLOR BLOOM ============ -->
+<section id="countdown" class="section-countdown reveal-on-scroll">
+  <div class="countdown-bg-petals" id="countdown-bg-petals"></div>
+
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Hitung Hari</span>
+    <h2 class="section-title reveal-item">Menuju Hari Bahagia</h2>
+    <p class="section-desc reveal-item">InsyaaAllah kami akan menikah dalam:</p>
+
+    <div class="bloom-countdown reveal-item" id="bloom-countdown">
+      <div class="bloom-box">
+        <svg class="bloom-deco top" viewBox="0 0 100 30">
+          <path d="M10,15 Q30,5 50,15 T90,15" stroke="#d4748f" stroke-width="1" fill="none" opacity="0.5"/>
+          <circle cx="50" cy="15" r="3" fill="#e8b4bc"/>
+        </svg>
+        <span id="days">00</span>
+        <small>Hari</small>
+      </div>
+      <div class="bloom-sep">·</div>
+      <div class="bloom-box">
+        <svg class="bloom-deco top" viewBox="0 0 100 30">
+          <path d="M10,15 Q30,5 50,15 T90,15" stroke="#d4748f" stroke-width="1" fill="none" opacity="0.5"/>
+          <circle cx="50" cy="15" r="3" fill="#e8b4bc"/>
+        </svg>
+        <span id="hours">00</span>
+        <small>Jam</small>
+      </div>
+      <div class="bloom-sep">·</div>
+      <div class="bloom-box">
+        <svg class="bloom-deco top" viewBox="0 0 100 30">
+          <path d="M10,15 Q30,5 50,15 T90,15" stroke="#d4748f" stroke-width="1" fill="none" opacity="0.5"/>
+          <circle cx="50" cy="15" r="3" fill="#e8b4bc"/>
+        </svg>
+        <span id="minutes">00</span>
+        <small>Menit</small>
+      </div>
+      <div class="bloom-sep">·</div>
+      <div class="bloom-box">
+        <svg class="bloom-deco top" viewBox="0 0 100 30">
+          <path d="M10,15 Q30,5 50,15 T90,15" stroke="#d4748f" stroke-width="1" fill="none" opacity="0.5"/>
+          <circle cx="50" cy="15" r="3" fill="#e8b4bc"/>
+        </svg>
+        <span id="seconds">00</span>
+        <small>Detik</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KISAH CINTA — VERTICAL SCROLL WITH PHOTOS ============ -->
+<section id="kisah" class="section section-love reveal-on-scroll">
+  <div class="butterflies">
+    <span>🦋</span><span>🦋</span><span>🦋</span>
+  </div>
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Our Journey</span>
+    <h2 class="section-title reveal-item">Kisah Cinta Kami</h2>
+    <p class="section-desc reveal-item">Setiap kelopak punya cerita, setiap cerita punya waktu mekarnya.</p>
+  </div>
+
+  <div class="story-vertical" id="storyVertical">
+    <!-- Di-generate oleh JS -->
+  </div>
+</section>
+
+<!-- ============ GALERI — CAROUSEL SWIPE ============ -->
+<section id="galeri" class="section section-galeri reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Our Moments</span>
+    <h2 class="section-title reveal-item">Galeri Foto</h2>
+    <p class="section-desc reveal-item">Geser untuk melihat momen-momen indah kami</p>
+  </div>
+
+  <div class="gallery-carousel reveal-item">
+    <div class="gallery-track" id="gallery-track" data-list="gallery">
+      <figure class="gal-slide" data-index="0">
+        <img src="gallery-1.jpg" alt="Momen 1">
+        <figcaption>First Bloom</figcaption>
+      </figure>
+      <figure class="gal-slide" data-index="1">
+        <img src="gallery-2.jpg" alt="Momen 2">
+        <figcaption>Soft Whisper</figcaption>
+      </figure>
+      <figure class="gal-slide" data-index="2">
+        <img src="gallery-3.jpg" alt="Momen 3">
+        <figcaption>Precious Time</figcaption>
+      </figure>
+      <figure class="gal-slide" data-index="3">
+        <img src="gallery-4.jpg" alt="Momen 4">
+        <figcaption>Cherished</figcaption>
+      </figure>
+      <figure class="gal-slide" data-index="4">
+        <img src="gallery-5.jpg" alt="Momen 5">
+        <figcaption>Together</figcaption>
+      </figure>
+      <figure class="gal-slide" data-index="5">
+        <img src="gallery-6.jpg" alt="Momen 6">
+        <figcaption>Forever</figcaption>
+      </figure>
+    </div>
+
+    <div class="gallery-dots" id="gallery-dots"></div>
+  </div>
+
+  <div class="section-inner">
+    <p class="gal-hint reveal-item">
+      <i class="fas fa-arrows-alt-h"></i> Swipe untuk navigasi
+    </p>
+  </div>
+</section>
+
+<!-- ============ RSVP + UCAPAN ============ -->
+<section id="ucapan" class="section section-ucapan reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">RSVP &amp; Doa</span>
+    <h2 class="section-title reveal-item">Ucapan &amp; Doa</h2>
+    <p class="section-desc reveal-item">Berikan doa terbaik dan konfirmasi kehadiran Anda</p>
+
+    <div class="guest-stats reveal-item">
+      <div class="stat-box">
+        <i class="fas fa-check-circle"></i>
+        <span id="stat-hadir">0</span>
+        <small>Hadir</small>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-times-circle"></i>
+        <span id="stat-tidak">0</span>
+        <small>Tidak Hadir</small>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-question-circle"></i>
+        <span id="stat-ragu">0</span>
+        <small>Ragu</small>
+      </div>
+    </div>
+
+    <form id="guest-form" class="guest-form reveal-item" onsubmit="submitGuest(event)">
+      <div class="form-row">
+        <label>Nama Lengkap</label>
+        <input type="text" id="g-name" placeholder="Masukkan nama lengkap" required maxlength="50">
+      </div>
+      <div class="form-row">
+        <label>Konfirmasi Kehadiran</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="attendance" value="hadir" required><span><i class="fas fa-check"></i> Hadir</span></label>
+          <label class="radio-item"><input type="radio" name="attendance" value="tidak-hadir"><span><i class="fas fa-times"></i> Tidak Hadir</span></label>
+          <label class="radio-item"><input type="radio" name="attendance" value="ragu"><span><i class="far fa-meh"></i> Ragu</span></label>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Ucapan &amp; Doa</label>
+        <textarea id="g-message" rows="3" placeholder="Tuliskan ucapan terbaik..." required maxlength="500"></textarea>
+        <small class="char-count"><span id="char-count">0</span>/500</small>
+      </div>
+      <button type="submit" class="btn-submit" id="btn-submit-guest">
+        <i class="fas fa-paper-plane"></i> Kirim Ucapan
+      </button>
+    </form>
+
+    <div class="guest-list-wrap reveal-item">
+      <h3 class="guest-list-title"><i class="fas fa-heart"></i> Ucapan Terbaru</h3>
+      <div id="guest-list" class="guest-list">
+        <div class="guest-loading"><i class="fas fa-circle-notch fa-spin"></i> Memuat ucapan...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GIFT — SCROLL PERGAMENT ============ -->
+<section id="gift" class="section section-gift reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Wedding Gift</span>
+    <h2 class="section-title reveal-item">Kado Digital</h2>
+    <p class="section-desc reveal-item">Tanpa mengurangi rasa hormat, bagi Anda yang ingin memberikan tanda kasih dapat melalui:</p>
+
+    <div class="pergament-wrapper" data-list="banks">
+    <div class="scroll-pergament reveal-item">
+      <div class="pergament-roll top"></div>
+      <div class="pergament-body">
+        <div class="pergament-content">
+          <h4 data-bind="gift.banks[0].bankName">Bank BCA</h4>
+          <div class="pergament-chip">
+            <i class="fas fa-credit-card"></i>
+          </div>
+          <p class="pergament-number" data-bind="gift.banks[0].number">1234567890</p>
+          <p class="pergament-owner">a.n. <span data-bind="gift.banks[0].owner">Muhammad Nasir</span></p>
+          <button class="pergament-btn" onclick="copyRekening('1234567890', this)">
+            <i class="far fa-copy"></i> Salin No. Rekening
+          </button>
+        </div>
+      </div>
+      <div class="pergament-roll bottom"></div>
+    </div>
+
+    <div class="scroll-pergament reveal-item">
+      <div class="pergament-roll top"></div>
+      <div class="pergament-body">
+        <div class="pergament-content">
+          <h4 data-bind="gift.banks[1].bankName">Bank Mandiri</h4>
+          <div class="pergament-chip">
+            <i class="fas fa-credit-card"></i>
+          </div>
+          <p class="pergament-number" data-bind="gift.banks[1].number">9876543210</p>
+          <p class="pergament-owner">a.n. <span data-bind="gift.banks[1].owner">Devi Nurbayanti</span></p>
+          <button class="pergament-btn" onclick="copyRekening('9876543210', this)">
+            <i class="far fa-copy"></i> Salin No. Rekening
+          </button>
+        </div>
+      </div>
+      <div class="pergament-roll bottom"></div>
+    </div>
+
+    </div>
+    <div class="gift-address reveal-item">
+      <h4><i class="fas fa-gift"></i> Kirim Kado</h4>
+      <p>Penerima: <b data-bind="gift.address.receiver">Muhammad Nasir</b></p>
+      <p>Gedung Graha Wisata, Jl. Raya TMII<br>Ceger, Cipayung, Jakarta Timur</p>
+      <button class="btn-copy" onclick="copyRekening('Gedung Graha Wisata, Jl. Raya TMII, Ceger, Cipayung, Jakarta Timur', this)">
+        <i class="far fa-copy"></i> <span>Salin Alamat</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="section-closing reveal-on-scroll">
+  <div class="closing-petals" id="closing-petals"></div>
+  <div class="section-inner">
+    <p class="arabic reveal-item">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+    <h2 class="closing-title reveal-item">Terima Kasih</h2>
+    <p class="closing-desc reveal-item">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu. Atas kehadiran serta doanya, kami ucapkan terima kasih.</p>
+    <p class="closing-sign reveal-item">Sampai jumpa di hari bahagia kami,</p>
+    <h3 class="closing-couple reveal-item">
+      <span class="closing-script" data-bind="groom.name">Nasir</span>
+      <span class="closing-amp">&amp;</span>
+      <span class="closing-script" data-bind="bride.name">Devi</span>
+    </h3>
+    <div class="share-section reveal-item">
+      <p>Bagikan undangan ini:</p>
+      <div class="share-buttons">
+        <button onclick="shareWhatsApp()" class="share-btn wa"><i class="fab fa-whatsapp"></i></button>
+        <button onclick="copyLink()" class="share-btn cp"><i class="fas fa-link"></i></button>
+        <button onclick="shareNative()" class="share-btn ns"><i class="fas fa-share-alt"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================================================== -->
+<!-- ═══════════ LIVE STREAMING ═══════════ -->
+<!-- ==================================================== -->
+<!-- ==================================================== -->
+<!-- ═══════════ QR CHECK-IN ═══════════ -->
+<!-- ==================================================== -->
+<!-- ==================================================== -->
+<!-- ═══════════ WEDDING VOWS — JANJI SUCI ═══════════ -->
+<!-- ==================================================== -->
+<!-- ==================================================== -->
+<!-- ═══════════ DRESS CODE ═══════════ -->
+<!-- ==================================================== -->
+<!-- ==================================================== -->
+<!-- ═══════════ ANNIVERSARY COUNTER (hidden) ═══════════ -->
+<!-- ==================================================== -->
+<!-- ============ DOA & ADAB ============ -->
+<section id="doa" class="section section-doa reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Doa &amp; Adab</span>
+    <h2 class="section-title reveal-item">Doa untuk Mempelai</h2>
+    <p class="section-desc reveal-item">Doa terbaik untuk kedua mempelai, dan adab saat menghadiri walimah</p>
+
+    <div class="doa-card reveal-item">
+      <p class="doa-arabic">بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِى خَيْرٍ</p>
+      <p class="doa-latin">Barakallahu laka wa baraka 'alaika wa jama'a bainakuma fii khair</p>
+      <p class="doa-arti">"Mudah-mudahan Allah memberkahi engkau dalam segala hal (yang baik) dan mempersatukan kamu berdua dalam kebaikan."</p>
+    </div>
+
+    <h3 class="adab-title reveal-item">Adab Menghadiri Walimah</h3>
+    <div class="adab-grid" data-list="adab">
+      <div class="adab-item reveal-item">
+        <i class="fas fa-hands-praying"></i>
+        <p>Memberikan doa restu terbaik kepada kedua mempelai</p>
+      </div>
+      <div class="adab-item reveal-item">
+        <i class="fas fa-user-tie"></i>
+        <p>Menggunakan pakaian yang sopan dan menutup aurat</p>
+      </div>
+      <div class="adab-item reveal-item">
+        <i class="fas fa-mosque"></i>
+        <p>Memperhatikan waktu shalat, tidak meninggalkan shalat wajib</p>
+      </div>
+      <div class="adab-item reveal-item">
+        <i class="fas fa-utensils"></i>
+        <p>Adab makan-minum: duduk, tangan kanan, baca bismillah</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <p>ZANA Studio</p>
+  <small>© 2027 — Sakura Blossom Edition</small>
+</footer>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav">
+  <a href="#hero" class="bn-item active"><i class="fas fa-home"></i></a>
+  <a href="#mempelai" class="bn-item"><i class="fas fa-heart"></i></a>
+  <a href="#acara" class="bn-item"><i class="fas fa-calendar-alt"></i></a>
+  <a href="#kisah" class="bn-item"><i class="fas fa-book-open"></i></a>
+  <a href="#galeri" class="bn-item"><i class="fas fa-images"></i></a>
+  <a href="#ucapan" class="bn-item"><i class="fas fa-comment-dots"></i></a>
+  <a href="#gift" class="bn-item"><i class="fas fa-gift"></i></a>
+</nav>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox" class="lightbox">
+  <div class="lightbox-backdrop"></div>
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Close"><i class="fas fa-times"></i></button>
+  <div class="lb-counter">
+    <span id="lb-current">1</span>
+    <span class="lb-divider">/</span>
+    <span id="lb-total">6</span>
+  </div>
+  <button class="lb-nav lb-prev" onclick="prevImage()" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+  <button class="lb-nav lb-next" onclick="nextImage()" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  <div class="lb-stage">
+    <img id="lightbox-img" class="lb-image" src="" alt="Preview">
+    <div class="lb-loader"><i class="fas fa-circle-notch fa-spin"></i></div>
+  </div>
+  <div class="lb-actions">
+    <button onclick="downloadImage()" aria-label="Download"><i class="fas fa-download"></i></button>
+    <button onclick="shareImage()" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+  </div>
+  <div class="lb-thumbs" id="lb-thumbs"></div>
+  <div class="lb-hint">Tap untuk zoom • Geser untuk navigasi</div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="toast"><span id="toast-msg"></span></div>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="firebase.js"></script>
+<script src="data.js?v=100"></script>
+<script src="engine.js?v=100"></script>
+<script src="script.js"></script>
+<script src="countdown-fix.js?v=6"></script>
+</body>
+</html>

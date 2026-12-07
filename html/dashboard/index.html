@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a0a0f">
+<title>ZANA Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0a0f;--bg1:#0f0f16;--bg2:#16161f;--bg3:#1e1e2a;--border:#2a2a3a;--text:#e8e8f0;--mute:#6b6b80;--gold:#d4af37;--gold-l:#f4d58d;--gold-d:#8b6f2a;--green:#34d399;--red:#f87171;--blue:#60a5fa}
+body{font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+button{cursor:pointer;font-family:inherit;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:16px}
+
+/* LOGIN */
+.login{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at top,#1a1a2a 0%,#0a0a0f 60%)}
+.lbox{background:linear-gradient(180deg,var(--bg2),var(--bg1));padding:40px 28px;border-radius:20px;width:100%;max-width:380px;border:1px solid rgba(212,175,55,.2);position:relative;overflow:hidden}
+.lbox::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold-d))}
+.llogo{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));display:flex;align-items:center;justify-content:center;color:#0a0a0a;font-size:1.6rem;font-weight:700;margin:0 auto 20px}
+.lbox h1{font-size:1.6rem;text-align:center;color:var(--gold-l);margin-bottom:6px}
+.lbox>p{color:var(--mute);font-size:.82rem;text-align:center;margin-bottom:28px}
+.lf{margin-bottom:14px}
+.lf label{display:block;font-size:.7rem;color:var(--mute);margin-bottom:6px;text-transform:uppercase;letter-spacing:1.5px}
+.lf input{width:100%;padding:14px 16px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text)}
+.lf input:focus{outline:none;border-color:var(--gold)}
+.lbtn{width:100%;padding:15px;margin-top:12px;border-radius:10px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#0a0a0a;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+
+/* APP */
+.app{display:none;min-height:100vh;padding-bottom:90px}
+.app.on{display:block}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,15,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.hb{display:flex;align-items:center;gap:10px}
+.hm{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));display:flex;align-items:center;justify-content:center;color:#0a0a0a;font-weight:700}
+header h1{font-size:.95rem;color:var(--gold-l);letter-spacing:1px}
+header small{font-size:.65rem;color:var(--mute);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-top:-2px}
+.ib{width:38px;height:38px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.ib:hover{border-color:var(--gold)}
+.container{max-width:720px;margin:0 auto;padding:20px 16px}
+.ptitle{font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;font-weight:600}
+
+/* LIST */
+.clist{display:flex;flex-direction:column;gap:10px}
+.lcard{background:linear-gradient(180deg,var(--bg2),var(--bg1));border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .25s}
+.lcard:hover{border-color:rgba(212,175,55,.4);transform:translateY(-2px)}
+.licon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));display:flex;align-items:center;justify-content:center;color:#0a0a0a;font-size:1.3rem;font-weight:700;flex-shrink:0}
+.lb{flex:1;min-width:0}
+.lb b{display:block;font-size:1rem;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb small{color:var(--mute);font-size:.72rem;display:block}
+.ctag{display:inline-block;padding:2px 8px;background:rgba(212,175,55,.1);color:var(--gold);border-radius:4px;font-size:.62rem;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.carrow{color:var(--mute);font-size:1.4rem;flex-shrink:0}
+
+/* FORM */
+.fv{display:none}
+.fv.on{display:block}
+.lview.hidden{display:none}
+.back{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;font-size:.8rem;color:var(--mute);margin-bottom:16px}
+.back:hover{border-color:var(--gold);color:var(--gold)}
+.fhead{background:linear-gradient(135deg,var(--bg2),var(--bg1));border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
+.fhead::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold-d))}
+.fhead h2{font-size:1.4rem;color:var(--gold-l);letter-spacing:1px;margin-bottom:4px}
+.fhead p{font-size:.75rem;color:var(--mute);font-family:monospace}
+
+/* SECTIONS */
+.sec{background:var(--bg1);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;transition:border-color .2s}
+.sec.on{border-color:rgba(212,175,55,.3)}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;user-select:none}
+.sh:hover{background:var(--bg2)}
+.shl{display:flex;align-items:center;gap:10px}
+.sicon{width:28px;height:28px;border-radius:8px;background:rgba(212,175,55,.12);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.sh h3{font-size:.85rem;font-weight:600;letter-spacing:.5px}
+.chev{color:var(--mute);font-size:.75rem;transition:transform .3s}
+.sec.on .chev{transform:rotate(180deg)}
+.sb{max-height:0;overflow:hidden;transition:max-height .4s}
+.sec.on .sb{max-height:10000px;padding:4px 16px 16px;overflow:visible}
+
+/* FIELDS */
+.f{margin-bottom:14px}
+.f:last-child{margin-bottom:0}
+.f label{display:block;font-size:.68rem;color:var(--mute);text-transform:uppercase;letter-spacing:1.2px;font-weight:500;margin-bottom:6px}
+.f input,.f textarea,.f select{width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:.88rem}
+.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--gold);background:var(--bg2)}
+.f textarea{resize:vertical;min-height:72px;line-height:1.55}
+.fh{font-size:.68rem;color:var(--mute);margin-top:5px;font-style:italic}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+
+/* ITEMS */
+.item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;position:relative}
+.item .rm{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(248,113,113,.15);color:var(--red);font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.item .rm:hover{background:var(--red);color:#fff}
+.item .f label{font-size:.62rem}
+.item .f{margin-bottom:10px}
+.item .f input,.item .f textarea{padding:9px 11px;font-size:.82rem}
+.add{width:100%;padding:11px;background:transparent;border:1px dashed rgba(212,175,55,.4);color:var(--gold);border-radius:10px;font-size:.8rem;margin-top:6px}
+.add:hover{background:rgba(212,175,55,.08)}
+
+/* UPLOAD */
+.upl{border:2px dashed var(--border);border-radius:12px;padding:20px;text-align:center;cursor:pointer;background:var(--bg3);margin-top:12px}
+.upl:hover{border-color:var(--gold)}
+.upl input{display:none}
+.upl-i{font-size:1.8rem;margin-bottom:8px;opacity:.6}
+.upl-t{font-size:.8rem;color:var(--mute)}
+.up-list{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.up-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg3);border-radius:8px;font-size:.78rem}
+.up-name{flex:1;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* SAVE BAR */
+.sbar{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,15,.95);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;z-index:40}
+.sbar button{flex:1;padding:14px;border-radius:11px;font-size:.85rem;font-weight:600}
+.sbar .pv{background:var(--bg3);color:var(--text);border:1px solid var(--border);flex:0 0 120px}
+.sbar .sv{background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#0a0a0a}
+.sbar .sv:disabled{opacity:.5}
+
+/* TOAST */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:30px;font-size:.82rem;transition:all .3s;z-index:999}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.toast.suc{border-color:var(--green)}
+.toast.err{border-color:var(--red)}
+.loading{text-align:center;padding:60px 20px;color:var(--mute)}
+.empty{text-align:center;padding:60px 20px;color:var(--mute)}
+.empty-i{font-size:3rem;margin-bottom:12px;opacity:.3}
+/* Modal Klien Baru */
+.nc-modal{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.nc-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px)}
+.nc-box{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px 24px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}
+.nc-box h2{color:var(--gold-l);font-size:1.2rem;margin-bottom:4px}
+.nc-box > p{color:var(--mute);font-size:0.78rem;margin-bottom:20px}
+.nc-field{margin-bottom:14px}
+.nc-field label{display:block;font-size:0.7rem;color:var(--mute);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;font-weight:600}
+.nc-field input,.nc-field select{width:100%;padding:12px 14px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:0.9rem;font-family:inherit}
+.nc-field input:focus,.nc-field select:focus{outline:none;border-color:var(--gold)}
+.nc-field small{display:block;font-size:0.68rem;color:var(--mute);margin-top:4px;font-style:italic}
+.nc-btn{width:100%;padding:14px;border-radius:10px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#0a0a0a;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;margin-top:8px}
+.nc-btn:disabled{opacity:0.6;cursor:wait}
+.nc-cancel{width:100%;padding:12px;border-radius:10px;background:transparent;color:var(--mute);font-size:0.85rem;border:1px solid var(--border);margin-top:8px;cursor:pointer}
+
+/* ═══════════════════════════════════════════════════
+   NEW DASHBOARD LAYOUT v2 — Card-Based Grouping
+   ═══════════════════════════════════════════════════ */
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+@media(max-width:640px){.stats-row{grid-template-columns:repeat(2,1fr);gap:8px}}
+.stat-card{background:linear-gradient(160deg,var(--bg2) 0%,var(--bg1) 100%);border:1px solid var(--border);border-radius:14px;padding:16px 12px;text-align:center;position:relative;overflow:hidden;transition:all .3s}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
+.stat-card:hover{border-color:rgba(212,175,55,.4);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.stat-card:hover::before{opacity:1}
+.stat-card.premium::before{background:linear-gradient(90deg,transparent,#d4af37,transparent)}
+.stat-card.elegan::before{background:linear-gradient(90deg,transparent,#e8a8b0,transparent)}
+.stat-card.klien::before{background:linear-gradient(90deg,transparent,#60a5fa,transparent)}
+.stat-num{font-size:1.8rem;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--gold-l),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+.stat-card.premium .stat-num{background:linear-gradient(135deg,#f4d58d,#d4af37);-webkit-background-clip:text;background-clip:text}
+.stat-card.elegan .stat-num{background:linear-gradient(135deg,#f8d7da,#e8a8b0);-webkit-background-clip:text;background-clip:text}
+.stat-card.klien .stat-num{background:linear-gradient(135deg,#93c5fd,#60a5fa);-webkit-background-clip:text;background-clip:text}
+.stat-label{font-size:.62rem;color:var(--mute);text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+
+/* SECTION GROUP */
+.tier-section{margin-bottom:28px}
+.tier-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.tier-title{display:flex;align-items:center;gap:10px;font-size:.95rem;font-weight:700;color:var(--text)}
+.tier-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff}
+.tier-badge.premium{background:linear-gradient(135deg,#d4af37,#8b6f2a);box-shadow:0 4px 12px rgba(212,175,55,.4)}
+.tier-badge.elegan{background:linear-gradient(135deg,#e8a8b0,#c98a94);box-shadow:0 4px 12px rgba(232,168,176,.4)}
+.tier-badge.klien{background:linear-gradient(135deg,#60a5fa,#1e40af);box-shadow:0 4px 12px rgba(96,165,250,.4)}
+.tier-count{font-size:.72rem;color:var(--mute);font-weight:600}
+
+/* CARD GRID */
+.card-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.card-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+
+/* CLIENT CARD v2 */
+.client-card-v2{background:linear-gradient(160deg,var(--bg2) 0%,var(--bg1) 100%);border:1px solid var(--border);border-radius:16px;cursor:pointer;transition:all .35s cubic-bezier(.16,1,.3,1);position:relative;overflow:visible}
+.client-card-v2:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.5);box-shadow:0 20px 50px -20px rgba(0,0,0,.7),0 0 0 1px rgba(212,175,55,.2)}
+.client-card-v2.premium:hover{border-color:rgba(212,175,55,.6);box-shadow:0 20px 50px -20px rgba(0,0,0,.7),0 0 40px -10px rgba(212,175,55,.3)}
+.client-card-v2.elegan:hover{border-color:rgba(232,168,176,.6);box-shadow:0 20px 50px -20px rgba(0,0,0,.7),0 0 40px -10px rgba(232,168,176,.3)}
+.client-card-v2.klien:hover{border-color:rgba(96,165,250,.6);box-shadow:0 20px 50px -20px rgba(0,0,0,.7),0 0 40px -10px rgba(96,165,250,.3)}
+
+.cc-banner{height:70px;background:linear-gradient(135deg,var(--coral,#8b1e3f) 0%,#4a0f22 100%);position:relative;overflow:hidden}
+.cc-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.15),transparent 50%);pointer-events:none}
+.cc-banner::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.03) 10px,rgba(255,255,255,.03) 20px)}
+.client-card-v2.premium .cc-banner{background:linear-gradient(135deg,#3a2410 0%,#8b6f2a 50%,#d4af37 100%)}
+.client-card-v2.elegan .cc-banner{background:linear-gradient(135deg,#4a1a2e 0%,#c98a94 50%,#f8d7da 100%)}
+.client-card-v2.klien .cc-banner{background:linear-gradient(135deg,#0c1e3a 0%,#1e40af 50%,#60a5fa 100%)}
+
+.cc-tier-label{position:absolute;top:10px;left:12px;font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:12px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);z-index:2}
+
+.cc-icon-wrap{position:absolute;bottom:14px;right:20px;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:#0a0a0a;box-shadow:0 8px 20px rgba(0,0,0,.4);z-index:3}
+
+.cc-body{padding:30px 18px 16px}
+.cc-couple{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
+.cc-meta{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.cc-meta-item{font-size:.72rem;color:var(--mute);display:flex;align-items:center;gap:6px}
+.cc-meta-item i{font-size:.7rem;opacity:.7}
+
+.cc-actions{display:flex;gap:8px;padding:0 18px 18px}
+.cc-btn{flex:1;padding:10px;border-radius:10px;font-size:.72rem;font-weight:600;text-align:center;transition:all .25s;border:1px solid var(--border);background:var(--bg3);color:var(--text);cursor:pointer;text-decoration:none}
+.cc-btn:hover{background:var(--bg2);border-color:var(--gold);color:var(--gold)}
+.cc-btn.primary{background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#0a0a0a;border-color:transparent}
+.cc-btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(212,175,55,.4);color:#0a0a0a}
+
+/* EMPTY STATE */
+.empty-state{padding:60px 20px;text-align:center;color:var(--mute)}
+.empty-state .icon{font-size:3rem;margin-bottom:12px;opacity:.3}
+.empty-state p{font-size:.85rem}
+
+/* LOADING */
+.loading-state{padding:60px 20px;text-align:center;color:var(--mute);font-size:.85rem}
+.loading-state .spinner{width:30px;height:30px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ═══ FIX: Music Upload Layout Mobile ═══ */
+@media (max-width: 640px) {
+  /* Music upload row — stack vertikal */
+  .form-row:has(#musicFileInput) {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #musicFileInput {
+    width: 100% !important;
+    flex: none !important;
+  }
+  /* Tombol upload di bawah input */
+  .form-row button[onclick*="uploadMusic"] {
+    width: 100% !important;
+    margin-top: 8px;
+  }
+}
+
+/* Fallback buat browser yang gak support :has() */
+@media (max-width: 640px) {
+  .music-upload-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .music-upload-wrap input,
+  .music-upload-wrap button {
+    width: 100% !important;
+  }
+}
+
+/* ═══ CLIENT CARD V2 ═══ */
+.card-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:24px}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+
+.client-card-v2{position:relative;background:linear-gradient(180deg,var(--bg2),var(--bg1));border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .25s}
+.client-card-v2:hover{border-color:rgba(212,175,55,.5);transform:translateY(-3px)}
+.client-card-v2 .cc-banner{height:60px;background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l),var(--gold),var(--gold-d));position:relative}
+.client-card-v2 .cc-banner::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0,transparent 10px,rgba(255,255,255,.05) 10px,rgba(255,255,255,.05) 12px)}
+.client-card-v2 .cc-icon{position:absolute;top:30px;left:16px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));display:flex;align-items:center;justify-content:center;color:#0a0a0a;font-size:1.5rem;font-weight:700;border:3px solid var(--bg1);z-index:2}
+.client-card-v2 .cc-body{padding:36px 16px 16px}
+.client-card-v2 .cc-couple{font-size:1.1rem;font-weight:700;color:var(--gold-l);margin-bottom:8px;letter-spacing:.5px}
+.client-card-v2 .cc-meta{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.client-card-v2 .cc-meta-item{font-size:.75rem;color:var(--mute)}
+.client-card-v2 .cc-actions{display:flex;gap:8px;flex-wrap:wrap}
+.client-card-v2 .cc-btn{flex:1;min-width:80px;padding:9px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:.75rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:all .2s}
+.client-card-v2 .cc-btn:hover{border-color:var(--gold);color:var(--gold)}
+.client-card-v2 .cc-btn.primary{background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#0a0a0a;border-color:transparent}
+.client-card-v2 .cc-btn.primary:hover{color:#0a0a0a;opacity:.9}
+.client-card-v2 .cc-btn.danger{background:rgba(248,113,113,.15);color:var(--red);border-color:rgba(248,113,113,.4);flex:0 0 44px;min-width:44px}
+.empty-card{background:var(--bg2);border:1px dashed var(--border);border-radius:14px;padding:30px}
+
+/* FORM SECTION */
+.sec{background:linear-gradient(180deg,var(--bg2),var(--bg1));border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.sec .sh{padding:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.sec .shl{display:flex;align-items:center;gap:12px}
+.sec .sicon{width:36px;height:36px;border-radius:10px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.sec .sh h3{font-size:.92rem;color:var(--text);font-weight:600}
+.sec .chev{color:var(--mute);transition:transform .3s}
+.sec.on .chev{transform:rotate(180deg)}
+.sec .sb{max-height:0;overflow:hidden;transition:max-height .4s;padding:0 16px}
+.sec.on .sb{max-height:10000px;padding:0 16px 16px}
+.sec .f{margin-bottom:14px}
+.sec .f label{display:block;font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;font-weight:600}
+.sec .f input,.sec .f textarea{width:100%;padding:12px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:.9rem;font-family:inherit}
+.sec .f input:focus,.sec .f textarea:focus{outline:none;border-color:var(--gold)}
+.sec .f textarea{resize:vertical;min-height:70px}
+.sec .fh{font-size:.7rem;color:var(--mute);margin-top:4px;font-style:italic}
+
+/* FORM HEAD */
+.fhead{background:linear-gradient(135deg,var(--bg2),var(--bg1));border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
+.fhead::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold-d))}
+.fhead h2{font-size:1.4rem;color:var(--gold-l);letter-spacing:1px;margin-bottom:4px}
+.fhead p{font-size:.78rem;color:var(--mute)}
+
+/* FORM VIEW */
+.fv{display:none}
+.fv.on{display:block}
+.lview.hidden{display:none}
+.back{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;font-size:.8rem;color:var(--mute);margin-bottom:16px;cursor:pointer}
+.back:hover{border-color:var(--gold);color:var(--gold)}
+
+/* SAVE BAR */
+.sbar{position:fixed;bottom:0;left:0;right:0;padding:12px 16px;background:rgba(10,10,15,.98);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;gap:10px;z-index:50;justify-content:center}
+.sbar .pv{flex:0 0 auto;padding:13px 20px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-weight:600;font-size:.85rem;cursor:pointer}
+.sbar .sv{flex:1;max-width:400px;padding:13px 20px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#0a0a0a;border-radius:10px;font-weight:700;font-size:.85rem;letter-spacing:.5px;cursor:pointer;border:none}
+.sbar .sv:disabled{opacity:.6;cursor:not-allowed}
+
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--bg2);color:var(--gold-l);padding:12px 22px;border-radius:10px;font-size:.85rem;border:1px solid rgba(212,175,55,.3);opacity:0;visibility:hidden;transition:all .3s;z-index:9999;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.toast.err{background:rgba(248,113,113,.15);color:var(--red);border-color:rgba(248,113,113,.4)}
+
+/* NEW CLIENT MODAL */
+.nc-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.nc-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(10px)}
+.nc-box{position:relative;background:linear-gradient(180deg,var(--bg2),var(--bg1));padding:26px 22px;border-radius:16px;width:100%;max-width:400px;border:1px solid rgba(212,175,55,.3);z-index:1}
+.nc-box h3{color:var(--gold-l);font-size:1.1rem;margin-bottom:18px}
+.nc-box .f{margin-bottom:12px}
+.nc-box .f label{display:block;font-size:.7rem;color:var(--mute);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;font-weight:600}
+.nc-box .f input,.nc-box .f select{width:100%;padding:12px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:.9rem;font-family:inherit}
+.nc-box .f input:focus,.nc-box .f select:focus{outline:none;border-color:var(--gold)}
+.nc-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#0a0a0a;border-radius:10px;font-weight:700;font-size:.85rem;letter-spacing:.5px;margin-top:8px;cursor:pointer;border:none}
+.nc-cancel{width:100%;padding:12px;background:transparent;color:var(--mute);border-radius:10px;font-size:.8rem;margin-top:6px;cursor:pointer;border:none}
+
+
+.item-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.item-row input{flex:1;padding:10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.85rem}
+.item-block{padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
+.item-block input,.item-block textarea{width:100%;padding:10px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.85rem;font-family:inherit}
+.add-btn{width:100%;padding:10px;background:var(--bg3);border:1px dashed var(--border);color:var(--gold);border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;margin-top:6px}
+.add-btn:hover{border-color:var(--gold)}
+.upload-btn{padding:8px 12px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#000;border:none;border-radius:8px;font-size:.75rem;font-weight:700;cursor:pointer}
+.item-del{padding:8px 12px;background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.4);border-radius:8px;font-size:.75rem;cursor:pointer;font-weight:700}
+</style>
+
+<!-- ═══ TOOLKIT — Katalog & Tools ═══ -->
+<style>
+.tk {
+  padding:20px;
+  max-width:900px;
+  margin:0 auto;
+}
+.tk-header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+  padding:16px 20px;
+  background:linear-gradient(135deg, rgba(196,102,122,0.15), rgba(139,40,66,0.1));
+  border:1px solid rgba(196,102,122,0.3);
+  border-radius:12px;
+}
+.tk-back {
+  padding:8px 14px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;
+  color:#f0f0f5;
+  font-size:0.8rem;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all 0.2s;
+}
+.tk-back:hover {
+  background:rgba(196,102,122,0.2);
+  border-color:#c4667a;
+}
+.tk-title {
+  flex:1;
+  text-align:center;
+  font-family:'Cinzel',serif;
+  font-size:0.95rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#c4667a;
+}
+.tk-spacer { width:80px; }
+
+/* TABS */
+.tk-tabs {
+  display:flex;
+  gap:6px;
+  margin-bottom:20px;
+  padding:6px;
+  background:rgba(18,18,26,1);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.tk-tabs::-webkit-scrollbar { display:none; }
+.tk-tab {
+  flex:1;
+  min-width:110px;
+  padding:10px 14px;
+  background:transparent;
+  border:none;
+  border-radius:8px;
+  color:#888;
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+  transition:all 0.2s;
+}
+.tk-tab:hover {
+  background:rgba(255,255,255,0.05);
+}
+.tk-tab.active {
+  background:linear-gradient(135deg, #c4667a, #8b2842);
+  color:#fff;
+}
+
+/* PANEL */
+.tk-panel { display:none; }
+.tk-panel.active { display:block; }
+
+/* CARD */
+.tk-card {
+  background:rgba(18,18,26,1);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  margin-bottom:16px;
+  overflow:hidden;
+}
+.tk-card-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 18px;
+  background:rgba(255,255,255,0.03);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.tk-card-head i {
+  color:#c4667a;
+  font-size:0.95rem;
+}
+.tk-card-head h3 {
+  flex:1;
+  font-size:0.85rem;
+  font-weight:600;
+  letter-spacing:1px;
+  color:#f0f0f5;
+}
+.tk-badge {
+  padding:4px 10px;
+  background:rgba(196,102,122,0.15);
+  border:1px solid rgba(196,102,122,0.3);
+  border-radius:12px;
+  font-size:0.65rem;
+  color:#c4667a;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.tk-badge-gold {
+  background:rgba(201,169,97,0.15);
+  border-color:rgba(201,169,97,0.3);
+  color:#c9a961;
+}
+.tk-badge-emerald {
+  background:rgba(95,216,168,0.15);
+  border-color:rgba(95,216,168,0.3);
+  color:#5fd8a8;
+}
+.tk-card-body { padding:16px 18px; }
+.tk-content {
+  width:100%;
+  padding:14px;
+  background:rgba(0,0,0,0.4);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;
+  color:#f0f0f5;
+  font-family:'Courier New',monospace;
+  font-size:0.75rem;
+  line-height:1.6;
+  resize:vertical;
+  min-height:200px;
+}
+.tk-content:focus {
+  outline:none;
+  border-color:#c4667a;
+}
+.tk-actions {
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.tk-btn {
+  padding:10px 18px;
+  border-radius:8px;
+  border:none;
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all 0.2s;
+}
+.tk-btn-primary {
+  background:linear-gradient(135deg, #c4667a, #8b2842);
+  color:#fff;
+}
+.tk-btn-primary:hover {
+  transform:translateY(-2px);
+}
+.tk-btn-ghost {
+  background:rgba(255,255,255,0.05);
+  color:#f0f0f5;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.tk-btn-ghost:hover {
+  background:rgba(255,255,255,0.1);
+  border-color:#c4667a;
+}
+
+/* TOOLS GRID */
+.tk-tools-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:12px;
+}
+.tk-tool-card {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px;
+  background:rgba(18,18,26,1);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  text-decoration:none;
+  color:#f0f0f5;
+  transition:all 0.3s;
+  cursor:pointer;
+}
+.tk-tool-card:hover {
+  transform:translateY(-3px);
+  border-color:#c4667a;
+}
+.tk-tool-icon {
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  flex-shrink:0;
+}
+.tk-tool-icon-rose {
+  background:rgba(196,102,122,0.15);
+  color:#c4667a;
+  border:1px solid rgba(196,102,122,0.3);
+}
+.tk-tool-icon-emerald {
+  background:rgba(95,216,168,0.15);
+  color:#5fd8a8;
+  border:1px solid rgba(95,216,168,0.3);
+}
+.tk-tool-icon-gold {
+  background:rgba(201,169,97,0.15);
+  color:#c9a961;
+  border:1px solid rgba(201,169,97,0.3);
+}
+.tk-tool-info { flex:1; min-width:0; }
+.tk-tool-info h4 {
+  font-size:0.85rem;
+  font-weight:600;
+  margin-bottom:2px;
+  color:#f0f0f5;
+}
+.tk-tool-info p {
+  font-size:0.7rem;
+  color:#888;
+  line-height:1.4;
+}
+.tk-tool-arrow {
+  color:#888;
+  font-size:0.75rem;
+  flex-shrink:0;
+}
+
+/* TOAST */
+.tk-toast {
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:linear-gradient(135deg, #5fd8a8, #2d7a5a);
+  color:#fff;
+  padding:14px 28px;
+  border-radius:30px;
+  font-size:0.8rem;
+  font-weight:600;
+  letter-spacing:1px;
+  box-shadow:0 8px 30px rgba(95,216,168,0.5);
+  z-index:9999;
+  opacity:0;
+  transition:all 0.4s;
+  pointer-events:none;
+}
+.tk-toast.show {
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+@media (max-width:600px) {
+  .tk { padding:12px; }
+  .tk-spacer { display:none; }
+  .tk-tab { min-width:auto; padding:8px 10px; font-size:0.7rem; }
+  .tk-tools-grid { grid-template-columns:1fr; }
+}
+</style>
+
+
+
+<!-- ═══ MIGRATED: Blok CSS nyempil ═══ -->
+<style>
+/* ═══ PLATINUM TIER — Emerald Mewah ═══ */
+.tier-badge.platinum {
+  background: linear-gradient(135deg, #5fd8a8 0%, #2d7a5a 50%, #1a4d3a 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(45,122,90,0.5);
+  border: 1px solid rgba(95,216,168,0.4);
+}
+.stat-card.platinum {
+  background: linear-gradient(135deg, rgba(45,122,90,0.15) 0%, rgba(26,77,58,0.25) 100%);
+  border: 1px solid rgba(45,122,90,0.5);
+  box-shadow: 0 4px 20px rgba(45,122,90,0.2);
+}
+.stat-card.platinum .stat-num {
+  background: linear-gradient(135deg, #5fd8a8 0%, #2d7a5a 50%, #1a4d3a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(95,216,168,0.4));
+}
+.stat-card.platinum .stat-label {
+  color: #5fd8a8;
+}
+/* Card klien platinum */
+.card.platinum .card-banner,
+.card[data-tier="platinum"] .card-banner {
+  background: linear-gradient(135deg, #5fd8a8 0%, #2d7a5a 100%) !important;
+}
+.card.platinum .card-avatar,
+.card[data-tier="platinum"] .card-avatar {
+  background: linear-gradient(135deg, #2d7a5a, #1a4d3a);
+  box-shadow: 0 0 0 3px #5fd8a8, 0 4px 12px rgba(45,122,90,0.5);
+}
+</style>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   LANDING EDITOR — Style
+   ═══════════════════════════════════════════════════════════ */
+
+.lv {
+  padding:20px;
+  max-width:900px;
+  margin:0 auto;
+}
+
+/* Header */
+.lv-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px;
+  background:linear-gradient(135deg, #5fd8a8 0%, #2d7a5a 100%);
+  border-radius:12px;
+  margin-bottom:20px;
+  box-shadow:0 8px 25px rgba(45,122,90,0.4);
+}
+.lv-back, .lv-save {
+  background:rgba(255,255,255,0.2);
+  border:1px solid rgba(255,255,255,0.4);
+  color:#fff;
+  padding:10px 16px;
+  border-radius:8px;
+  font-family:'Cinzel',serif;
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.lv-back:hover, .lv-save:hover {
+  background:rgba(255,255,255,0.35);
+  transform:translateY(-2px);
+}
+.lv-title {
+  font-family:'Cinzel',serif;
+  font-size:1rem;
+  font-weight:700;
+  color:#fff;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  text-shadow:0 0 15px rgba(255,255,255,0.5);
+  flex:1;
+  text-align:center;
+}
+
+/* Loading */
+.lv-loading {
+  text-align:center;
+  padding:60px 20px;
+  color:#5fd8a8;
+  font-family:'Cinzel',serif;
+  font-size:0.85rem;
+  letter-spacing:3px;
+}
+.lv-loading i {
+  font-size:2rem;
+  margin-bottom:16px;
+  display:block;
+}
+
+/* Section */
+.lv-section {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(95,216,168,0.2);
+  border-radius:12px;
+  margin-bottom:16px;
+  overflow:hidden;
+}
+.lv-section summary {
+  padding:16px 20px;
+  cursor:pointer;
+  font-family:'Cinzel',serif;
+  font-size:0.85rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#5fd8a8;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:rgba(95,216,168,0.08);
+  border-bottom:1px solid rgba(95,216,168,0.2);
+  user-select:none;
+}
+.lv-section summary::-webkit-details-marker { display:none; }
+.lv-arrow {
+  margin-left:auto;
+  transition:transform 0.3s ease;
+}
+.lv-section[open] .lv-arrow {
+  transform:rotate(180deg);
+}
+.lv-body {
+  padding:20px;
+}
+.lv-body label {
+  display:block;
+  font-family:'Cinzel',serif;
+  font-size:0.6rem;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#5fd8a8;
+  margin:14px 0 6px;
+}
+.lv-body label:first-child { margin-top:0; }
+.lv-body input[type="text"],
+.lv-body input[type="number"],
+.lv-body textarea {
+  width:100%;
+  padding:12px 14px;
+  background:rgba(0,0,0,0.3);
+  border:1px solid rgba(95,216,168,0.3);
+  border-radius:8px;
+  color:#f0f0f0;
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem;
+  line-height:1.5;
+  transition:all 0.3s ease;
+  box-sizing:border-box;
+}
+.lv-body input:focus,
+.lv-body textarea:focus {
+  outline:none;
+  border-color:#5fd8a8;
+  background:rgba(0,0,0,0.5);
+  box-shadow:0 0 0 3px rgba(95,216,168,0.2);
+}
+.lv-body textarea {
+  resize:vertical;
+  min-height:60px;
+}
+
+/* Tier section head */
+.lv-section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 20px;
+  background:linear-gradient(135deg, rgba(95,216,168,0.15), rgba(45,122,90,0.15));
+  border:1px solid rgba(95,216,168,0.3);
+  border-radius:12px;
+  margin-bottom:16px;
+  font-family:'Cinzel',serif;
+  font-size:0.85rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#5fd8a8;
+}
+.lv-add-tier {
+  background:linear-gradient(135deg, #5fd8a8, #2d7a5a);
+  color:#fff;
+  border:none;
+  padding:8px 16px;
+  border-radius:8px;
+  font-family:'Cinzel',serif;
+  font-size:0.65rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all 0.3s ease;
+}
+.lv-add-tier:hover {
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(45,122,90,0.5);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TIER CARD FIX — label/input/textarea proper spacing
+   ═══════════════════════════════════════════════════════════ */
+.lv-grid > div {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:4px;
+}
+.lv-grid > div > label,
+.lv-tier-card > label,
+.lv-photo-wrap > label {
+  display:block;
+  font-family:'Cinzel',serif;
+  font-size:0.6rem;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#5fd8a8;
+  margin:0;
+}
+.lv-tier-card > label {
+  margin:16px 0 6px;
+}
+.lv-grid input[type="text"],
+.lv-grid input[type="number"],
+.lv-grid textarea,
+.lv-tier-card > textarea,
+.lv-tier-card > label + textarea,
+textarea.lv-features {
+  width:100%;
+  padding:10px 12px;
+  background:rgba(0,0,0,0.35);
+  border:1px solid rgba(95,216,168,0.3);
+  border-radius:8px;
+  color:#f0f0f0;
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.92rem;
+  line-height:1.5;
+  transition:all 0.3s ease;
+  box-sizing:border-box;
+}
+.lv-grid input:focus,
+.lv-grid textarea:focus,
+.lv-tier-card > textarea:focus {
+  outline:none;
+  border-color:#5fd8a8;
+  background:rgba(0,0,0,0.55);
+  box-shadow:0 0 0 3px rgba(95,216,168,0.2);
+}
+textarea.lv-features,
+.lv-tier-card > textarea {
+  min-height:100px;
+  font-family:'Courier New',monospace;
+  font-size:0.85rem;
+  resize:vertical;
+}
+.lv-photo-wrap {
+  margin-top:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.lv-photo-wrap > label {
+  margin-bottom:2px;
+}
+.lv-photo-preview {
+  width:100%;
+  max-width:200px;
+  height:120px;
+  object-fit:cover;
+  border-radius:8px;
+  border:2px solid rgba(95,216,168,0.3);
+  display:block;
+}
+.lv-photo-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 16px;
+  background:rgba(95,216,168,0.15);
+  border:1px dashed rgba(95,216,168,0.5);
+  border-radius:8px;
+  color:#5fd8a8;
+  font-family:'Cinzel',serif;
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  align-self:flex-start;
+}
+.lv-photo-btn:hover {
+  background:rgba(95,216,168,0.25);
+  border-style:solid;
+}
+
+/* Tier card */
+.lv-tier-card {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(95,216,168,0.2);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:16px;
+  position:relative;
+}
+.lv-tier-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:12px;
+  margin-bottom:16px;
+  border-bottom:1px solid rgba(95,216,168,0.2);
+}
+.lv-tier-name {
+  font-family:'Cinzel',serif;
+  font-size:0.9rem;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#5fd8a8;
+  text-transform:uppercase;
+}
+.lv-tier-del {
+  background:rgba(255,80,80,0.15);
+  border:1px solid rgba(255,80,80,0.4);
+  color:#ff6b6b;
+  padding:6px 12px;
+  border-radius:6px;
+  font-size:0.65rem;
+  font-weight:700;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+.lv-tier-del:hover {
+  background:rgba(255,80,80,0.3);
+}
+
+/* Grid 2 col */
+.lv-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+@media (max-width:600px) {
+  .lv-grid { grid-template-columns:1fr; }
+}
+
+/* Features textarea */
+.lv-features {
+  min-height:100px !important;
+  font-family:'Courier New',monospace !important;
+  font-size:0.85rem !important;
+}
+
+/* Photo upload */
+.lv-photo-wrap {
+  margin-top:12px;
+}
+.lv-photo-preview {
+  width:100%;
+  max-width:200px;
+  height:120px;
+  object-fit:cover;
+  border-radius:8px;
+  border:2px solid rgba(95,216,168,0.3);
+  margin-top:8px;
+  display:block;
+}
+.lv-photo-input {
+  display:none;
+}
+.lv-photo-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  background:rgba(95,216,168,0.15);
+  border:1px dashed rgba(95,216,168,0.5);
+  border-radius:8px;
+  color:#5fd8a8;
+  font-family:'Cinzel',serif;
+  font-size:0.65rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+.lv-photo-btn:hover {
+  background:rgba(95,216,168,0.25);
+  border-style:solid;
+}
+
+/* Apply section */
+/* Apply Section — REDESIGN */
+.lv-apply {
+  background:linear-gradient(135deg, rgba(95,216,168,0.15), rgba(45,122,90,0.15));
+  border:2px solid rgba(95,216,168,0.5);
+  border-radius:16px;
+  padding:28px 24px;
+  margin-top:24px;
+  box-shadow:0 8px 32px rgba(95,216,168,0.15);
+  position:relative;
+  overflow:hidden;
+}
+.lv-apply::before {
+  content:'';
+  position:absolute;
+  top:-50%;right:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle, rgba(95,216,168,0.15) 0%, transparent 70%);
+  animation:lvApplyPulse 4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes lvApplyPulse {
+  0%,100% { opacity:0.3; transform:scale(1); }
+  50% { opacity:0.6; transform:scale(1.1); }
+}
+.lv-apply-inner {
+  position:relative;
+  z-index:1;
+}
+.lv-apply-title {
+  font-family:'Cinzel',serif;
+  font-size:1.1rem;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#5fd8a8;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:center;
+}
+.lv-apply-subtitle {
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem;
+  color:#a0e8c8;
+  text-align:center;
+  margin-bottom:20px;
+  line-height:1.5;
+  font-style:italic;
+}
+.lv-apply-checklist {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  margin-bottom:24px;
+}
+.lv-apply-check {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  background:rgba(95,216,168,0.15);
+  border:1px solid rgba(95,216,168,0.3);
+  border-radius:20px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:0.7rem;
+  font-weight:600;
+  letter-spacing:1px;
+  color:#5fd8a8;
+  text-transform:uppercase;
+}
+.lv-apply-check i {
+  color:#5fd8a8;
+  font-size:0.7rem;
+}
+.lv-apply-info {
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.9rem;
+  color:#a0e8c8;
+  margin-bottom:16px;
+  line-height:1.6;
+  text-align:center;
+}
+.lv-apply-actions {
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.lv-apply-btn {
+  background:linear-gradient(135deg, #5fd8a8, #2d7a5a);
+  color:#fff;
+  border:none;
+  padding:16px 32px;
+  border-radius:12px;
+  font-family:'Cinzel',serif;
+  font-size:0.8rem;
+  font-weight:700;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 8px 25px rgba(45,122,90,0.4);
+  transition:all 0.3s ease;
+}
+.lv-apply-btn:hover {
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 12px 35px rgba(45,122,90,0.6);
+}
+.lv-apply-btn:disabled {
+  opacity:0.6;
+  cursor:not-allowed;
+  transform:none;
+}
+.lv-apply-preview-btn {
+  background:rgba(255,255,255,0.08);
+  color:#5fd8a8;
+  border:2px solid rgba(95,216,168,0.4);
+  padding:14px 28px;
+  border-radius:12px;
+  font-family:'Cinzel',serif;
+  font-size:0.75rem;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:all 0.3s ease;
+}
+.lv-apply-preview-btn:hover {
+  background:rgba(95,216,168,0.15);
+  border-color:#5fd8a8;
+  transform:translateY(-2px);
+}
+.lv-apply-status {
+  text-align:center;
+  margin-top:16px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:0.7rem;
+  color:#888;
+  letter-spacing:1px;
+}
+.lv-apply-status .stamp {
+  color:#5fd8a8;
+  font-weight:700;
+}
+.lv-apply-status .stamp-fresh {
+  color:#fbbf24;
+  font-weight:700;
+  animation:lvApplyBlink 1.5s ease-in-out infinite;
+}
+@keyframes lvApplyBlink {
+  0%,100% { opacity:1; }
+  50% { opacity:0.5; }
+}
+
+.lv-toast {
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:linear-gradient(135deg, #5fd8a8, #2d7a5a);
+  color:#fff;
+  padding:14px 28px;
+  border-radius:30px;
+  font-family:'Cinzel',serif;
+  font-size:0.75rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  box-shadow:0 8px 30px rgba(45,122,90,0.6);
+  z-index:9999;
+  opacity:0;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+  pointer-events:none;
+}
+.lv-toast.show {
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+.lv-toast.error {
+  background:linear-gradient(135deg, #ff6b6b, #b91c1c);
+  box-shadow:0 8px 30px rgba(185,28,28,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div class="login" id="loginScreen">
+  <div class="lbox">
+    <div class="llogo">Z</div>
+    <h1>ZANA Dashboard</h1>
+    <p>Panel admin undangan</p>
+    <div class="lf"><label>Username</label><input type="text" id="userInput" value="Roma"></div>
+    <div class="lf"><label>Password</label><input type="password" id="passInput"></div>
+    <button class="lbtn" onclick="doLogin(this)">Masuk</button>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <header>
+    <div class="hb"><div class="hm">Z</div><div><h1>ZANA</h1><small>Dashboard</small></div></div>
+    <div>
+      <button class="ib" onclick="openLandingEditor()" title="Editor Landing" id="btnLanding" style="background:linear-gradient(135deg,#5fd8a8,#2d7a5a);color:#fff;">🌐</button>
+      <button class="ib" onclick="applyLandingToHtml()" title="Publish ke Landing" id="btnPublish" style="background:linear-gradient(135deg,#f59e0b,#dc2626);color:#fff;">🚀</button>
+      <button class="ib" onclick="openToolkit()" title="Katalog & Tools" id="btnToolkit" style="background:linear-gradient(135deg,#c4667a,#8b2842);color:#fff;">📚</button>
+      <button class="ib" onclick="openNewClientModal()" title="Klien Baru">+</button>
+      <button class="ib" onclick="reloadList()">R</button>
+      <button class="ib" onclick="logout()">X</button>
+    </div>
+  </header>
+<!-- MODAL KLIEN BARU -->
+<div class="nc-modal" id="newClientModal" style="display:none;">
+  <div class="nc-backdrop" onclick="closeNewClientModal()"></div>
+  <div class="nc-box">
+    <h2>Bikin Klien Baru</h2>
+    <p>Auto-copy template + generate data.js</p>
+    <div class="nc-field">
+      <label>Slug (URL)</label>
+      <input type="text" id="nc-slug" placeholder="budi-ani" autocomplete="off">
+      <small>Huruf kecil, tanpa spasi. Contoh: budi-ani</small>
+    </div>
+    <div class="nc-field">
+      <label>Template</label>
+      <select id="nc-template">
+        <option value="eternal-luxury">Eternal Luxury (Premium)</option>
+        <option value="royal-maroon">Royal Maroon (Premium)</option>
+        <option value="sakura-blossom">Sakura Blossom (Premium)</option>
+        <option value="aurora-night">Aurora Night (Premium)</option>
+        <option value="undangan/celestial">Celestial (Elegan)</option>
+        <option value="undangan/botanical">Botanical (Elegan)</option>
+        <option value="undangan/sapphire">Sapphire (Elegan)</option>
+        <option value="undangan/blush">Blush (Elegan)</option>
+        <option value="undangan-adat-jawa">Adat Jawa (Platinum)</option>
+      </select>
+    </div>
+    <div class="nc-field">
+      <label>Nama Pria</label>
+      <input type="text" id="nc-groom" placeholder="Budi" autocomplete="off">
+    </div>
+    <div class="nc-field">
+      <label>Nama Wanita</label>
+      <input type="text" id="nc-bride" placeholder="Ani" autocomplete="off">
+    </div>
+    <button class="nc-btn" id="nc-submit" onclick="createNewClient()">Bikin Klien Baru</button>
+    <button class="nc-cancel" onclick="closeNewClientModal()">Batal</button>
+  </div>
+</div>  
+<div class="container">
+    <div class="lview" id="listView">
+
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-card premium">
+      <div class="stat-num" id="statPremium">0</div>
+      <div class="stat-label">Premium</div>
+    </div>
+    <div class="stat-card elegan">
+      <div class="stat-num" id="statElegan">0</div>
+      <div class="stat-label">Elegan</div>
+    </div>
+    <div class="stat-card platinum">
+      <div class="stat-num" id="statPlatinum">0</div>
+      <div class="stat-label">Platinum</div>
+    </div>
+    <div class="stat-card klien">
+      <div class="stat-num" id="statKlien">0</div>
+      <div class="stat-label">Klien</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal">0</div>
+      <div class="stat-label">Total</div>
+    </div>
+  </div>
+
+  <!-- PREMIUM SECTION -->
+  <div class="tier-section">
+    <div class="tier-head">
+      <div class="tier-title">
+        <span class="tier-badge premium">👑 Premium</span>
+      </div>
+      <span class="tier-count" id="countPremium">0 template</span>
+    </div>
+    <div class="card-grid" id="gridPremium"></div>
+  </div>
+
+  <!-- ELEGAN SECTION -->
+  <div class="tier-section">
+    <div class="tier-head">
+      <div class="tier-title">
+        <span class="tier-badge elegan">💎 Elegan</span>
+      </div>
+      <span class="tier-count" id="countElegan">0 template</span>
+    </div>
+    <div class="card-grid" id="gridElegan"></div>
+  </div>
+
+  <!-- PLATINUM SECTION -->
+  <div class="tier-section">
+    <div class="tier-head">
+      <div class="tier-title">
+        <span class="tier-badge platinum">👑 Platinum</span>
+      </div>
+      <span class="tier-count" id="countPlatinum">0 template</span>
+    </div>
+    <div class="card-grid" id="gridPlatinum"></div>
+  </div>
+
+  <!-- KLIEN SECTION -->
+  <div class="tier-section">
+    <div class="tier-head">
+      <div class="tier-title">
+        <span class="tier-badge klien">👥 Klien</span>
+      </div>
+      <span class="tier-count" id="countKlien">0 klien</span>
+    </div>
+    <div class="card-grid" id="gridKlien"></div>
+  </div>
+
+</div>
+    <div class="fv" id="formView">
+      <button class="back" onclick="backToList()">&larr; Kembali</button>
+      <div class="fhead"><h2 id="formCouple">-</h2><p id="formSlug">-</p></div>
+      <div id="formBody"></div>
+    </div>
+
+    <!-- ═══ LANDING EDITOR VIEW ═══ -->
+    <div class="lv" id="landingView" style="display:none;">
+
+      <!-- HEADER -->
+      <div class="lv-header">
+        <button class="lv-back" onclick="closeLandingEditor()">
+          <i class="fas fa-arrow-left"></i> Kembali
+        </button>
+        <div class="lv-title">
+          <i class="fas fa-globe"></i> Editor Landing
+        </div>
+        <button class="lv-save" id="lvSaveBtn" onclick="saveLanding()">
+          <i class="fas fa-save"></i> Simpan
+        </button>
+      </div>
+
+      <!-- LOADING -->
+      <div class="lv-loading" id="lvLoading">
+        <i class="fas fa-circle-notch fa-spin"></i> Memuat data landing...
+      </div>
+
+      <!-- CONTENT -->
+      <div class="lv-content" id="lvContent" style="display:none;">
+
+        <!-- SECTION: HERO -->
+        <details class="lv-section" open>
+          <summary>
+            <i class="fas fa-star"></i> Hero Section
+            <i class="fas fa-chevron-down lv-arrow"></i>
+          </summary>
+          <div class="lv-body">
+            <label>Judul Hero</label>
+            <input type="text" id="lv_hero_title" data-key="hero_title" placeholder="Judul...">
+
+            <label>Subjudul</label>
+            <textarea id="lv_hero_subtitle" data-key="hero_subtitle" rows="3" placeholder="Subjudul..."></textarea>
+
+            <label>Tombol CTA — Teks</label>
+            <input type="text" id="lv_hero_cta_text" data-key="hero_cta_text" placeholder="Lihat Karya">
+
+            <label>Tombol CTA — Link</label>
+            <input type="text" id="lv_hero_cta_link" data-key="hero_cta_link" placeholder="#karya">
+          </div>
+        </details>
+
+        <!-- SECTION: HERO PREVIEW HP -->
+        <details class="lv-section">
+          <summary>
+            <i class="fas fa-mobile-screen"></i> Preview HP (Hero Right)
+            <i class="fas fa-chevron-down lv-arrow"></i>
+          </summary>
+          <div class="lv-body">
+            <label>Foto Background Preview</label>
+            <input type="file" accept="image/*" id="lv_preview_bg_file" onchange="uploadPreviewBg()" style="display:none;">
+            <div class="lv-photo-wrap" style="margin-top:0;">
+              <img id="lv_preview_bg_preview" src="" class="lv-photo-preview" style="display:none; max-width:160px; height:200px;">
+              <label for="lv_preview_bg_file" class="lv-photo-btn">
+                <i class="fas fa-upload"></i> Upload Foto
+              </label>
+            </div>
+            <input type="hidden" id="lv_preview_bg_img" data-key="preview_bg_img">
+
+            <label>Eyebrow (teks kecil atas nama)</label>
+            <input type="text" data-key="preview_eyebrow" placeholder="The Wedding Of">
+
+            <label>Nama Mempelai 1</label>
+            <input type="text" data-key="preview_name_1" placeholder="Rangga">
+
+            <label>Nama Mempelai 2</label>
+            <input type="text" data-key="preview_name_2" placeholder="Sekar">
+
+            <label>Tanggal (preview)</label>
+            <input type="text" data-key="preview_date" placeholder="20 · 06 · 2027">
+
+            <label>Link Buka Undangan</label>
+            <input type="text" data-key="preview_link" placeholder="/undangan-adat-jawa/">
+          </div>
+        </details>
+
+        
+        <!-- SHOWCASE PREMIUM 1 -->
+        <details class="lv-section">
+          <summary>
+            <i class="fas fa-images"></i> Showcase Premium 1 — Eternal Luxury
+            <i class="fas fa-chevron-down lv-arrow"></i>
+          </summary>
+          <div class="lv-body">
+            <label>Foto Background (mini phone)</label>
+            <input type="file" accept="image/*" id="lv_showcase_premium_1_file" onchange="uploadShowcasePhoto(1)" style="display:none;">
+            <div class="lv-photo-wrap" style="margin-top:0;">
+              <img id="lv_showcase_premium_1_preview" src="" class="lv-photo-preview" style="display:none; max-width:140px; height:180px;">
+              <label for="lv_showcase_premium_1_file" class="lv-photo-btn">
+                <i class="fas fa-upload"></i> Upload Foto
+              </label>
+            </div>
+            <input type="hidden" id="lv_showcase_premium_1_bg_img" data-key="showcase_premium_1_bg_img">
+
+            <label>Eyebrow</label>
+            <input type="text" data-key="showcase_premium_1_eyebrow" placeholder="The Wedding Of">
+
+            <label>Nama Mempelai 1</label>
+            <input type="text" data-key="showcase_premium_1_name_1" placeholder="Fajar">
+
+            <label>Nama Mempelai 2</label>
+            <input type="text" data-key="showcase_premium_1_name_2" placeholder="Citra">
+
+            <label>Tanggal</label>
+            <input type="text" data-key="showcase_premium_1_date" placeholder="08 · 08 · 2026">
+
+            <label>Judul Tema</label>
+            <input type="text" data-key="showcase_premium_1_title" placeholder="Eternal Luxury">
+
+            <label>Deskripsi</label>
+            <textarea data-key="showcase_premium_1_desc" rows="2" placeholder="Deskripsi..."></textarea>
+
+            <label>Link Demo</label>
+            <input type="text" data-key="showcase_premium_1_link" placeholder="/undangan-eternal-luxury/">
+          </div>
+        </details>
+
+        <!-- SHOWCASE PREMIUM 2 -->
+        <details class="lv-section">
+          <summary>
+            <i class="fas fa-images"></i> Showcase Premium 2 — Royal Maroon
+            <i class="fas fa-chevron-down lv-arrow"></i>
+          </summary>
+          <div class="lv-body">
+            <label>Foto Background (mini phone)</label>
+            <input type="file" accept="image/*" id="lv_showcase_premium_2_file" onchange="uploadShowcasePhoto(2)" style="display:none;">
+            <div class="lv-photo-wrap" style="margin-top:0;">
+              <img id="lv_showcase_premium_2_preview" src="" class="lv-photo-preview" style="display:none; max-width:140px; height:180px;">
+              <label for="lv_showcase_premium_2_file" class="lv-photo-btn">
+                <i class="fas fa-upload"></i> Upload Foto
+              </label>
+            </div>
+            <input type="hidden" id="lv_showcase_premium_2_bg_img" data-key="showcase_premium_2_bg_img">
+
+            <label>Eyebrow</label>
+            <input type="text" data-key="showcase_premium_2_eyebrow" placeholder="The Wedding Of">
+
+            <label>Nama Mempelai 1</label>
+            <input type="text" data-key="showcase_premium_2_name_1" placeholder="Fajar">
+
+            <label>Nama Mempelai 2</label>
+            <input type="text" data-key="showcase_premium_2_name_2" placeholder="Citra">
+
+            <label>Tanggal</label>
+            <input type="text" data-key="showcase_premium_2_date" placeholder="08 · 08 · 2026">
+
+            <label>Judul Tema</label>
+            <input type="text" data-key="showcase_premium_2_title" placeholder="Eternal Luxury">
+
+            <label>Deskripsi</label>
+            <textarea data-key="showcase_premium_2_desc" rows="2" placeholder="Deskripsi..."></textarea>
+
+            <label>Link Demo</label>
+            <input type="text" data-key="showcase_premium_2_link" placeholder="/undangan-eternal-luxury/">
+          </div>
+        </details>
+
+        <!-- SHOWCASE PREMIUM 3 -->
+        <details class="lv-section">
+          <summary>
+            <i class="fas fa-images"></i> Showcase Premium 3 — Sakura Blossom
+            <i class="fas fa-chevron-down lv-arrow"></i>
+          </summary>
+          <div class="lv-body">
+            <label>Foto Background (mini phone)</label>
+            <input type="file" accept="image/*" id="lv_showcase_premium_3_file" onchange="uploadShowcasePhoto(3)" style="display:none;">
+            <div class="lv-photo-wrap" style="margin-top:0;">
+              <img id="lv_showcase_premium_3_preview" src="" class="lv-photo-preview" style="display:none; max-width:140px; height:180px;">
+              <label for="lv_showcase_premium_3_file" class="lv-photo-btn">
+                <i class="fas fa-upload"></i> Upload Foto
+              </label>
+            </div>
+            <input type="hidden" id="lv_showcase_premium_3_bg_img" data-key="showcase_premium_3_bg_img">
+
+            <label>Eyebrow</label>
+            <input type="text" data-key="showcase_premium_3_eyebrow" placeholder="The Wedding Of">
+
+            <label>Nama Mempelai 1</label>
+            <input type="text" data-key="showcase_premium_3_name_1" placeholder="Fajar">
+
+            <label>Nama Mempelai 2</label>
+            <input type="text" data-key="showcase_premium_3_name_2" placeholder="Citra">
+
+            <label>Tanggal</label>
+            <input type="text" data-key="showcase_premium_3_date" placeholder="08 · 08 · 2026">
+
+            <label>Judul Tema</label>
+            <input type="text" data-key="showcase_premium_3_title" placeholder="Eternal Luxury">
+
+            <label>Deskripsi</label>
+            <textarea data-key="showcase_premium_3_desc" rows="2" placeholder="Deskripsi..."></textarea>
+
+            <label>Link Demo</label>
+            <input type="text" data-key="showcase_premium_3_link" placeholder="/undangan-eternal-luxury/">
+          </div>
+        </details>
+
+        <!-- SHOWCASE PREMIUM 4 -->
+        <details class="lv-section">
+          <summary>
+            <i class="fas fa-images"></i> Showcase Premium 4 — Aurora Night
+            <i class="fas fa-chevron-down lv-arrow"></i>
+          </summary>
+          <div class="lv-body">
+            <label>Foto Background (mini phone)</label>
+            <input type="file" accept="image/*" id="lv_showcase_premium_4_file" onchange="uploadShowcasePhoto(4)" style="display:none;">
+            <div class="lv-photo-wrap" style="margin-top:0;">
+              <img id="lv_showcase_premium_4_preview" src="" class="lv-photo-preview" style="display:none; max-width:140px; height:180px;">
+              <label for="lv_showcase_premium_4_file" class="lv-photo-btn">
+                <i class="fas fa-upload"></i> Upload Foto
+              </label>
+            </div>
+            <input type="hidden" id="lv_showcase_premium_4_bg_img" data-key="showcase_premium_4_bg_img">
+
+            <label>Eyebrow</label>
+            <input type="text" data-key="showcase_premium_4_eyebrow" placeholder="The Wedding Of">
+
+            <label>Nama Mempelai 1</label>
+            <input type="text" data-key="showcase_premium_4_name_1" placeholder="Fajar">
+
+            <label>Nama Mempelai 2</label>
+            <input type="text" data-key="showcase_premium_4_name_2" placeholder="Citra">
+
+            <label>Tanggal</label>
+            <input type="text" data-key="showcase_premium_4_date" placeholder="08 · 08 · 2026">
+
+            <label>Judul Tema</label>
+            <input type="text" data-key="showcase_premium_4_title" placeholder="Eternal Luxury">
+
+            <label>Deskripsi</label>
+            <textarea data-key="showcase_premium_4_desc" rows="2" placeholder="Deskripsi..."></textarea>
+
+            <label>Link Demo</label>
+            <input type="text" data-key="showcase_premium_4_link" placeholder="/undangan-eternal-luxury/">
+          </div>
+        </details>
+
+        <!-- SECTION: HERO META (3 kotak bawah hero) -->
+        <details class="lv-section">
+          <summary>
+            <i class="fas fa-chart-simple"></i> Hero Meta (3 Kotak Stat)
+            <i class="fas fa-chevron-down lv-arrow"></i>
+          </summary>
+          <div class="lv-body">
+            <label>Meta 1 — Angka</label>
+            <input type="text" data-key="meta_1_num" placeholder="47">
+            <label>Meta 1 — Label</label>
+            <input type="text" data-key="meta_1_label" placeholder="Klien Puas">
+
+            <label>Meta 2 — Angka</label>
+            <input type="text" data-key="meta_2_num" placeholder="Rp50rb">
+            <label>Meta 2 — Label</label>
+            <input type="text" data-key="meta_2_label" placeholder="Mulai dari">
+
+            <label>Meta 3 — Angka</label>
+            <input type="text" data-key="meta_3_num" placeholder="1 Tahun">
+            <label>Meta 3 — Label</label>
+            <input type="text" data-key="meta_3_label" placeholder="Hosting Platinum">
+          </div>
+        </details>
+
+        <!-- SECTION: TIER (Di-generate JS) -->
+        <div id="lvTiersWrap">
+          <div class="lv-section-head">
+            <i class="fas fa-layer-group"></i> Tier & Paket
+            <button class="lv-add-tier" onclick="addLandingTier()">
+              <i class="fas fa-plus"></i> Tambah Tier
+            </button>
+          </div>
+          <div id="lvTiers"></div>
+        </div>
+
+        <!-- SECTION: FAQ -->
+        <details class="lv-section">
+          <summary>
+            <i class="fas fa-question-circle"></i> FAQ
+            <i class="fas fa-chevron-down lv-arrow"></i>
+          </summary>
+          <div class="lv-body">
+            <div class="lv-faq-item">
+              <label>FAQ 1 — Pertanyaan</label>
+              <input type="text" data-key="faq_1_q" placeholder="Pertanyaan...">
+              <label>FAQ 1 — Jawaban</label>
+              <textarea data-key="faq_1_a" rows="2" placeholder="Jawaban..."></textarea>
+            </div>
+            <div class="lv-faq-item">
+              <label>FAQ 2 — Pertanyaan</label>
+              <input type="text" data-key="faq_2_q" placeholder="Pertanyaan...">
+              <label>FAQ 2 — Jawaban</label>
+              <textarea data-key="faq_2_a" rows="2" placeholder="Jawaban..."></textarea>
+            </div>
+            <div class="lv-faq-item">
+              <label>FAQ 3 — Pertanyaan</label>
+              <input type="text" data-key="faq_3_q" placeholder="Pertanyaan...">
+              <label>FAQ 3 — Jawaban</label>
+              <textarea data-key="faq_3_a" rows="2" placeholder="Jawaban..."></textarea>
+            </div>
+          </div>
+        </details>
+
+        <!-- SECTION: APPLY (REDESIGN) -->
+        <div class="lv-apply">
+          <div class="lv-apply-inner">
+
+            <div class="lv-apply-title">
+              <i class="fas fa-rocket"></i>
+              Publish ke Landing Page
+            </div>
+
+            <div class="lv-apply-subtitle">
+              Semua data dari dashboard ini akan di-apply ke <b>undangan.html</b>.
+              Backup otomatis disimpan (max 5).
+            </div>
+
+            <div class="lv-apply-checklist">
+              <span class="lv-apply-check"><i class="fas fa-check"></i> Hero</span>
+              <span class="lv-apply-check"><i class="fas fa-check"></i> Preview HP</span>
+              <span class="lv-apply-check"><i class="fas fa-check"></i> Meta Stat</span>
+              <span class="lv-apply-check"><i class="fas fa-check"></i> FAQ</span>
+              <span class="lv-apply-check"><i class="fas fa-check"></i> Showcase Premium</span>
+            </div>
+
+            <div class="lv-apply-actions">
+              <button class="lv-apply-btn" id="lvApplyBtn" onclick="applyLandingToHtml()">
+                <i class="fas fa-rocket"></i> Generate Undangan.html
+              </button>
+              <button class="lv-apply-preview-btn" onclick="previewLanding()">
+                <i class="fas fa-eye"></i> Preview
+              </button>
+            </div>
+
+            <div class="lv-apply-status" id="lvApplyStatus">
+              Belum pernah generate di sesi ini
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SAVE FEEDBACK -->
+      <div class="lv-toast" id="lvToast"></div>
+
+    </div>
+  </div>
+  <!-- ═══ TOOLKIT VIEW ═══ -->
+    <div class="tk" id="toolkitView" style="display:none;">
+
+      <!-- HEADER -->
+      <div class="tk-header">
+        <button class="tk-back" onclick="closeToolkit()">
+          <i class="fas fa-arrow-left"></i> Kembali
+        </button>
+        <div class="tk-title">
+          <i class="fas fa-book"></i> Katalog & Tools
+        </div>
+        <div class="tk-spacer"></div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tk-tabs">
+        <button class="tk-tab active" data-tab="katalog" onclick="switchToolkitTab('katalog')">
+          <i class="fas fa-tags"></i> Katalog
+        </button>
+        <button class="tk-tab" data-tab="intake" onclick="switchToolkitTab('intake')">
+          <i class="fas fa-clipboard-list"></i> Data Intake
+        </button>
+        <button class="tk-tab" data-tab="tools" onclick="switchToolkitTab('tools')">
+          <i class="fas fa-tools"></i> Tools
+        </button>
+        <button class="tk-tab" data-tab="wa" onclick="switchToolkitTab('wa')">
+          <i class="fab fa-whatsapp"></i> WA Template
+        </button>
+      </div>
+
+      <!-- PANEL: KATALOG -->
+      <div class="tk-panel active" id="tk-panel-katalog">
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <i class="fas fa-tags"></i>
+            <h3>Pricelist ZANA STUDIO</h3>
+            <span class="tk-badge">Copy & Paste ke WA</span>
+          </div>
+          <div class="tk-card-body">
+            <textarea class="tk-content" id="tk-pricelist" readonly rows="20">*ZANA STUDIO — Pricelist 2026* ✨
+
+🌿 *MINIMALIS* — Rp 50rb
+  Galeri 5 foto · Revisi 2x · Hosting 1 bln
+  + RSVP Online · Musik Latar · Peta Lokasi
+
+💎 *ELEGAN* — Rp 90rb
+  Galeri 6 foto · Revisi 4x · Hosting 3 bln
+  + Love Story · 4 Tema Eksklusif · Bottom Nav
+
+👑 *PREMIUM* — Rp 115rb 🔥 TERLARIS
+  (dari Rp 250rb)
+  Galeri 12 foto · Revisi 8x · Hosting 4 bln
+  + Love Story · Amplop 3D · Kado Digital
+  + Doa & Adab · 4 Tema Eksklusif
+
+👑✨ *PLATINUM* — Rp 135rb ✦ SIGNATURE
+  (dari Rp 300rb)
+  Galeri Unlimited · Revisi 12x · Hosting 5 bln
+  + QR Check-In Scanner (eksklusif)
+  + Live Streaming · Wedding Hashtag
+  + Video Preloader + Suara · Efek 3D Card
+  + Musik Etnik · Multi-Tema Adat
+
+━━━━━━━━━━━━━━━━━━
+📞 WA: 0838-9389-7346
+📷 @zanastudio
+🌐 hbw.my.id/undangan.html
+
+⚡ Fast Response 24 Jam
+⏱️ Pengerjaan 24 Jam
+💳 Bayar Setelah Jadi
+Mulai dari Rp 50.000</textarea>
+            <div class="tk-actions">
+              <button class="tk-btn tk-btn-primary" onclick="copyToolkit('tk-pricelist')">
+                <i class="fas fa-copy"></i> Copy Pricelist
+              </button>
+              <button class="tk-btn tk-btn-ghost" onclick="resetToolkit('tk-pricelist')">
+                <i class="fas fa-rotate"></i> Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: INTAKE -->
+      <div class="tk-panel" id="tk-panel-intake">
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <i class="fas fa-gem"></i>
+            <h3>Template Data Intake — ELEGAN</h3>
+            <span class="tk-badge">Rp 90rb</span>
+          </div>
+          <div class="tk-card-body">
+            <textarea class="tk-content" id="tk-intake-elegan" readonly rows="15">Halo Kak 🙏
+Order paket *ELEGAN* sudah kami terima.
+
+Isi data ini ya Kak — tinggal ganti *CONTOH* dengan data Kakak :
+
+━━━━━━━━━━━━━━━━━━
+📝 *MEMPELAI*
+
+*Calon Pria:*
+Nama lengkap = Rangga Adyatma, S.T.
+Nama panggilan = Rangga
+Putra ke = Putra pertama
+Nama Bapak = Bapak Surya Adyatma
+Nama Ibu = Ibu Dewi Larasati
+Instagram = @ranggaadyatma
+
+*Calon Wanita:*
+Nama lengkap = Sekar Ayu Maharani, S.Psi.
+Nama panggilan = Sekar
+Putri ke = Putri kedua
+Nama Bapak = Bapak Bagus Maharani
+Nama Ibu = Ibu Ratna Kusuma
+Instagram = @sekarayuu
+
+━━━━━━━━━━━━━━━━━━
+📅 *ACARA*
+
+Tagline = A Journey Among The Stars
+Tanggal akad = Sabtu, 20 Juni 2027
+Jam akad = 09.00 WIB — Selesai
+Lokasi akad = Masjid Agung, Jl. Malioboro No. 1, Yogyakarta
+Link Maps akad = https://maps.google.com/?q=Masjid+Agung+Yogyakarta
+Tanggal resepsi = Sabtu, 20 Juni 2027
+Jam resepsi = 11.00 WIB — 14.00 WIB
+Lokasi resepsi = Pendopo Agung Kraton, Jl. Malioboro No. 1
+Link Maps resepsi = https://maps.google.com/?q=Pendopo+Agung
+
+━━━━━━━━━━━━━━━━━━
+💕 *LOVE STORY* (min 3 momen)
+
+Momen 1: Tahun = 2018, Judul = Awal Bertemu, Cerita = Pertemuan pertama di acara alumni.
+Momen 2: Tahun = 2019, Judul = Mulai Dekat, Cerita = Pesan singkat jadi percakapan panjang.
+Momen 3: Tahun = 2025, Judul = Lamaran, Cerita = Di depan keluarga besar, aku melamar dia.
+
+━━━━━━━━━━━━━━━━━━
+💳 *KADO DIGITAL*
+Bank 1 = BCA, Nomor = 1234567890, a.n. = Rangga Adyatma
+Bank 2 = Mandiri, Nomor = 9876543210, a.n. = Sekar Ayu Maharani
+Alamat kirim kado = Jl. Malioboro No. 1, Yogyakarta
+
+━━━━━━━━━━━━━━━━━━
+🕌 *DOA* = biar kami siapkan
+
+━━━━━━━━━━━━━━━━━━
+🎨 *TEMA* (1-4) = 1
+1 = Celestial, 2 = Botanical, 3 = Royal Sapphire, 4 = Blush Romance
+
+━━━━━━━━━━━━━━━━━━
+📸 *FOTO* kirim 6 foto (1 cover + 5 galeri)
+
+━━━━━━━━━━━━━━━━━━
+💰 Total Rp 90.000 — Bayar setelah undangan jadi
+⏱️ Estimasi 24 jam</textarea>
+            <div class="tk-actions">
+              <button class="tk-btn tk-btn-primary" onclick="copyToolkit('tk-intake-elegan')">
+                <i class="fas fa-copy"></i> Copy Intake Elegan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <i class="fas fa-crown"></i>
+            <h3>Template Data Intake — PREMIUM</h3>
+            <span class="tk-badge tk-badge-gold">Rp 115rb</span>
+          </div>
+          <div class="tk-card-body">
+            <textarea class="tk-content" id="tk-intake-premium" readonly rows="15">Halo Kak 🙏
+Order paket *PREMIUM* sudah kami terima.
+Paket terlaris kami 🔥
+
+Isi data ini ya Kak — tinggal ganti *CONTOH* dengan data Kakak :
+
+━━━━━━━━━━━━━━━━━━
+📝 *MEMPELAI*
+
+*Calon Pria:*
+Nama lengkap = Fajar Ramadhan, S.T.
+Nama panggilan = Fajar
+Putra ke = Putra pertama
+Nama Bapak = Bapak Sutrisno
+Nama Ibu = Ibu Yuni
+Instagram = @fajarramadhan
+Quote = Aku mencintaimu karena kamu adalah kamu.
+
+*Calon Wanita:*
+Nama lengkap = Citra Maharani, S.Psi.
+Nama panggilan = Citra
+Putri ke = Putri kedua
+Nama Bapak = Bapak Darmawan
+Nama Ibu = Ibu Ratna
+Instagram = @citramaharani
+Quote = Kamu adalah rumah untuk hatiku.
+
+━━━━━━━━━━━━━━━━━━
+📅 *ACARA*
+Tagline = The Eternal Bond
+Cover eyebrow = The Eternal Wedding Of
+Tanggal display = Sabtu, 8 Agustus 2026
+Tanggal short = 08 · 08 · 2026
+Hashtag = #FajarCitraForever
+Tanggal akad = Sabtu, 8 Agustus 2026
+Jam akad = 09.00 WIB — Selesai
+Lokasi akad = Gedung Graha Wisata TMII, Jakarta
+Link Maps akad = https://maps.google.com/?q=Graha+Wisata+TMII
+Tanggal resepsi = Sabtu, 8 Agustus 2026
+Jam resepsi = 11.00 WIB — Selesai
+Lokasi resepsi = Gedung Graha Wisata TMII, Jakarta
+Link Maps resepsi = https://maps.google.com/?q=Graha+Wisata+TMII
+
+━━━━━━━━━━━━━━━━━━
+💕 *LOVE STORY* (min 5 momen)
+Momen 1: Tahun = 2018, Judul = Awal Bertemu, Cerita = Pertemuan pertama di acara alumni.
+Momen 2: Tahun = 2019, Judul = Mulai Dekat, Cerita = Pesan singkat jadi percakapan panjang.
+Momen 3: Tahun = 2021, Judul = Memutuskan Bersama, Cerita = Kami memutuskan untuk serius.
+Momen 4: Tahun = 2025, Judul = Lamaran, Cerita = Di depan keluarga besar, aku melamar dia.
+Momen 5: Tahun = 2026, Judul = Menuju Halal, Cerita = Bismillah, kami melangkah ke jenjang berikutnya.
+
+━━━━━━━━━━━━━━━━━━
+💌 *JANJI (VOWS)*
+Janji pria = Aku berjanji untuk mencintaimu dalam suka maupun duka.
+Janji wanita = Aku berjanji untuk setia dan menjadi tempat pulangmu.
+
+━━━━━━━━━━━━━━━━━━
+💳 *KADO DIGITAL*
+Bank 1 = BCA, Nomor = 1234567890, a.n. = Fajar Ramadhan
+Bank 2 = Mandiri, Nomor = 9876543210, a.n. = Citra Maharani
+Alamat kirim kado = Jl. Raya TMII, Jakarta Timur
+
+━━━━━━━━━━━━━━━━━━
+🕌 *DOA & ADAB* = biar kami siapkan
+
+━━━━━━━━━━━━━━━━━━
+🎨 *TEMA* (1-4) = 1
+1 = Eternal Luxury, 2 = Royal Maroon, 3 = Sakura Blossom, 4 = Aurora Night
+
+━━━━━━━━━━━━━━━━━━
+📸 *FOTO* kirim 12 foto (1 cover + 2 solo + 9 galeri)
+
+━━━━━━━━━━━━━━━━━━
+💰 Total Rp 115.000 — Bayar setelah undangan jadi
+⏱️ Estimasi 24 jam</textarea>
+            <div class="tk-actions">
+              <button class="tk-btn tk-btn-primary" onclick="copyToolkit('tk-intake-premium')">
+                <i class="fas fa-copy"></i> Copy Intake Premium
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <i class="fas fa-crown"></i>
+            <h3>Template Data Intake — PLATINUM</h3>
+            <span class="tk-badge tk-badge-emerald">Rp 135rb</span>
+          </div>
+          <div class="tk-card-body">
+            <textarea class="tk-content" id="tk-intake-platinum" readonly rows="15">Halo Kak 🙏
+Order paket *PLATINUM* sudah kami terima.
+Paket SIGNATURE kami — paling eksklusif ✨
+
+Isi data ini ya Kak — tinggal ganti *CONTOH* dengan data Kakak :
+
+━━━━━━━━━━━━━━━━━━
+📝 *MEMPELAI*
+
+*Calon Pria:*
+Nama lengkap = Rangga Adyatma, S.T.
+Nama panggilan = Rangga
+Putra ke = Putra pertama
+Nama Bapak = Bapak Surya Adyatma
+Nama Ibu = Ibu Dewi Larasati
+Instagram = @ranggaadyatma
+Quote = Kamu adalah universe yang aku pilih untuk tinggali.
+Wayang = gatotkaca
+
+*Calon Wanita:*
+Nama lengkap = Sekar Ayu Maharani, S.Psi.
+Nama panggilan = Sekar
+Putri ke = Putri kedua
+Nama Bapak = Bapak Bagus Maharani
+Nama Ibu = Ibu Ratna Kusuma
+Instagram = @sekarayuu
+Quote = Kamu adalah bintang yang aku jadikan arah pulang.
+Wayang = srikandi
+
+━━━━━━━━━━━━━━━━━━
+📅 *ACARA*
+Tagline (Inggris) = A Journey Among The Stars
+Tagline Jawa = Lelakon Gusti Ingkang Maha Kuasa
+Cover eyebrow (Inggris) = The Wedding Celebration Of
+Cover eyebrow Jawa = Pahargyan Dhaup Ageng
+Tanggal display = Sabtu, 20 Juni 2027
+Tanggal short = 20 · 06 · 2027
+Tanggal Jawa = Setu Kliwon, 20 Juni 2027
+Hashtag = #RanggaSekarForever
+Tanggal akad = Sabtu, 20 Juni 2027
+Jam akad = 09.00 WIB — Selesai
+Lokasi akad = Pendopo Agung Kraton, Jl. Malioboro No. 1, Yogyakarta
+Nama lokasi Jawa = Pendhapa Ageng Kraton
+Link Maps akad = https://maps.google.com/?q=Pendopo+Agung
+Tanggal resepsi = Sabtu, 20 Juni 2027
+Jam resepsi = 11.00 WIB — 14.00 WIB
+Lokasi resepsi = Pendopo Agung Kraton, Jl. Malioboro No. 1
+Nama lokasi Jawa = Pendhapa Ageng Kraton
+Link Maps resepsi = https://maps.google.com/?q=Pendopo+Agung
+
+━━━━━━━━━━━━━━━━━━
+💕 *LOVE STORY* (min 5 momen)
+Momen 1: Tahun = 2018, Judul = Awal Bertemu, Judul Jawa = Sepisan Kapethuk, Cerita = Pertemuan pertama di acara alumni.
+Momen 2: Tahun = 2019, Judul = Mulai Dekat, Judul Jawa = Wiwit Cedhak, Cerita = Pesan singkat jadi percakapan panjang.
+Momen 3: Tahun = 2021, Judul = Memutuskan Bersama, Judul Jawa = Mutusake Bebarengan, Cerita = Setelah 3 tahun saling mengenal, kami memutuskan serius.
+Momen 4: Tahun = 2025, Judul = Lamaran, Judul Jawa = Nglamar, Cerita = Di depan keluarga besar, dengan restu kedua orang tua.
+Momen 5: Tahun = 2027, Judul = Menuju Halal, Judul Jawa = Muju Halal, Cerita = Bismillah, kami melangkah ke jenjang berikutnya.
+
+━━━━━━━━━━━━━━━━━━
+💌 *JANJI (VOWS)*
+Janji pria = Aku berjanji untuk mencintaimu dalam suka maupun duka.
+Janji wanita = Aku berjanji untuk setia dan menjadi tempat pulangmu.
+
+━━━━━━━━━━━━━━━━━━
+💳 *KADO DIGITAL*
+Bank 1 = BCA, Nomor = 1234567890, a.n. = Rangga Adyatma
+Bank 2 = Mandiri, Nomor = 9876543210, a.n. = Sekar Ayu Maharani
+Alamat kirim kado = Pendopo Agung, Jl. Malioboro No. 1, Yogyakarta
+Nomor telepon = 083893897346
+QRIS = (kirim gambar QRIS kalau ada, atau tulis "tidak ada")
+
+━━━━━━━━━━━━━━━━━━
+🕌 *DOA & ADAB* = biar kami siapkan
+
+━━━━━━━━━━━━━━━━━━
+🏛️ *TEMA ADAT* = 1 (Adat Jawa Kraton)
+
+━━━━━━━━━━━━━━━━━━
+📺 *LIVE STREAMING* = link YouTube atau "tidak perlu"
+
+━━━━━━━━━━━━━━━━━━
+🎵 *MUSIK* = Gending Jawa — Klenengan
+
+━━━━━━━━━━━━━━━━━━
+🎨 *DRESSCODE* = 4 warna dresscode
+
+━━━━━━━━━━━━━━━━━━
+📸 *FOTO* kirim 15-20 foto (cover + solo + prewedding + galeri)
+
+━━━━━━━━━━━━━━━━━━
+💰 Total Rp 135.000 — Bayar setelah undangan jadi
+⏱️ Estimasi 24 jam</textarea>
+            <div class="tk-actions">
+              <button class="tk-btn tk-btn-primary" onclick="copyToolkit('tk-intake-platinum')">
+                <i class="fas fa-copy"></i> Copy Intake Platinum
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: TOOLS -->
+      <div class="tk-panel" id="tk-panel-tools">
+        <div class="tk-tools-grid">
+          <a href="/generate-link.html" target="_blank" class="tk-tool-card">
+            <div class="tk-tool-icon tk-tool-icon-rose"><i class="fas fa-link"></i></div>
+            <div class="tk-tool-info">
+              <h4>Generator Link Tamu</h4>
+              <p>Bikin link personal per tamu (?to=Nama)</p>
+            </div>
+            <i class="fas fa-external-link-alt tk-tool-arrow"></i>
+          </a>
+          <a href="/undangan-adat-jawa/scan.html" target="_blank" class="tk-tool-card">
+            <div class="tk-tool-icon tk-tool-icon-emerald"><i class="fas fa-qrcode"></i></div>
+            <div class="tk-tool-info">
+              <h4>QR Scanner Panitia</h4>
+              <p>Scan QR tamu untuk check-in kehadiran</p>
+            </div>
+            <i class="fas fa-external-link-alt tk-tool-arrow"></i>
+          </a>
+          <a href="/undangan-adat-jawa/scan-debug.html" target="_blank" class="tk-tool-card">
+            <div class="tk-tool-icon tk-tool-icon-gold"><i class="fas fa-bug"></i></div>
+            <div class="tk-tool-info">
+              <h4>Debug Scanner</h4>
+              <p>Cek status QR scanner + Firebase</p>
+            </div>
+            <i class="fas fa-external-link-alt tk-tool-arrow"></i>
+          </a>
+          <a href="https://hbw.my.id/undangan.html" target="_blank" class="tk-tool-card">
+            <div class="tk-tool-icon tk-tool-icon-rose"><i class="fas fa-globe"></i></div>
+            <div class="tk-tool-info">
+              <h4>Landing Page</h4>
+              <p>Preview landing undangan.html</p>
+            </div>
+            <i class="fas fa-external-link-alt tk-tool-arrow"></i>
+          </a>
+          <a href="https://console.firebase.google.com/project/undangan-web-acbb8/database/undangan-web-acbb8-default-rtdb/data" target="_blank" class="tk-tool-card">
+            <div class="tk-tool-icon tk-tool-icon-gold"><i class="fas fa-database"></i></div>
+            <div class="tk-tool-info">
+              <h4>Firebase Console</h4>
+              <p>Liat data RSVP, ucapan, check-in</p>
+            </div>
+            <i class="fas fa-external-link-alt tk-tool-arrow"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- PANEL: WA TEMPLATE -->
+      <div class="tk-panel" id="tk-panel-wa">
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <i class="fab fa-whatsapp"></i>
+            <h3>WA Template — Greeting</h3>
+            <span class="tk-badge">Awal chat</span>
+          </div>
+          <div class="tk-card-body">
+            <textarea class="tk-content" id="tk-wa-greeting" readonly rows="8">Assalamualaikum Kak 🙏
+
+Terima kasih sudah menghubungi *ZANA STUDIO — Digital Invitations*.
+
+Kami menyediakan undangan digital pernikahan dengan 4 pilihan paket yang bisa disesuaikan dengan budget & kebutuhan Kakak.
+
+Boleh saya bantu jelaskan detailnya?
+
+Ini list paket kami 👇</textarea>
+            <div class="tk-actions">
+              <button class="tk-btn tk-btn-primary" onclick="copyToolkit('tk-wa-greeting')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <i class="fab fa-whatsapp"></i>
+            <h3>WA Template — Follow Up</h3>
+            <span class="tk-badge">Kalau belum balas</span>
+          </div>
+          <div class="tk-card-body">
+            <textarea class="tk-content" id="tk-wa-followup" readonly rows="12">Assalamualaikum Kak 🙏
+
+Follow up dari ZANA STUDIO nih.
+
+Kemarin Kakak tanya soal undangan digital, sudah ada gambaran mau paket yang mana?
+
+*PROMO masih berlaku:*
+• Premium: Rp 115rb (dari 250rb) — HEMAT 54%
+• Platinum: Rp 135rb (dari 300rb) — HEMAT 55%
+
+*Slot pengerjaan terbatas* tiap minggu, bisa chat kami buat lock schedule 📅
+
+Kalau masih ragu, boleh konsultasi GRATIS dulu:
+• Mau tema apa?
+• Budget range berapa?
+• Kapan acaranya?
+
+Saya bantu carikan yang paling cocok 💎
+
+📞 0838-9389-7346</textarea>
+            <div class="tk-actions">
+              <button class="tk-btn tk-btn-primary" onclick="copyToolkit('tk-wa-followup')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <i class="fab fa-whatsapp"></i>
+            <h3>WA Template — Undangan Sudah Jadi</h3>
+            <span class="tk-badge">Kirim preview</span>
+          </div>
+          <div class="tk-card-body">
+            <textarea class="tk-content" id="tk-wa-preview" readonly rows="14">Alhamdulillah Kak, undangan sudah selesai 🎉
+
+📎 *Preview:*
+[link]
+
+Silakan dicek dulu ya Kak:
+✅ Data mempelai
+✅ Tanggal & lokasi
+✅ Foto
+✅ Tema
+✅ Fitur
+
+Kalau ada yang perlu direvisi, kabari saya ya
+(Revisi [X]x sesuai paket).
+
+Kalau sudah OK semua, tinggal pelunasan:
+💰 Total: *Rp [jumlah]*
+🏦 Transfer ke BCA 1234567890 a.n. [nama]
+
+Setelah konfirmasi transfer, undangan langsung LIVE ✅</textarea>
+            <div class="tk-actions">
+              <button class="tk-btn tk-btn-primary" onclick="copyToolkit('tk-wa-preview')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tk-card">
+          <div class="tk-card-head">
+            <i class="fab fa-whatsapp"></i>
+            <h3>WA Template — Setelah Lunas</h3>
+            <span class="tk-badge">Undangan LIVE</span>
+          </div>
+          <div class="tk-card-body">
+            <textarea class="tk-content" id="tk-wa-live" readonly rows="18">Alhamdulillah, pembayaran diterima Kak ✅
+
+Undangan sudah LIVE di:
+📎 [link final]
+
+Silakan share ke keluarga & tamu undangan ya.
+
+Fitur tambahan yang bisa Kakak gunakan:
+📱 *Generator link tamu personal:*
+hbw.my.id/generate-link.html
+(ketik nama tamu → dapat link unik mereka)
+
+📷 *QR Check-In untuk panitia:*
+hbw.my.id/undangan-adat-jawa/scan.html
+(scan QR tamu untuk tracking kehadiran)
+
+Kalau ada pertanyaan, chat saya kapan aja ya Kak 💕
+
+_Selamat menempuh hidup baru, semoga sakinah mawaddah warahmah_ 🤲</textarea>
+            <div class="tk-actions">
+              <button class="tk-btn tk-btn-primary" onclick="copyToolkit('tk-wa-live')">
+                <i class="fas fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sbar" id="saveBar" style="display:none;">
+    <button class="pv" onclick="openPreview()">Preview</button>
+    <button class="sv" id="saveBtn" onclick="saveData()">Simpan</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="zana-dash.js?v=1793190982"></script>
+</body>
+</html>

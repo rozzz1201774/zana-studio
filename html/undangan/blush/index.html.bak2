@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FDF5F3">
+<title>Arka & Keisha — Undangan Pernikahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Raleway:wght@200;300;400;500;600&family=Italianno&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== PRELOADER — ROSE BLOOM ==================== -->
+<div class="preloader" id="preloader">
+  <div class="rose-bloom">
+    <svg viewBox="0 0 200 200" class="rose-svg">
+      <defs>
+        <radialGradient id="petalGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F8D7DA"/>
+          <stop offset="100%" stop-color="#E8A8B0"/>
+        </radialGradient>
+      </defs>
+      <g class="petals-ring">
+        <ellipse class="petal-bloom" cx="100" cy="60" rx="22" ry="34" fill="url(#petalGrad)" opacity="0.9" transform="rotate(0 100 100)"/>
+        <ellipse class="petal-bloom" cx="100" cy="60" rx="22" ry="34" fill="url(#petalGrad)" opacity="0.9" transform="rotate(45 100 100)"/>
+        <ellipse class="petal-bloom" cx="100" cy="60" rx="22" ry="34" fill="url(#petalGrad)" opacity="0.9" transform="rotate(90 100 100)"/>
+        <ellipse class="petal-bloom" cx="100" cy="60" rx="22" ry="34" fill="url(#petalGrad)" opacity="0.9" transform="rotate(135 100 100)"/>
+        <ellipse class="petal-bloom" cx="100" cy="60" rx="22" ry="34" fill="url(#petalGrad)" opacity="0.9" transform="rotate(180 100 100)"/>
+        <ellipse class="petal-bloom" cx="100" cy="60" rx="22" ry="34" fill="url(#petalGrad)" opacity="0.9" transform="rotate(225 100 100)"/>
+        <ellipse class="petal-bloom" cx="100" cy="60" rx="22" ry="34" fill="url(#petalGrad)" opacity="0.9" transform="rotate(270 100 100)"/>
+        <ellipse class="petal-bloom" cx="100" cy="60" rx="22" ry="34" fill="url(#petalGrad)" opacity="0.9" transform="rotate(315 100 100)"/>
+      </g>
+      <g class="rose-center">
+        <circle cx="100" cy="100" r="20" fill="#E8A8B0"/>
+        <circle cx="100" cy="100" r="12" fill="#F8D7DA"/>
+        <circle cx="100" cy="100" r="5" fill="#D4868F"/>
+      </g>
+      <text class="rose-text" x="100" y="180" text-anchor="middle">ARKA & KEISHA</text>
+    </svg>
+  </div>
+  <p class="preload-text">MENYIAPKAN SESUATU YANG INDAH</p>
+</div>
+
+<!-- ==================== BACKGROUND ==================== -->
+<div class="bg-layer">
+  <div class="bg-wash bg-1"></div>
+  <div class="bg-wash bg-2"></div>
+  <div class="bg-wash bg-3"></div>
+  <div class="bg-grain"></div>
+</div>
+<canvas id="petalCanvas"></canvas>
+
+<!-- ==================== MUSIC BTN ==================== -->
+<button class="music-btn" id="musicBtn" aria-label="Musik">
+  <svg viewBox="0 0 100 100" class="music-rose">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="0.8"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 3"/>
+  </svg>
+  <i class="fa-solid fa-heart"></i>
+</button>
+
+<div class="progress" id="progress"></div>
+
+<!-- ==================== SIDE DOTS ==================== -->
+<div class="side-dots" id="sideDots">
+  <a href="#cover" class="dot active" data-label="Beranda"></a>
+  <a href="#couple" class="dot" data-label="Mempelai"></a>
+  <a href="#countdown" class="dot" data-label="Hitung Hari"></a>
+  <a href="#events" class="dot" data-label="Acara"></a>
+  <a href="#story" class="dot" data-label="Cerita"></a>
+  <a href="#gallery" class="dot" data-label="Galeri"></a>
+  <a href="#rsvp" class="dot" data-label="RSVP"></a>
+</div>
+
+<!-- ==================== COVER ==================== -->
+<section class="cover" id="cover">
+  <div class="cover-bg-blobs">
+    <div class="blob b-1"></div>
+    <div class="blob b-2"></div>
+    <div class="blob b-3"></div>
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-top">
+      <svg class="top-flourish" viewBox="0 0 200 40">
+        <path class="flourish-line" d="M 20 20 Q 60 5, 100 20 Q 140 35, 180 20" fill="none" stroke="currentColor" stroke-width="0.8"/>
+        <circle class="flourish-dot" cx="100" cy="20" r="3" fill="currentColor"/>
+        <circle class="flourish-dot" cx="60" cy="14" r="2" fill="currentColor"/>
+        <circle class="flourish-dot" cx="140" cy="26" r="2" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <p class="cover-eyebrow">Undangan Pernikahan</p>
+
+    <h1 class="cover-names">
+      <span class="name-part" data-text="Arka Mahendra"></span>
+      <span class="amp-display">&</span>
+      <span class="name-part" data-text="Keisha Anindita"></span>
+    </h1>
+
+    <div class="cover-date-orn">
+      <span class="date-flower">❀</span>
+      <span class="cover-date">14 · 03 · 2027</span>
+      <span class="date-flower">❀</span>
+    </div>
+
+    <div class="cover-guest">
+      <p class="guest-label">Kepada</p>
+      <h3 class="guest-name" id="guestName">Tamu Undangan</h3>
+      <p class="guest-hint">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+    </div>
+
+    <button class="open-btn" id="openBtn">
+      <span class="btn-bg"></span>
+      <span class="btn-text">
+        <i class="fa-regular fa-envelope-open"></i>
+        Buka Undangan
+      </span>
+      <span class="btn-glow"></span>
+    </button>
+  </div>
+
+  <div class="cover-bottom-petals">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<!-- ==================== MIST BLOOM TRANSITION ==================== -->
+<div class="mist-transition" id="mist">
+  <div class="mist-core"></div>
+</div>
+
+<!-- ==================== MAIN ==================== -->
+<main class="main" id="main">
+
+  <!-- HERO QUOTE -->
+  <section class="section hero" data-section="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-flower-deco">
+          <svg viewBox="0 0 80 80" class="hero-bloom">
+            <g class="bloom-petal" opacity="0">
+              <ellipse cx="40" cy="24" rx="10" ry="16" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(0 40 40)"/>
+              <ellipse cx="40" cy="24" rx="10" ry="16" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(60 40 40)"/>
+              <ellipse cx="40" cy="24" rx="10" ry="16" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(120 40 40)"/>
+              <ellipse cx="40" cy="24" rx="10" ry="16" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(180 40 40)"/>
+              <ellipse cx="40" cy="24" rx="10" ry="16" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(240 40 40)"/>
+              <ellipse cx="40" cy="24" rx="10" ry="16" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(300 40 40)"/>
+            </g>
+            <circle cx="40" cy="40" r="4" fill="currentColor" opacity="0.4"/>
+          </svg>
+        </div>
+
+        <p class="bismillah blur-reveal">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <p class="quote blur-reveal">
+          "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu dapat ketenangan hati dan menjadikan kasih sayang di antara kamu. Sesungguhnya yang demikian itu menjadi tanda-tanda kebesaran-Nya bagi orang-orang yang berpikir."
+        </p>
+        <p class="quote-src blur-reveal">— QS. Ar-Rum : 21 —</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MEMPELAI ==================== -->
+  <section class="section couple" id="couple" data-section="couple">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <span class="section-script">The Beloved</span>
+        <h2 class="section-title">Mempelai</h2>
+        <div class="title-divider">
+          <span></span>
+          <i class="fa-solid fa-heart"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="couple-layout">
+        <article class="person-oval blur-reveal">
+          <div class="oval-wrap">
+            <svg class="oval-wreath" viewBox="0 0 300 400">
+              <defs>
+                <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E8C4A8"/>
+                  <stop offset="50%" stop-color="#D4A088"/>
+                  <stop offset="100%" stop-color="#B88468"/>
+                </linearGradient>
+              </defs>
+              <ellipse class="wreath-ring" cx="150" cy="200" rx="130" ry="170" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.2" stroke-dasharray="800" stroke-dashoffset="800"/>
+              <g class="wreath-roses" fill="none" stroke="#D4A088" stroke-width="0.8">
+                <g transform="translate(150 40) rotate(0)">
+                  <circle cx="0" cy="0" r="6"/>
+                  <circle cx="0" cy="0" r="3"/>
+                </g>
+                <g transform="translate(270 200) rotate(90)">
+                  <circle cx="0" cy="0" r="6"/>
+                  <circle cx="0" cy="0" r="3"/>
+                </g>
+                <g transform="translate(150 360) rotate(180)">
+                  <circle cx="0" cy="0" r="6"/>
+                  <circle cx="0" cy="0" r="3"/>
+                </g>
+                <g transform="translate(30 200) rotate(270)">
+                  <circle cx="0" cy="0" r="6"/>
+                  <circle cx="0" cy="0" r="3"/>
+                </g>
+              </g>
+            </svg>
+            <div class="oval-photo">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Arka Mahendra">
+            </div>
+            <div class="oval-glow"></div>
+          </div>
+          <div class="person-info">
+            <p class="person-role">Mempelai Pria</p>
+            <h3 class="person-name">Arka Mahendra</h3>
+            <p class="person-title">S.T., M.T.</p>
+            <p class="person-parents">
+              Putra dari<br>
+              <strong>Bapak Ir. Wibowo Mahendra</strong><br>
+              & <strong>Ibu Dra. Sari Puspita</strong>
+            </p>
+            <a href="https://instagram.com/arkamahendra" target="_blank" class="ig-link">
+              <i class="fa-brands fa-instagram"></i>
+              @arkamahendra
+            </a>
+          </div>
+        </article>
+
+        <div class="amp-heart blur-reveal">
+          <span class="amp-line"></span>
+          <span class="amp-script">&</span>
+          <span class="amp-line"></span>
+        </div>
+
+        <article class="person-oval blur-reveal">
+          <div class="oval-wrap">
+            <svg class="oval-wreath" viewBox="0 0 300 400">
+              <ellipse class="wreath-ring" cx="150" cy="200" rx="130" ry="170" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.2" stroke-dasharray="800" stroke-dashoffset="800"/>
+              <g class="wreath-roses" fill="none" stroke="#D4A088" stroke-width="0.8">
+                <g transform="translate(150 40) rotate(0)">
+                  <circle cx="0" cy="0" r="6"/>
+                  <circle cx="0" cy="0" r="3"/>
+                </g>
+                <g transform="translate(270 200) rotate(90)">
+                  <circle cx="0" cy="0" r="6"/>
+                  <circle cx="0" cy="0" r="3"/>
+                </g>
+                <g transform="translate(150 360) rotate(180)">
+                  <circle cx="0" cy="0" r="6"/>
+                  <circle cx="0" cy="0" r="3"/>
+                </g>
+                <g transform="translate(30 200) rotate(270)">
+                  <circle cx="0" cy="0" r="6"/>
+                  <circle cx="0" cy="0" r="3"/>
+                </g>
+              </g>
+            </svg>
+            <div class="oval-photo">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Keisha Anindita">
+            </div>
+            <div class="oval-glow"></div>
+          </div>
+          <div class="person-info">
+            <p class="person-role">Mempelai Wanita</p>
+            <h3 class="person-name">Keisha Anindita</h3>
+            <p class="person-title">S.Pd.</p>
+            <p class="person-parents">
+              Putri dari<br>
+              <strong>Bapak Dr. H. Rendra Anindita</strong><br>
+              & <strong>Ibu Hj. Dewi Larasati</strong>
+            </p>
+            <a href="https://instagram.com/keishaanindita" target="_blank" class="ig-link">
+              <i class="fa-brands fa-instagram"></i>
+              @keishaanindita
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COUNTDOWN — SWING TAGS ==================== -->
+  <section class="section countdown-sec" id="countdown" data-section="countdown">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <span class="section-script">Save The Date</span>
+        <h2 class="section-title">Menuju Hari Bahagia</h2>
+        <div class="title-divider">
+          <span></span>
+          <i class="fa-solid fa-heart"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="countdown-swing">
+        <div class="swing-tag blur-reveal">
+          <div class="tag-string"></div>
+          <div class="tag-body">
+            <span class="tag-num" id="cdDays">00</span>
+            <span class="tag-label">Hari</span>
+          </div>
+        </div>
+
+        <div class="swing-tag blur-reveal">
+          <div class="tag-string"></div>
+          <div class="tag-body">
+            <span class="tag-num" id="cdHours">00</span>
+            <span class="tag-label">Jam</span>
+          </div>
+        </div>
+
+        <div class="swing-tag blur-reveal">
+          <div class="tag-string"></div>
+          <div class="tag-body">
+            <span class="tag-num" id="cdMins">00</span>
+            <span class="tag-label">Menit</span>
+          </div>
+        </div>
+
+        <div class="swing-tag blur-reveal">
+          <div class="tag-string"></div>
+          <div class="tag-body">
+            <span class="tag-num" id="cdSecs">00</span>
+            <span class="tag-label">Detik</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="cd-target blur-reveal">
+        <i class="fa-solid fa-calendar-days"></i>
+        Minggu, 14 Maret 2027
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== EVENTS — RIBBON CARDS ==================== -->
+  <section class="section events" id="events" data-section="events">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <span class="section-script">The Celebration</span>
+        <h2 class="section-title">Rangkaian Acara</h2>
+        <div class="title-divider">
+          <span></span>
+          <i class="fa-solid fa-heart"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="events-stack">
+        <article class="event-ribbon blur-reveal">
+          <div class="ribbon-top">
+            <span class="ribbon-line"></span>
+            <span class="ribbon-icon">
+              <svg viewBox="0 0 40 40">
+                <path d="M 20 8 Q 26 8, 28 14 Q 30 20, 26 26 Q 20 28, 14 26 Q 10 20, 12 14 Q 14 8, 20 8 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="20" cy="18" r="3" fill="currentColor" opacity="0.3"/>
+              </svg>
+              <i class="fa-solid fa-ring"></i>
+            </span>
+            <span class="ribbon-line"></span>
+          </div>
+          <div class="ribbon-body">
+            <span class="event-label">Akad Nikah</span>
+            <h3 class="event-title">Masjid Agung Al-Azhar</h3>
+            <p class="event-date">Minggu, 14 Maret 2027</p>
+            <p class="event-time">08.00 — 10.00 WIB</p>
+            <p class="event-place">Jl. Sisingamangaraja No. 1<br>Kebayoran Baru, Jakarta Selatan</p>
+            <a href="https://maps.google.com/?q=Masjid+Agung+Al-Azhar" target="_blank" class="event-btn">
+              <i class="fa-solid fa-location-dot"></i> Buka Maps
+            </a>
+          </div>
+        </article>
+
+        <article class="event-ribbon blur-reveal">
+          <div class="ribbon-top">
+            <span class="ribbon-line"></span>
+            <span class="ribbon-icon">
+              <svg viewBox="0 0 40 40">
+                <path d="M 20 8 Q 26 8, 28 14 Q 30 20, 26 26 Q 20 28, 14 26 Q 10 20, 12 14 Q 14 8, 20 8 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="20" cy="18" r="3" fill="currentColor" opacity="0.3"/>
+              </svg>
+              <i class="fa-solid fa-champagne-glasses"></i>
+            </span>
+            <span class="ribbon-line"></span>
+          </div>
+          <div class="ribbon-body">
+            <span class="event-label">Resepsi</span>
+            <h3 class="event-title">The Grand Ballroom — Hotel Indonesia</h3>
+            <p class="event-date">Minggu, 14 Maret 2027</p>
+            <p class="event-time">11.00 — 14.00 WIB</p>
+            <p class="event-place">Jl. M.H. Thamrin No. 10<br>Menteng, Jakarta Pusat</p>
+            <a href="https://maps.google.com/?q=Hotel+Indonesia+Kempinski" target="_blank" class="event-btn">
+              <i class="fa-solid fa-location-dot"></i> Buka Maps
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Arka+%26+Keisha&dates=20270314T010000Z/20270314T070000Z&details=Dengan+sukacita+mengundang+Anda+untuk+hadir.&location=Hotel+Indonesia+Kempinski+Jakarta" target="_blank" class="calendar-btn blur-reveal">
+        <i class="fa-regular fa-calendar-plus"></i>
+        Simpan ke Kalender
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== STORY — CURVY PATH ==================== -->
+  <section class="section story" id="story" data-section="story">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <span class="section-script">Our Journey</span>
+        <h2 class="section-title">Cerita Kami</h2>
+        <div class="title-divider">
+          <span></span>
+          <i class="fa-solid fa-heart"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="curvy-timeline">
+        <svg class="curvy-path" viewBox="0 0 400 1200" preserveAspectRatio="none">
+          <path class="curve-line" d="M 200 0 Q 320 150, 200 300 Q 80 450, 200 600 Q 320 750, 200 900 Q 80 1050, 200 1200" fill="none" stroke="url(#roseGoldGrad)" stroke-width="1.5" stroke-dasharray="2000" stroke-dashoffset="2000"/>
+        </svg>
+
+        <article class="curvy-item ci-left blur-reveal">
+          <div class="curvy-petal">
+            <svg viewBox="0 0 40 40">
+              <path d="M 20 5 Q 30 10, 32 20 Q 30 30, 20 35 Q 10 30, 8 20 Q 10 10, 20 5 Z" fill="#E8A8B0" opacity="0.7"/>
+              <circle cx="20" cy="20" r="3" fill="#D4868F"/>
+            </svg>
+          </div>
+          <div class="curvy-card">
+            <span class="curvy-year">2018</span>
+            <h4>Awal Pertemuan</h4>
+            <p>Kami pertama bertemu di pernikahan sepupu di Yogyakarta. Sebuah kebetulan yang ternyata bukan kebetulan.</p>
+          </div>
+        </article>
+
+        <article class="curvy-item ci-right blur-reveal">
+          <div class="curvy-petal">
+            <svg viewBox="0 0 40 40">
+              <path d="M 20 5 Q 30 10, 32 20 Q 30 30, 20 35 Q 10 30, 8 20 Q 10 10, 20 5 Z" fill="#E8A8B0" opacity="0.7"/>
+              <circle cx="20" cy="20" r="3" fill="#D4868F"/>
+            </svg>
+          </div>
+          <div class="curvy-card">
+            <span class="curvy-year">2020</span>
+            <h4>Jatuh Cinta</h4>
+            <p>Pandemi memaksa kami berkomunikasi lewat layar. Justru dari situ kami saling mengenal lebih dalam.</p>
+          </div>
+        </article>
+
+        <article class="curvy-item ci-left blur-reveal">
+          <div class="curvy-petal">
+            <svg viewBox="0 0 40 40">
+              <path d="M 20 5 Q 30 10, 32 20 Q 30 30, 20 35 Q 10 30, 8 20 Q 10 10, 20 5 Z" fill="#E8A8B0" opacity="0.7"/>
+              <circle cx="20" cy="20" r="3" fill="#D4868F"/>
+            </svg>
+          </div>
+          <div class="curvy-card">
+            <span class="curvy-year">2025</span>
+            <h4>Lamaran di Ubud</h4>
+            <p>Di tengah sawah Ubud yang hijau, Arka melamar Keisha dengan cincin yang ia sembunyikan selama 3 bulan.</p>
+          </div>
+        </article>
+
+        <article class="curvy-item ci-right blur-reveal">
+          <div class="curvy-petal">
+            <svg viewBox="0 0 40 40">
+              <path d="M 20 5 Q 30 10, 32 20 Q 30 30, 20 35 Q 10 30, 8 20 Q 10 10, 20 5 Z" fill="#E8A8B0" opacity="0.7"/>
+              <circle cx="20" cy="20" r="3" fill="#D4868F"/>
+            </svg>
+          </div>
+          <div class="curvy-card">
+            <span class="curvy-year">2027</span>
+            <h4>Menuju Selamanya</h4>
+            <p>Dengan doa dan restu dari kedua keluarga, kami melangkah ke babak baru dalam hidup kami — selamanya.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALLERY — MASONRY ==================== -->
+  <section class="section gallery" id="gallery" data-section="gallery">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <span class="section-script">Captured Moments</span>
+        <h2 class="section-title">Galeri Kenangan</h2>
+        <div class="title-divider">
+          <span></span>
+          <i class="fa-solid fa-heart"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="masonry blur-reveal">
+        <figure class="m-item m-tall" data-src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80" alt="">
+          <span class="m-petal"></span>
+        </figure>
+        <figure class="m-item m-short" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80" alt="">
+          <span class="m-petal"></span>
+        </figure>
+        <figure class="m-item m-short" data-src="https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=700&q=80" alt="">
+          <span class="m-petal"></span>
+        </figure>
+        <figure class="m-item m-tall" data-src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=700&q=80" alt="">
+          <span class="m-petal"></span>
+        </figure>
+        <figure class="m-item m-tall" data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=80" alt="">
+          <span class="m-petal"></span>
+        </figure>
+        <figure class="m-item m-short" data-src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=80" alt="">
+          <span class="m-petal"></span>
+        </figure>
+        <figure class="m-item m-short" data-src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=80" alt="">
+          <span class="m-petal"></span>
+        </figure>
+        <figure class="m-item m-tall" data-src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=700&q=80" alt="">
+          <span class="m-petal"></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RSVP ==================== -->
+  <section class="section rsvp" id="rsvp" data-section="rsvp">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <span class="section-script">Be Our Guest</span>
+        <h2 class="section-title">Konfirmasi Kehadiran</h2>
+        <div class="title-divider">
+          <span></span>
+          <i class="fa-solid fa-heart"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="rsvp-frame blur-reveal">
+        <div class="frame-rose fr-tl"></div>
+        <div class="frame-rose fr-tr"></div>
+        <div class="frame-rose fr-bl"></div>
+        <div class="frame-rose fr-br"></div>
+
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="rose-input">
+            <label>Nama Anda</label>
+            <input type="text" id="rsvpName" required placeholder="Tulis nama lengkap">
+          </div>
+
+          <div class="rose-input">
+            <label>Kehadiran</label>
+            <select id="rsvpAttendance" required>
+              <option value="" disabled selected hidden>Pilih konfirmasi</option>
+              <option value="Hadir">Insya Allah Hadir</option>
+              <option value="Tidak Hadir">Mohon Maaf, Tidak Hadir</option>
+              <option value="Ragu-ragu">Masih Ragu-ragu</option>
+            </select>
+          </div>
+
+          <div class="rose-input">
+            <label>Ucapan & Doa</label>
+            <textarea id="rsvpMsg" rows="3" placeholder="Tulis pesan untuk mempelai"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span>Kirim Ucapan</span>
+            <i class="fa-solid fa-heart"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="rsvp-list" id="rsvpList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== GIFT — ENVELOPE ==================== -->
+  <section class="section gift" id="gift" data-section="gift">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <span class="section-script">Wedding Gift</span>
+        <h2 class="section-title">Tanda Kasih</h2>
+        <div class="title-divider">
+          <span></span>
+          <i class="fa-solid fa-heart"></i>
+          <span></span>
+        </div>
+        <p class="gift-desc">Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:</p>
+      </div>
+
+      <div class="gift-envelopes">
+        <article class="envelope blur-reveal">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <span class="env-bank">BCA</span>
+            <p class="env-num" id="rek1">7285019463</p>
+            <p class="env-name">a.n. Arka Mahendra</p>
+            <button class="env-copy" data-target="rek1">
+              <i class="fa-regular fa-copy"></i> Salin
+            </button>
+          </div>
+        </article>
+
+        <article class="envelope blur-reveal">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <span class="env-bank">Mandiri</span>
+            <p class="env-num" id="rek2">1390028351746</p>
+            <p class="env-name">a.n. Keisha Anindita</p>
+            <button class="env-copy" data-target="rek2">
+              <i class="fa-regular fa-copy"></i> Salin
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="gift-address blur-reveal">
+        <i class="fa-solid fa-house-chimney"></i>
+        <p>Kirim kado ke:</p>
+        <strong>Jl. Bunga Mawar No. 15, RT 03/RW 07<br>Kebayoran Baru, Jakarta Selatan 12120</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WISHES ==================== -->
+  <section class="section wishes" data-section="wishes">
+    <div class="container">
+      <div class="wishes-frame blur-reveal">
+        <svg class="wishes-flower" viewBox="0 0 80 80">
+          <g class="wf-petals">
+            <ellipse cx="40" cy="20" rx="9" ry="14" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(0 40 40)"/>
+            <ellipse cx="40" cy="20" rx="9" ry="14" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(72 40 40)"/>
+            <ellipse cx="40" cy="20" rx="9" ry="14" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(144 40 40)"/>
+            <ellipse cx="40" cy="20" rx="9" ry="14" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(216 40 40)"/>
+            <ellipse cx="40" cy="20" rx="9" ry="14" fill="none" stroke="currentColor" stroke-width="0.8" transform="rotate(288 40 40)"/>
+          </g>
+          <circle cx="40" cy="40" r="5" fill="currentColor" opacity="0.5"/>
+        </svg>
+        <p class="wishes-text">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.
+        </p>
+        <div class="wishes-sign">
+          <span>Arka</span>
+          <span class="sign-amp">&</span>
+          <span>Keisha</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-flourish">
+        <span></span>
+        <span class="flourish-dot"></span>
+        <span></span>
+      </div>
+      <p class="footer-brand">ARKA & KEISHA</p>
+      <p class="footer-date">14 . 03 . 2027</p>
+      <p class="footer-note">Dibuat dengan <i class="fa-solid fa-heart"></i> oleh ZANA STUDIO</p>
+    </div>
+  </footer>
+</main>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lb-nav lb-prev" id="lbPrev"><i class="fa-solid fa-chevron-left"></i></button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lb-count" id="lbCount">1 / 8</div>
+</div>
+
+<!-- ==================== BOTTOM NAV ==================== -->
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#cover" class="bn-item" data-nav="cover"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+  <a href="#couple" class="bn-item" data-nav="couple"><i class="fa-solid fa-heart"></i><span>Mempelai</span></a>
+  <a href="#events" class="bn-item" data-nav="events"><i class="fa-solid fa-calendar-day"></i><span>Acara</span></a>
+  <a href="#gallery" class="bn-item" data-nav="gallery"><i class="fa-solid fa-camera-retro"></i><span>Galeri</span></a>
+  <a href="#rsvp" class="bn-item" data-nav="rsvp"><i class="fa-solid fa-envelope"></i><span>RSVP</span></a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

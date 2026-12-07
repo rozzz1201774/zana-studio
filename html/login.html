@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>LOGIN — ADMIN</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="login.css" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-box">
+    <div class="login-head">
+      <div class="logo">
+        <span>[</span>SECURE<span>.</span>ACCESS<span>]</span>
+      </div>
+      <div class="sys-line">
+        <span class="live-dot"></span>
+        <span>SYSTEM ONLINE</span>
+      </div>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="username" placeholder="USERNAME" required autocomplete="username">
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="password" placeholder="PASSWORD" required autocomplete="current-password">
+        <button type="button" class="toggle-pass" id="togglePass" aria-label="Toggle password">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+
+      <button type="submit" class="login-btn" id="btnLogin">
+        <i class="fa-solid fa-fingerprint"></i>
+        <span>ACCESS SYSTEM</span>
+      </button>
+
+      <div class="auth-status" id="authStatus"></div>
+    </form>
+
+    <a href="index.html" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i> Kembali ke Portfolio
+    </a>
+  </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

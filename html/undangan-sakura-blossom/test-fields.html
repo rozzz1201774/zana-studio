@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Field — Royal Maroon</title>
+<style>
+body { font-family: monospace; padding: 16px; background: #0a0a0f; color: #fff; font-size: 13px; line-height: 1.5; margin: 0; }
+h1 { color: #d4af37; font-size: 16px; }
+.btn { background: linear-gradient(135deg, #d4af37, #8b6f2a); color: #000; border: none; padding: 14px 20px; border-radius: 8px; font-weight: bold; font-size: 14px; width: 100%; margin: 8px 0; cursor: pointer; }
+.btn.red { background: linear-gradient(135deg, #f87171, #b91c1c); color: #fff; }
+.btn.blue { background: linear-gradient(135deg, #60a5fa, #1e40af); color: #fff; }
+.btn.green { background: linear-gradient(135deg, #4ade80, #15803d); color: #000; }
+.box { background: #1a1a24; padding: 12px; border-radius: 8px; margin: 8px 0; border-left: 3px solid #d4af37; }
+.ok { color: #4ade80; border-left-color: #4ade80; }
+.err { color: #f87171; border-left-color: #f87171; }
+.warn { color: #fbbf24; border-left-color: #fbbf24; }
+pre { background: #000; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 11px; max-height: 300px; }
+input { width: 100%; padding: 10px; background: #1a1a24; border: 1px solid #333; color: #fff; border-radius: 6px; font-family: monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>🧪 Test Field — Royal Maroon</h1>
+<p style="color:#888;font-size:11px;">Test apakah semua field yang di-edit bakal berubah di undangan</p>
+
+<div class="box">
+  <b>Langkah:</b><br>
+  1. Backup data.js asli<br>
+  2. Isi semua field dengan value TEST<br>
+  3. Save ke server<br>
+  4. Buka undangan buat cek visual
+</div>
+
+<button class="btn" onclick="step1()">▶ STEP 1: Backup & Test</button>
+<button class="btn blue" onclick="openInvitation()">🔗 STEP 2: Buka Undangan</button>
+<button class="btn green" onclick="restoreBackup()">↩️ STEP 3: Restore Backup</button>
+
+<div id="out"></div>
+
+<script src="data.js?v=999"></script>
+<script>
+function log(msg, cls) {
+  document.getElementById('out').innerHTML += '<div class="box ' + (cls || '') + '">' + msg + '</div>';
+}
+
+function step1() {
+  document.getElementById('out').innerHTML = '';
+  log('🔄 Test mulai...', 'warn');
+  
+  var D = window.WEDDING_DATA;
+  if (!D) { log('❌ WEDDING_DATA gak ada', 'err'); return; }
+  
+  // Build test data
+  var testData = JSON.parse(JSON.stringify(D));
+  
+  // Add TEST prefix to ALL text fields
+  if (testData.groom) {
+    testData.groom.name = 'TEST-GROOM';
+    testData.groom.fullName = 'TEST-GROOM-FULL';
+    testData.groom.parents = 'TEST-GROOM-PARENTS';
+    testData.groom.instagram = '@test-groom';
+    testData.groom.quote = 'TEST-GROOM-QUOTE';
+  }
+  if (testData.bride) {
+    testData.bride.name = 'TEST-BRIDE';
+    testData.bride.fullName = 'TEST-BRIDE-FULL';
+    testData.bride.parents = 'TEST-BRIDE-PARENTS';
+    testData.bride.instagram = '@test-bride';
+    testData.bride.quote = 'TEST-BRIDE-QUOTE';
+  }
+  if (testData.wedding) {
+    testData.wedding.dateDisplay = 'TEST-TANGGAL-DISPLAY';
+    testData.wedding.dateShort = 'TEST-SHORT';
+    testData.wedding.hashtag = '#TEST-HASHTAG';
+  }
+  if (testData.venue) {
+    testData.venue.name = 'TEST-VENUE-NAME';
+    testData.venue.address = 'TEST-VENUE-ADDRESS';
+    testData.venue.mapsUrl = 'https://maps.google.com/?q=TEST';
+    if (!testData.venue.akad) testData.venue.akad = {};
+    if (!testData.venue.resepsi) testData.venue.resepsi = {};
+    testData.venue.akad.time = 'TEST-AKAD-TIME';
+    testData.venue.resepsi.time = 'TEST-RESEPSI-TIME';
+  }
+  if (testData.gift && testData.gift.banks) {
+    testData.gift.banks.forEach(function(b, i) {
+      b.bankName = 'TEST-BANK-' + (i+1);
+      b.number = 'TEST-NUMBER-' + (i+1);
+      b.owner = 'TEST-OWNER-' + (i+1);
+    });
+  }
+  if (testData.gift && testData.gift.address) {
+    testData.gift.address.receiver = 'TEST-RECEIVER';
+    testData.gift.address.address = 'TEST-ADDRESS';
+  }
+  
+  // Simpan backup di localStorage
+  localStorage.setItem('zana_test_backup', JSON.stringify(D));
+  log('✅ Backup tersimpan di localStorage', 'ok');
+  
+  // Kirim ke server via PUT
+  var token = localStorage.getItem('zana_token');
+  if (!token) { log('❌ Token gak ada — login dulu di dashboard', 'err'); return; }
+  
+  log('📤 Mengirim test data ke server...', 'warn');
+  fetch('/api/invitations/undangan-sakura-blossom', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+    },
+    body: JSON.stringify(testData)
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res.ok) {
+      log('✅ Save berhasil! Sekarang klik tombol STEP 2 di atas buat cek visual.', 'ok');
+      log('Yang perlu dicek di undangan:<br>• Cover name = TEST-GROOM & TEST-BRIDE?<br>• Hero name = TEST-GROOM & TEST-BRIDE?<br>• Mempelai fullName = TEST-GROOM-FULL & TEST-BRIDE-FULL?<br>• Instagram = @test-groom & @test-bride?<br>• Tanggal = TEST-TANGGAL-DISPLAY?<br>• Hashtag = #TEST-HASHTAG?<br>• Venue = TEST-VENUE-NAME?<br>• Maps URL = ?q=TEST?<br>• Akad time = TEST-AKAD-TIME?<br>• Gift banks = TEST-BANK-1, TEST-NUMBER-1, TEST-OWNER-1?<br>• Gift receiver = TEST-RECEIVER?', 'ok');
+    } else {
+      log('❌ Gagal save: ' + (res.error || 'unknown'), 'err');
+    }
+  })
+  .catch(function(e) {
+    log('❌ Error: ' + e.message, 'err');
+  });
+}
+
+function openInvitation() {
+  var url = '/undangan-sakura-blossom/?v=' + Date.now() + '&debug=1';
+  window.open(url, '_blank');
+}
+
+function restoreBackup() {
+  var backup = localStorage.getItem('zana_test_backup');
+  if (!backup) { log('❌ Backup gak ada', 'err'); return; }
+  
+  var token = localStorage.getItem('zana_token');
+  if (!token) { log('❌ Token gak ada', 'err'); return; }
+  
+  log('↩️ Restore data asli...', 'warn');
+  fetch('/api/invitations/undangan-sakura-blossom', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+    },
+    body: backup
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res.ok) {
+      log('✅ Restore berhasil!', 'ok');
+      localStorage.removeItem('zana_test_backup');
+    } else {
+      log('❌ Gagal restore: ' + (res.error || 'unknown'), 'err');
+    }
+  })
+  .catch(function(e) {
+    log('❌ Error: ' + e.message, 'err');
+  });
+}
+</script>
+</body>
+</html>

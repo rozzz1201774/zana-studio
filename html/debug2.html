@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debug Undangan</title>
+<style>
+body{background:#111;color:#0f0;font-family:monospace;padding:16px;font-size:13px;line-height:1.6;}
+pre{background:#000;padding:12px;border-radius:8px;border:1px solid #0f044;white-space:pre-wrap;word-break:break-all;font-size:11px;max-height:80vh;overflow:auto;}
+.ok{color:#0f0;}
+.err{color:#f00;}
+.warn{color:#ff0;}
+button{background:#0f02;color:#0f0;border:1px solid #0f0;padding:10px 16px;border-radius:8px;font-family:monospace;font-size:14px;margin:4px;cursor:pointer;font-weight:bold;}
+button:hover{background:#0f0;color:#000;}
+h1{color:#0ff;font-size:1.1rem;margin-bottom:10px;}
+</style>
+</head>
+<body>
+<h1>🔍 DEBUG UNDANGAN DODO-LINA</h1>
+<button onclick="runTest()">🔄 JALANKAN TEST</button>
+<pre id="out">Tap JALANKAN TEST untuk mulai...</pre>
+
+<script>
+const out = document.getElementById('out');
+function log(t, c) {
+  out.innerHTML += (c ? `<span class="${c}">${t}</span>` : t) + '\n';
+  out.scrollTop = out.scrollHeight;
+}
+
+async function runTest() {
+  out.innerHTML = 'Testing...\n\n';
+  
+  // 1. Cek CSP header aktif
+  log('=== 1. HEADERS ===');
+  try {
+    const r = await fetch('/undangan/', { method: 'HEAD' });
+    log('Status: ' + r.status, r.ok ? 'ok' : 'err');
+    const csp = r.headers.get('content-security-policy');
+    log('CSP ada: ' + (csp ? 'YA' : 'TIDAK'), csp ? 'warn' : 'err');
+    if (csp) {
+      log('CSP snippet: ' + csp.substring(0, 300));
+      log('Ada gstatic di CSP: ' + (csp.includes('gstatic') ? '✅' : '❌'), csp.includes('gstatic') ? 'ok' : 'err');
+      log('Ada firebaseio di CSP: ' + (csp.includes('firebaseio') ? '✅' : '❌'), csp.includes('firebaseio') ? 'ok' : 'err');
+    }
+  } catch(e) {
+    log('Error: ' + e.message, 'err');
+  }
+  
+  // 2. Cek file accessible
+  log('\n=== 2. FILE ACCESSIBLE ===');
+  for (const f of ['index.html', 'style.css', 'script.js', 'firebase.js']) {
+    try {
+      const r = await fetch('/undangan/' + f, { method: 'HEAD' });
+      log('/undangan/' + f + ' → ' + r.status, r.ok ? 'ok' : 'err');
+    } catch(e) {
+      log('/undangan/' + f + ' → ERROR', 'err');
+    }
+  }
+  
+  // 3. Cek firebase dari gstatic
+  log('\n=== 3. TEST LOAD FIREBASE CDN ===');
+  try {
+    const r = await fetch('https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js', { method: 'HEAD' });
+    log('gstatic.com firebase → ' + r.status, r.ok ? 'ok' : 'err');
+  } catch(e) {
+    log('gstatic firebase → BLOCKED! ' + e.message, 'err');
+    log('=> CSP masih block gstatic.com', 'err');
+  }
+  
+  // 4. Cek isi HTML undangan (countdown element)
+  log('\n=== 4. CEK HTML UNDANGAN ===');
+  try {
+    const r = await fetch('/undangan/index.html');
+    const txt = await r.text();
+    log('Size HTML: ' + txt.length + ' bytes', 'ok');
+    log('Ada "flip-countdown": ' + (txt.includes('flip-countdown') ? '✅ YA' : '❌ TIDAK'), txt.includes('flip-countdown') ? 'ok' : 'err');
+    log('Ada id="days": ' + (txt.includes('id="days"') ? '✅ YA' : '❌ TIDAK'), txt.includes('id="days"') ? 'ok' : 'err');
+    log('Ada section-countdown: ' + (txt.includes('section-countdown') ? '✅ YA' : '❌ TIDAK'), txt.includes('section-countdown') ? 'ok' : 'err');
+    log('Ada firebase-app-compat: ' + (txt.includes('firebase-app-compat') ? '✅ YA' : '❌ TIDAK'), txt.includes('firebase-app-compat') ? 'ok' : 'err');
+  } catch(e) {
+    log('Error: ' + e.message, 'err');
+  }
+  
+  // 5. Cek isi script.js (logic countdown)
+  log('\n=== 5. CEK SCRIPT.JS ===');
+  try {
+    const r = await fetch('/undangan/script.js');
+    const txt = await r.text();
+    log('Size JS: ' + txt.length + ' bytes', 'ok');
+    log('Ada "getElementById(\'days\')": ' + (txt.includes("getElementById('days')") ? '✅' : '❌'), txt.includes("getElementById('days')") ? 'ok' : 'err');
+    log('Ada "firebase": ' + (txt.includes('firebase') ? '✅' : '❌'), txt.includes('firebase') ? 'ok' : 'err');
+  } catch(e) {
+    log('Error: ' + e.message, 'err');
+  }
+  
+  // 6. Cek CSS
+  log('\n=== 6. CEK STYLE.CSS ===');
+  try {
+    const r = await fetch('/undangan/style.css');
+    const txt = await r.text();
+    log('Size CSS: ' + txt.length + ' bytes', 'ok');
+    log('Ada "flip-countdown": ' + (txt.includes('flip-countdown') ? '✅' : '❌'), txt.includes('flip-countdown') ? 'ok' : 'err');
+  } catch(e) {
+    log('Error: ' + e.message, 'err');
+  }
+  
+  // 7. Test iframe render
+  log('\n=== 7. TEST IFRAME RENDER ===');
+  try {
+    log('Memuat iframe /undangan/...', 'warn');
+    const iframe = document.createElement('iframe');
+    iframe.src = '/undangan/';
+    iframe.style.cssText = 'width:1px;height:1px;opacity:0;position:fixed;top:-9999px;';
+    iframe.onload = () => {
+      setTimeout(() => {
+        try {
+          const doc = iframe.contentDocument;
+          const days = doc.getElementById('days');
+          if (days) {
+            log('✅ Element "days" ADA di iframe', 'ok');
+            log('Nilai days: ' + days.textContent, 'ok');
+            log('Computed style: ' + window.getComputedStyle(days).display, 'ok');
+          } else {
+            log('❌ Element "days" TIDAK ADA di iframe', 'err');
+            log('=> Kemungkinan script.js error sebelum countdown jalan', 'err');
+          }
+          const cd = doc.querySelector('.flip-countdown');
+          if (cd) {
+            const style = iframe.contentWindow.getComputedStyle(cd);
+            log('flip-countdown display: ' + style.display, 'ok');
+            log('flip-countdown opacity: ' + style.opacity, 'warn');
+            log('flip-countdown visibility: ' + style.visibility, 'warn');
+          } else {
+            log('❌ .flip-countdown TIDAK ADA', 'err');
+          }
+        } catch(e) {
+          log('Cannot inspect iframe (cross-origin): ' + e.message, 'warn');
+        }
+        iframe.remove();
+      }, 2000);
+    };
+    document.body.appendChild(iframe);
+  } catch(e) {
+    log('Error: ' + e.message, 'err');
+  }
+  
+  log('\n=== SELESAI ===', 'ok');
+}
+</script>
+</body>
+</html>

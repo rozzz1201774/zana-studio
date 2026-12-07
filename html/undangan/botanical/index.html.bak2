@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#F5F1E8">
+<title>Bayu & Ayu — Undangan Pernikahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <svg class="monogram" viewBox="0 0 200 200">
+    <circle class="mono-ring" cx="100" cy="100" r="75" fill="none" stroke="currentColor" stroke-width="0.6"/>
+    <circle class="mono-ring-2" cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="0.3" stroke-dasharray="4 6"/>
+    <path class="mono-leaf" d="M 100 65 C 125 80, 125 120, 100 135 C 75 120, 75 80, 100 65 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path class="mono-stem" d="M 100 65 L 100 135" stroke="currentColor" stroke-width="0.8"/>
+    <text class="mono-text" x="100" y="168" text-anchor="middle">BAYU & AYU</text>
+  </svg>
+  <p class="preload-text">Menyiapkan momen istimewa kalian</p>
+</div>
+
+<canvas id="leafCanvas"></canvas>
+<div class="texture-layer">
+  <div class="texture-blob t1"></div>
+  <div class="texture-blob t2"></div>
+  <div class="texture-blob t3"></div>
+</div>
+<div class="grain-overlay"></div>
+
+<button class="music-btn" id="musicBtn" aria-label="Hidupkan musik">
+  <svg viewBox="0 0 100 100" class="music-ring">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/>
+  </svg>
+  <i class="fa-solid fa-seedling"></i>
+</button>
+
+<div class="progress" id="progress"></div>
+
+<div class="side-dots" id="sideDots">
+  <a href="#cover" class="dot active" data-label="Awal"></a>
+  <a href="#couple" class="dot" data-label="Mempelai"></a>
+  <a href="#countdown" class="dot" data-label="Acara"></a>
+  <a href="#story" class="dot" data-label="Cerita"></a>
+  <a href="#gallery" class="dot" data-label="Galeri"></a>
+  <a href="#rsvp" class="dot" data-label="RSVP"></a>
+  <a href="#gift" class="dot" data-label="Kado"></a>
+</div>
+
+<!-- ==================== COVER ==================== -->
+<section class="cover" id="cover">
+  <div class="cover-bg">
+    <div class="cover-circle"></div>
+    <div class="cover-circle cover-circle-2"></div>
+  </div>
+
+  <div class="cover-botanical-badge">
+    <svg viewBox="0 0 300 300" class="badge-svg">
+      <g class="badge-ring" fill="none" stroke="currentColor" stroke-width="0.8">
+        <circle cx="150" cy="150" r="120" stroke-dasharray="4 8"/>
+      </g>
+      <g class="badge-leaves">
+        <path d="M 150 60 Q 175 80, 165 110 Q 145 100, 150 60 Z" fill="currentColor" opacity="0.4"/>
+        <path d="M 150 60 Q 125 80, 135 110 Q 155 100, 150 60 Z" fill="currentColor" opacity="0.3"/>
+        <path d="M 240 150 Q 220 175, 190 165 Q 200 145, 240 150 Z" fill="currentColor" opacity="0.4"/>
+        <path d="M 60 150 Q 80 175, 110 165 Q 100 145, 60 150 Z" fill="currentColor" opacity="0.4"/>
+        <path d="M 150 240 Q 175 220, 165 190 Q 145 200, 150 240 Z" fill="currentColor" opacity="0.4"/>
+        <path d="M 150 240 Q 125 220, 135 190 Q 155 200, 150 240 Z" fill="currentColor" opacity="0.3"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-eyebrow-wrap">
+      <span class="eyebrow-line"></span>
+      <span class="cover-eyebrow">Undangan Pernikahan</span>
+      <span class="eyebrow-line"></span>
+    </div>
+
+    <h1 class="cover-names">
+      <span class="name-part" data-text="Bayu Pratama"></span>
+      <span class="amp-display">&</span>
+      <span class="name-part" data-text="Ayu Lestari"></span>
+    </h1>
+
+    <div class="cover-date-row">
+      <span class="date-num">12</span>
+      <span class="date-divider"></span>
+      <span class="date-month">Desember 2026</span>
+    </div>
+
+    <div class="cover-guest">
+      <span class="guest-tag">Kepada</span>
+      <h3 class="guest-name" id="guestName">Tamu Undangan</h3>
+      <p class="guest-hint">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+    </div>
+
+    <button class="open-btn" id="openBtn">
+      <span class="btn-bg"></span>
+      <span class="btn-text">
+        <i class="fa-regular fa-envelope-open"></i>
+        Buka Undangan
+      </span>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== TIRAI ==================== -->
+<div class="curtain" id="curtain">
+  <div class="curtain-top"></div>
+  <div class="curtain-bottom"></div>
+</div>
+
+<main class="main" id="main">
+
+  <!-- PEMBUKA -->
+  <section class="section hero" data-section="hero">
+    <div class="container">
+      <div class="hero-editorial">
+        <div class="hero-left-mark">
+          <span class="mark-num">01</span>
+          <span class="mark-line"></span>
+          <span class="mark-text">Assalamualaikum</span>
+        </div>
+        <div class="hero-right-content">
+          <p class="bismillah blur-reveal">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+          <p class="quote blur-reveal">
+            "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu dapat ketenangan hati dan menjadikan kasih sayang di antara kamu."
+          </p>
+          <p class="quote-src blur-reveal">— QS. Ar-Rum: 21 —</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMPELAI -->
+  <section class="section couple" id="couple" data-section="couple">
+    <div class="container">
+      <div class="section-head-left blur-reveal">
+        <span class="section-eyebrow-inline">02 / Mempelai</span>
+        <h2 class="section-title-big">Dua jiwa,<br>satu tujuan.</h2>
+      </div>
+
+      <div class="couple-editorial">
+        <article class="person-card person-left" data-tilt>
+          <div class="arch-frame">
+            <div class="arch-clip">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Bayu Pratama">
+            </div>
+            <div class="arch-glow"></div>
+          </div>
+          <div class="person-badge">
+            <span class="badge-role">Mempelai Pria</span>
+            <h3 class="person-name">Bayu Pratama</h3>
+            <span class="person-degree">S.Kom.</span>
+          </div>
+          <div class="person-info">
+            <p class="info-label">Putra dari</p>
+            <p class="info-text">Bapak Hendra Gunawan<br>& Ibu Sri Wahyuni</p>
+            <a href="https://instagram.com/bayupratama" target="_blank" class="person-ig">
+              <i class="fa-brands fa-instagram"></i> @bayupratama
+            </a>
+          </div>
+        </article>
+
+        <div class="editorial-amp">
+          <span class="amp-script">&</span>
+          <span class="amp-dot"></span>
+        </div>
+
+        <article class="person-card person-right" data-tilt>
+          <div class="arch-frame">
+            <div class="arch-clip">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Ayu Lestari">
+            </div>
+            <div class="arch-glow"></div>
+          </div>
+          <div class="person-badge">
+            <span class="badge-role">Mempelai Wanita</span>
+            <h3 class="person-name">Ayu Lestari</h3>
+            <span class="person-degree">S.E.</span>
+          </div>
+          <div class="person-info">
+            <p class="info-label">Putri dari</p>
+            <p class="info-text">Bapak Agus Salim<br>& Ibu Dewi Anggraini</p>
+            <a href="https://instagram.com/ayulestari" target="_blank" class="person-ig">
+              <i class="fa-brands fa-instagram"></i> @ayulestari
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HITUNG HARI -->
+  <section class="section countdown-sec" id="countdown" data-section="countdown">
+    <div class="container">
+      <div class="section-head-center blur-reveal">
+        <span class="section-eyebrow-inline center">03 / Menuju Hari Bahagia</span>
+        <h2 class="section-title-big center">Menghitung<br>hari.</h2>
+      </div>
+
+      <div class="countdown-rings blur-reveal">
+        <div class="ring-box">
+          <svg viewBox="0 0 120 120" class="ring-svg">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2.5" class="ring-progress" stroke-dasharray="327" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="ring-inner">
+            <span class="ring-num" id="cdDays">00</span>
+            <span class="ring-label">Hari</span>
+          </div>
+        </div>
+
+        <div class="ring-box">
+          <svg viewBox="0 0 120 120" class="ring-svg">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2.5" class="ring-progress" stroke-dasharray="327" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="ring-inner">
+            <span class="ring-num" id="cdHours">00</span>
+            <span class="ring-label">Jam</span>
+          </div>
+        </div>
+
+        <div class="ring-box">
+          <svg viewBox="0 0 120 120" class="ring-svg">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2.5" class="ring-progress" stroke-dasharray="327" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="ring-inner">
+            <span class="ring-num" id="cdMins">00</span>
+            <span class="ring-label">Menit</span>
+          </div>
+        </div>
+
+        <div class="ring-box">
+          <svg viewBox="0 0 120 120" class="ring-svg">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2.5" class="ring-progress" stroke-dasharray="327" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="ring-inner">
+            <span class="ring-num" id="cdSecs">00</span>
+            <span class="ring-label">Detik</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="countdown-target blur-reveal">
+        <i class="fa-solid fa-seedling"></i>
+        Sabtu, 12 Desember 2026
+      </p>
+    </div>
+  </section>
+
+  <!-- ACARA -->
+  <section class="section events" id="events" data-section="events">
+    <div class="container">
+      <div class="section-head-left blur-reveal">
+        <span class="section-eyebrow-inline">04 / Rangkaian Acara</span>
+        <h2 class="section-title-big">Hari bahagia kami.</h2>
+      </div>
+
+      <div class="events-editorial">
+        <article class="event-block blur-reveal">
+          <div class="event-time-badge">
+            <span class="time-num">08</span>
+            <span class="time-colon">:</span>
+            <span class="time-num">00</span>
+            <span class="time-zone">WIB</span>
+          </div>
+          <div class="event-content">
+            <span class="event-type">Akad Nikah</span>
+            <h3 class="event-title">Masjid Agung Sunda Kelapa</h3>
+            <p class="event-address">Jl. Taman Cut Meutia No. 1, Menteng<br>Jakarta Pusat</p>
+            <div class="event-actions">
+              <a href="https://maps.google.com/?q=Masjid+Agung+Sunda+Kelapa" target="_blank" class="event-btn">
+                <i class="fa-solid fa-location-dot"></i> Buka Maps
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="event-block blur-reveal">
+          <div class="event-time-badge alt">
+            <span class="time-num">11</span>
+            <span class="time-colon">:</span>
+            <span class="time-num">00</span>
+            <span class="time-zone">WIB</span>
+          </div>
+          <div class="event-content">
+            <span class="event-type">Resepsi</span>
+            <h3 class="event-title">Plataran Garden — Bogor</h3>
+            <p class="event-address">Jl. Raya Puncak KM 84, Cisarua<br>Bogor, Jawa Barat</p>
+            <div class="event-actions">
+              <a href="https://maps.google.com/?q=Plataran+Komodo+Bogor" target="_blank" class="event-btn">
+                <i class="fa-solid fa-location-dot"></i> Buka Maps
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Bayu+%26+Ayu&dates=20261212T010000Z/20261212T070000Z&details=Sukacita+mengundang+Anda+untuk+hadir.&location=Plataran+Garden+Bogor" target="_blank" class="calendar-link blur-reveal">
+        <i class="fa-regular fa-calendar-plus"></i>
+        Simpan ke Kalender
+      </a>
+    </div>
+  </section>
+
+  <!-- CERITA KAMI -->
+  <section class="section story" id="story" data-section="story">
+    <div class="container">
+      <div class="section-head-center blur-reveal">
+        <span class="section-eyebrow-inline center">05 / Cerita Kami</span>
+        <h2 class="section-title-big center">Perjalanan<br>kami.</h2>
+      </div>
+
+      <div class="zigzag">
+        <article class="zig-item zig-left blur-reveal">
+          <div class="zig-content">
+            <span class="zig-year">2018</span>
+            <h4 class="zig-title">Pertemuan di Kafe Buku</h4>
+            <p class="zig-text">Kami bertemu di kafe buku di Bandung. Bayu baca Pramoedya, Ayu di meja sebelah dengan buku Andrea Hirata. Obrolan literasi mengalir sampai lupa waktu.</p>
+          </div>
+          <div class="zig-node"></div>
+        </article>
+
+        <article class="zig-item zig-right blur-reveal">
+          <div class="zig-content">
+            <span class="zig-year">2020</span>
+            <h4 class="zig-title">Tumbuh Bersama</h4>
+            <p class="zig-text">Pandemi mengajarkan kami arti sabar. Video call setiap malam, surat digital yang panjang, dan mimpi yang kami rajut bersama.</p>
+          </div>
+          <div class="zig-node"></div>
+        </article>
+
+        <article class="zig-item zig-left blur-reveal">
+          <div class="zig-content">
+            <span class="zig-year">2025</span>
+            <h4 class="zig-title">Lamaran di Kebun Bunga</h4>
+            <p class="zig-text">Di tengah kebun bunga matahari Lembang, Bayu berlutut sambil memegang cincin. Ayu menangis bahagia. Bunga-bunga seakan ikut merayakan momen itu.</p>
+          </div>
+          <div class="zig-node"></div>
+        </article>
+
+        <article class="zig-item zig-right blur-reveal">
+          <div class="zig-content">
+            <span class="zig-year">2026</span>
+            <h4 class="zig-title">Menuju Selamanya</h4>
+            <p class="zig-text">Seperti tanaman yang tumbuh subur, cinta kami siap berakar kuat. Dengan doa dan restu, kami melangkah menuju babak baru — selamanya.</p>
+          </div>
+          <div class="zig-node"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section class="section gallery" id="gallery" data-section="gallery">
+    <div class="container">
+      <div class="section-head-left blur-reveal">
+        <span class="section-eyebrow-inline">06 / Galeri</span>
+        <h2 class="section-title-big">Momen<br>yang terabadikan.</h2>
+      </div>
+    </div>
+    <div class="polaroid-scroll" id="polaroidScroll">
+      <figure class="polaroid" data-src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=85">
+        <div class="polaroid-img"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt=""></div>
+        <figcaption>awal mula</figcaption>
+      </figure>
+      <figure class="polaroid" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1400&q=85">
+        <div class="polaroid-img"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt=""></div>
+        <figcaption>liburan</figcaption>
+      </figure>
+      <figure class="polaroid" data-src="https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=1400&q=85">
+        <div class="polaroid-img"><img src="https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=600&q=80" alt=""></div>
+        <figcaption>selamanya</figcaption>
+      </figure>
+      <figure class="polaroid" data-src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1400&q=85">
+        <div class="polaroid-img"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80" alt=""></div>
+        <figcaption>senja</figcaption>
+      </figure>
+      <figure class="polaroid" data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1400&q=85">
+        <div class="polaroid-img"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80" alt=""></div>
+        <figcaption>berdua</figcaption>
+      </figure>
+      <figure class="polaroid" data-src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1400&q=85">
+        <div class="polaroid-img"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80" alt=""></div>
+        <figcaption>janji</figcaption>
+      </figure>
+      <figure class="polaroid" data-src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1400&q=85">
+        <div class="polaroid-img"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt=""></div>
+        <figcaption>bahagia</figcaption>
+      </figure>
+      <figure class="polaroid" data-src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=1400&q=85">
+        <div class="polaroid-img"><img src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=600&q=80" alt=""></div>
+        <figcaption>kita</figcaption>
+      </figure>
+    </div>
+    <p class="scroll-hint-text">← geser untuk lihat semua →</p>
+  </section>
+
+  <!-- RSVP -->
+  <section class="section rsvp" id="rsvp" data-section="rsvp">
+    <div class="container">
+      <div class="section-head-center blur-reveal">
+        <span class="section-eyebrow-inline center">07 / RSVP</span>
+        <h2 class="section-title-big center">Kirim doa<br>terbaikmu.</h2>
+      </div>
+
+      <form class="rsvp-form blur-reveal" id="rsvpForm">
+        <div class="line-input">
+          <label>Nama</label>
+          <input type="text" id="rsvpName" required placeholder="Tulis nama Anda">
+        </div>
+
+        <div class="line-input">
+          <label>Kehadiran</label>
+          <select id="rsvpAttendance" required>
+            <option value="" disabled selected hidden>Pilih konfirmasi</option>
+            <option value="Hadir">Insya Allah Hadir</option>
+            <option value="Tidak Hadir">Mohon Maaf, Tidak Hadir</option>
+            <option value="Ragu-ragu">Masih Ragu-ragu</option>
+          </select>
+        </div>
+
+        <div class="line-input">
+          <label>Ucapan & Doa</label>
+          <textarea id="rsvpMsg" rows="3" placeholder="Tulis pesan untuk mempelai"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span>Kirim Ucapan</span>
+          <i class="fa-solid fa-seedling"></i>
+        </button>
+      </form>
+
+      <div class="rsvp-list" id="rsvpList"></div>
+    </div>
+  </section>
+
+  <!-- KADO -->
+  <section class="section gift" id="gift" data-section="gift">
+    <div class="container">
+      <div class="section-head-center blur-reveal">
+        <span class="section-eyebrow-inline center">08 / Kado Digital</span>
+        <h2 class="section-title-big center">Tanda<br>kasih.</h2>
+        <p class="gift-desc">Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:</p>
+      </div>
+
+      <div class="gift-stack">
+        <article class="gift-tile blur-reveal">
+          <div class="gift-tile-head">
+            <span class="tile-bank">BCA</span>
+            <span class="tile-chip"></span>
+          </div>
+          <div class="tile-number" id="rek1">8295014763</div>
+          <div class="tile-name">a.n. Bayu Pratama</div>
+          <button class="tile-copy" data-target="rek1">
+            <i class="fa-regular fa-copy"></i> Salin
+          </button>
+        </article>
+
+        <article class="gift-tile blur-reveal">
+          <div class="gift-tile-head">
+            <span class="tile-bank">Mandiri</span>
+            <span class="tile-chip"></span>
+          </div>
+          <div class="tile-number" id="rek2">1300038592746</div>
+          <div class="tile-name">a.n. Ayu Lestari</div>
+          <button class="tile-copy" data-target="rek2">
+            <i class="fa-regular fa-copy"></i> Salin
+          </button>
+        </article>
+      </div>
+
+      <div class="gift-address blur-reveal">
+        <i class="fa-solid fa-house-chimney"></i>
+        <p>Kirim kado ke:</p>
+        <strong>Jl. Melati Indah No. 42, RT 02/RW 06<br>Bogor, Jawa Barat 16111</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- UCAPAN -->
+  <section class="section wishes" data-section="wishes">
+    <div class="container">
+      <div class="wishes-card blur-reveal">
+        <svg class="wishes-orn" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="0.8">
+          <path d="M 30 10 C 45 20, 45 40, 30 50 C 15 40, 15 20, 30 10 Z"/>
+          <path d="M 30 10 L 30 50"/>
+          <path d="M 30 20 L 22 16 M 30 30 L 20 26 M 30 40 L 22 36 M 30 20 L 38 16 M 30 30 L 40 26 M 30 40 L 38 36"/>
+        </svg>
+        <p>
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.
+        </p>
+        <div class="wishes-sign">
+          <span class="sign-name">Bayu</span>
+          <span class="sign-amp">&</span>
+          <span class="sign-name">Ayu</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">BAYU & AYU</div>
+      <p class="footer-sub">— 12 . 12 . 2026 —</p>
+      <p class="footer-note">Dibuat dengan <i class="fa-solid fa-heart"></i> oleh ZANA STUDIO</p>
+    </div>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lb-nav lb-prev" id="lbPrev"><i class="fa-solid fa-chevron-left"></i></button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lb-count" id="lbCount">1 / 8</div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#cover" class="bn-item" data-nav="cover"><i class="fa-solid fa-house"></i><span>Awal</span></a>
+  <a href="#couple" class="bn-item" data-nav="couple"><i class="fa-solid fa-user-group"></i><span>Mempelai</span></a>
+  <a href="#events" class="bn-item" data-nav="events"><i class="fa-solid fa-calendar-day"></i><span>Acara</span></a>
+  <a href="#gallery" class="bn-item" data-nav="gallery"><i class="fa-solid fa-images"></i><span>Galeri</span></a>
+  <a href="#rsvp" class="bn-item" data-nav="rsvp"><i class="fa-solid fa-envelope"></i><span>RSVP</span></a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

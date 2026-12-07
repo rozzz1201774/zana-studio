@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debug Engine</title>
+<style>
+body { font-family: monospace; padding: 16px; background: #111; color: #fff; font-size: 14px; line-height: 1.6; }
+.ok { color: #4ade80; } .err { color: #f87171; }
+.box { background: #222; padding: 12px; border-radius: 8px; margin: 10px 0; word-break: break-all; }
+h2 { color: #d4af37; font-size: 16px; }
+.target { font-size: 24px; color: #d4af37; padding: 10px; background: #000; border-radius: 8px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<h2>🔍 Debug Engine Aurora</h2>
+
+<div class="target" data-bind="groom.name">HARDCODED-DIMAS</div>
+<div class="target" data-bind="bride.name">HARDCODED-LARISSA</div>
+
+<div id="out"></div>
+
+<script src="data.js?v=99"></script>
+<script>
+function log(msg, cls) {
+  document.getElementById('out').innerHTML += '<div class="box ' + (cls || '') + '">' + msg + '</div>';
+}
+window.onerror = function(msg, url, line) {
+  log('❌ JS ERROR: ' + msg + ' (line ' + line + ')', 'err');
+  return false;
+};
+log('✅ HTML loaded', 'ok');
+log('WEDDING_DATA: ' + (typeof window.WEDDING_DATA !== 'undefined' ? 'ADA' : 'GADA'), window.WEDDING_DATA ? 'ok' : 'err');
+</script>
+<script src="engine.js?v=99"></script>
+<script>
+setTimeout(function() {
+  var groom = document.querySelector('[data-bind="groom.name"]').textContent;
+  var bride = document.querySelector('[data-bind="bride.name"]').textContent;
+  log('Setelah engine jalan:', '');
+  log('  Groom element: "' + groom + '"', groom === 'arya' ? 'ok' : 'err');
+  log('  Bride element: "' + bride + '"', bride === 'Larissa' ? 'ok' : 'err');
+  if (groom === 'arya') {
+    log('✅ ENGINE WORKS!', 'ok');
+  } else {
+    log('❌ ENGINE GAK JALAN — element masih hardcoded', 'err');
+  }
+}, 500);
+</script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0A1628">
+<title>Dimas & Larissa — Undangan Pernikahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PRELOADER — DIAMOND FORMATION -->
+<div class="preloader" id="preloader">
+  <div class="diamond-loader">
+    <div class="diamond-piece dp-top"></div>
+    <div class="diamond-piece dp-right"></div>
+    <div class="diamond-piece dp-bottom"></div>
+    <div class="diamond-piece dp-left"></div>
+    <div class="diamond-center">
+      <span>D</span>
+    </div>
+  </div>
+  <p class="preload-text" data-bind="preloaderName">MEMPERSIAPKAN MOMEN ISTIMEWA</p>
+  <div class="preload-bar"><span></span></div>
+</div>
+
+<!-- BACKGROUND LAYERS -->
+<div class="deco-bg">
+  <div class="deco-rays"></div>
+  <div class="deco-grid"></div>
+  <div class="deco-vignette"></div>
+</div>
+<canvas id="sparkleCanvas"></canvas>
+
+<!-- MUSIC BUTTON -->
+<button class="music-btn" id="musicBtn" aria-label="Musik">
+  <svg viewBox="0 0 52 52" class="music-diamond">
+    <polygon points="26,4 48,26 26,48 4,26" fill="none" stroke="currentColor" stroke-width="1"/>
+    <polygon points="26,12 40,26 26,40 12,26" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.5"/>
+  </svg>
+  <i class="fa-solid fa-gem"></i>
+</button>
+
+<div class="progress" id="progress"></div>
+
+<!-- SIDE DOTS -->
+<div class="side-dots" id="sideDots">
+  <a href="#cover" class="dot active" data-label="Beranda"></a>
+  <a href="#couple" class="dot" data-label="Mempelai"></a>
+  <a href="#countdown" class="dot" data-label="Hitung Hari"></a>
+  <a href="#events" class="dot" data-label="Acara"></a>
+  <a href="#story" class="dot" data-label="Cerita"></a>
+  <a href="#gallery" class="dot" data-label="Galeri"></a>
+  <a href="#rsvp" class="dot" data-label="RSVP"></a>
+</div>
+
+<!-- COVER — ART DECO FRAME -->
+<section class="cover" id="cover">
+  <div class="cover-deco-bg">
+    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(212,175,120,0.4)"/>
+          <stop offset="50%" stop-color="rgba(212,175,120,0.9)"/>
+          <stop offset="100%" stop-color="rgba(212,175,120,0.4)"/>
+        </linearGradient>
+      </defs>
+      <g class="deco-frame-lines" stroke="url(#goldGrad)" stroke-width="1" fill="none">
+        <path class="frame-line fl-1" d="M 100 50 L 500 50"/>
+        <path class="frame-line fl-2" d="M 500 50 L 500 100"/>
+        <path class="frame-line fl-3" d="M 500 50 L 550 100"/>
+        <path class="frame-line fl-4" d="M 100 50 L 50 100"/>
+        <path class="frame-line fl-5" d="M 50 100 L 100 100"/>
+        <path class="frame-line fl-6" d="M 500 100 L 550 100"/>
+        <path class="frame-line fl-7" d="M 100 100 L 100 150"/>
+        <path class="frame-line fl-8" d="M 500 100 L 500 150"/>
+        <path class="frame-line fl-9" d="M 100 450 L 100 500"/>
+        <path class="frame-line fl-10" d="M 500 450 L 500 500"/>
+        <path class="frame-line fl-11" d="M 100 500 L 50 550"/>
+        <path class="frame-line fl-12" d="M 500 500 L 550 550"/>
+        <path class="frame-line fl-13" d="M 50 550 L 100 550"/>
+        <path class="frame-line fl-14" d="M 550 550 L 500 550"/>
+        <path class="frame-line fl-15" d="M 100 550 L 500 550"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="cover-content">
+    <div class="deco-top-ornament">
+      <span class="orn-line"></span>
+      <svg class="orn-diamond" viewBox="0 0 40 40">
+        <polygon points="20,4 36,20 20,36 4,20" fill="none" stroke="currentColor" stroke-width="1"/>
+        <polygon points="20,12 28,20 20,28 12,20" fill="currentColor" opacity="0.5"/>
+      </svg>
+      <span class="orn-line"></span>
+    </div>
+
+    <p class="cover-eyebrow" data-bind="wedding.coverEyebrow">Undangan Pernikahan</p>
+
+    <h1 class="cover-names">
+      <span class="name-part" data-text-bind="groom.fullName" data-text="Dimas Aryasatya"></span>
+      <span class="amp-display">&</span>
+      <span class="name-part" data-text-bind="bride.fullName" data-text="Larissa Maharani"></span>
+    </h1>
+
+    <div class="deco-divider">
+      <span class="dd-line"></span>
+      <span class="dd-diamond"></span>
+      <span class="dd-line"></span>
+    </div>
+
+    <p class="cover-date" data-bind="wedding.dateDisplay">20 · 02 · 2027</p>
+
+    <div class="cover-guest">
+      <span class="guest-label">KEPADA</span>
+      <h3 class="guest-name" id="guestName">Tamu Undangan</h3>
+      <p class="guest-hint">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+    </div>
+
+    <button class="open-btn ripple-btn" id="openBtn">
+      <span class="btn-bg"></span>
+      <span class="btn-text">
+        <i class="fa-regular fa-envelope-open"></i>
+        Buka Undangan
+      </span>
+      <span class="btn-shine"></span>
+    </button>
+  </div>
+
+  <div class="cover-corner cc-tl"></div>
+  <div class="cover-corner cc-tr"></div>
+  <div class="cover-corner cc-bl"></div>
+  <div class="cover-corner cc-br"></div>
+</section>
+
+<!-- IRIS TRANSITION -->
+<div class="iris-transition" id="iris"></div>
+
+<!-- MAIN -->
+<main class="main" id="main">
+
+  <!-- HERO QUOTE — ART DECO FRAME -->
+  <section class="section hero" data-section="hero">
+    <div class="container">
+      <div class="hero-frame deco-border blur-reveal">
+        <div class="frame-corner fc-tl"></div>
+        <div class="frame-corner fc-tr"></div>
+        <div class="frame-corner fc-bl"></div>
+        <div class="frame-corner fc-br"></div>
+
+        <div class="hero-content">
+          <p class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+          <div class="deco-divider small">
+            <span class="dd-line"></span>
+            <span class="dd-diamond small"></span>
+            <span class="dd-line"></span>
+          </div>
+          <p class="quote">
+            "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu dapat ketenangan hati dan menjadikan kasih sayang di antara kamu. Sesungguhnya yang demikian itu menjadi tanda-tanda kebesaran-Nya bagi orang-orang yang berpikir."
+          </p>
+          <p class="quote-src">— QS. AR-RUM : 21 —</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMPELAI — DIAMOND FRAME -->
+  <section class="section couple" id="couple" data-section="couple">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <p class="section-num">— I —</p>
+        <h2 class="section-title">MEMPELAI</h2>
+        <div class="title-ornament">
+          <span></span>
+          <i class="fa-solid fa-gem"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="couple-diamond">
+        <article class="person-diamond blur-reveal">
+          <div class="diamond-photo-wrap">
+            <div class="diamond-frame-rotating"></div>
+            <div class="diamond-photo">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Dimas Aryasatya">
+            </div>
+            <div class="diamond-shine"></div>
+          </div>
+          <div class="person-detail">
+            <span class="person-tag">MEMPELAI PRIA</span>
+            <h3 class="person-name" data-bind="groom.fullName">Dimas Aryasatya</h3>
+            <p class="person-title">S.T., M.B.A.</p>
+            <p class="person-parents">
+  <span data-bind="groom.parentLabel">Putra dari</span><br>
+  <strong data-bind="groom.parents">Bapak Ir. Bambang Aryasatya & Ibu Dra. Ratna Kusumawardhani</strong>
+</p>
+            <a href="https://instagram.com/dimasaryasatya" target="_blank" class="ig-pill">
+              <i class="fa-brands fa-instagram"></i>
+              @dimasaryasatya
+            </a>
+          </div>
+        </article>
+
+        <div class="diamond-amp">
+          <span class="amp-line"></span>
+          <span class="amp-symbol">&</span>
+          <span class="amp-line"></span>
+        </div>
+
+        <article class="person-diamond blur-reveal">
+          <div class="diamond-photo-wrap">
+            <div class="diamond-frame-rotating"></div>
+            <div class="diamond-photo">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Larissa Maharani">
+            </div>
+            <div class="diamond-shine"></div>
+          </div>
+          <div class="person-detail">
+            <span class="person-tag">MEMPELAI WANITA</span>
+            <h3 class="person-name" data-bind="bride.fullName">Larissa Maharani</h3>
+            <p class="person-title">S.H.</p>
+            <p class="person-parents">
+  <span data-bind="bride.parentLabel">Putri dari</span><br>
+  <strong data-bind="bride.parents">Bapak Dr. H. Surya Mahardika & Ibu Hj. Amelia Pratiwi</strong>
+</p>
+            <a href="https://instagram.com/larissamaharani" target="_blank" class="ig-pill">
+              <i class="fa-brands fa-instagram"></i>
+              @larissamaharani
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN — ROMAN NUMERALS DIAMOND ==================== -->
+  <section class="section countdown-sec" id="countdown" data-section="countdown">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <p class="section-num">— II —</p>
+        <h2 class="section-title">MENUJU HARI BAHAGIA</h2>
+        <div class="title-ornament">
+          <span></span>
+          <i class="fa-solid fa-gem"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="countdown-diamond">
+        <div class="cd-tile">
+          <div class="cd-tile-inner">
+            <div class="cd-tile-front">
+              <span class="cd-roman">HARI</span>
+              <span class="cd-num" id="cdDays">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cd-tile">
+          <div class="cd-tile-inner">
+            <div class="cd-tile-front">
+              <span class="cd-roman">JAM</span>
+              <span class="cd-num" id="cdHours">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cd-tile">
+          <div class="cd-tile-inner">
+            <div class="cd-tile-front">
+              <span class="cd-roman">MENIT</span>
+              <span class="cd-num" id="cdMins">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cd-tile">
+          <div class="cd-tile-inner">
+            <div class="cd-tile-front">
+              <span class="cd-roman">DETIK</span>
+              <span class="cd-num" id="cdSecs">00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="cd-target blur-reveal">
+        <i class="fa-regular fa-calendar-check"></i>
+        Sabtu, 20 Februari 2027
+      </p>
+    </div>
+  </section>
+
+  <!-- EVENTS — ART DECO PLAQUE ==================== -->
+  <section class="section events" id="events" data-section="events">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <p class="section-num">— III —</p>
+        <h2 class="section-title">RANGKAIAN ACARA</h2>
+        <div class="title-ornament">
+          <span></span>
+          <i class="fa-solid fa-gem"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="events-deco" data-list="rundown">
+        <article class="event-plaque blur-reveal">
+          <div class="plaque-icon">
+            <svg viewBox="0 0 40 40">
+              <polygon points="20,4 36,20 20,36 4,20" fill="none" stroke="currentColor" stroke-width="1"/>
+              <circle cx="20" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <i class="fa-solid fa-ring"></i>
+          </div>
+          <h3 class="plaque-title">AKAD NIKAH</h3>
+          <div class="plaque-line">
+            <span></span><i class="fa-solid fa-diamond"></i><span></span>
+          </div>
+          <p class="plaque-date">Sabtu, 20 Februari 2027</p>
+          <p class="plaque-time">08.00 — 10.00 WIB</p>
+          <p class="plaque-place">
+            <strong>Masjid Istiqlal</strong><br>
+            Jl. Taman Wijaya Kusuma,<br>Sawah Besar, Jakarta Pusat
+          </p>
+          <a href="https://maps.google.com/?q=Masjid+Istiqlal+Jakarta" target="_blank" class="plaque-btn">
+            <i class="fa-solid fa-location-dot"></i> BUKA MAPS
+          </a>
+        </article>
+
+        <article class="event-plaque blur-reveal">
+          <div class="plaque-icon">
+            <svg viewBox="0 0 40 40">
+              <polygon points="20,4 36,20 20,36 4,20" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path d="M 12 24 Q 20 16, 28 24" fill="none" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <i class="fa-solid fa-champagne-glasses"></i>
+          </div>
+          <h3 class="plaque-title">RESEPSI</h3>
+          <div class="plaque-line">
+            <span></span><i class="fa-solid fa-diamond"></i><span></span>
+          </div>
+          <p class="plaque-date">Sabtu, 20 Februari 2027</p>
+          <p class="plaque-time">11.00 — 14.00 WIB</p>
+          <p class="plaque-place">
+            <strong>The Ritz-Carlton Ballroom</strong><br>
+            Jl. Jend. Sudirman Kav. 52-53,<br>SCBD, Jakarta Selatan
+          </p>
+          <a href="https://maps.google.com/?q=The+Ritz+Carlton+Jakarta" target="_blank" class="plaque-btn">
+            <i class="fa-solid fa-location-dot"></i> BUKA MAPS
+          </a>
+        </article>
+      </div>
+
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Dimas+%26+Larissa&dates=20270220T010000Z/20270220T070000Z&details=Dengan+sukacita+mengundang+Anda+untuk+hadir.&location=The+Ritz-Carlton+Jakarta" target="_blank" class="calendar-deco blur-reveal">
+        <i class="fa-regular fa-calendar-plus"></i>
+        SIMPAN KE KALENDER
+      </a>
+    </div>
+  </section>
+
+  <!-- STORY — STAIRCASE ==================== -->
+  <section class="section story" id="story" data-section="story">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <p class="section-num">— IV —</p>
+        <h2 class="section-title">CERITA KAMI</h2>
+        <div class="title-ornament">
+          <span></span>
+          <i class="fa-solid fa-gem"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="staircase" data-list="loveStory">
+        <article class="stair-item st-up blur-reveal">
+          <div class="stair-marker">
+            <span class="stair-year">2017</span>
+            <span class="stair-diamond"></span>
+          </div>
+          <div class="stair-card">
+            <h4>Pertemuan Pertama</h4>
+            <p>Kami dipertemukan di sebuah gala dinner perusahaan di Jakarta. Sebuah perkenalan singkat yang ternyata menjadi awal dari segalanya.</p>
+          </div>
+        </article>
+
+        <article class="stair-item st-down blur-reveal">
+          <div class="stair-marker">
+            <span class="stair-year">2019</span>
+            <span class="stair-diamond"></span>
+          </div>
+          <div class="stair-card">
+            <h4>Mulai Menjalin Kasih</h4>
+            <p>Setelah dua tahun berteman, kami memutuskan untuk melangkah bersama. Perjalanan panjang mengajarkan kami arti sabar dan setia.</p>
+          </div>
+        </article>
+
+        <article class="stair-item st-up blur-reveal">
+          <div class="stair-marker">
+            <span class="stair-year">2024</span>
+            <span class="stair-diamond"></span>
+          </div>
+          <div class="stair-card">
+            <h4>Lamaran di Paris</h4>
+            <p>Di bawah menara Eiffel yang megah, Dimas berlutut dan mengajukan pertanyaan paling penting dalam hidupnya. Larissa mengangguk bahagia.</p>
+          </div>
+        </article>
+
+        <article class="stair-item st-down blur-reveal">
+          <div class="stair-marker">
+            <span class="stair-year">2027</span>
+            <span class="stair-diamond"></span>
+          </div>
+          <div class="stair-card">
+            <h4>Menuju Selamanya</h4>
+            <p>Setelah 10 tahun mengenal satu sama lain, kami siap menyempurnakan separuh agama. Dengan doa dan restu, kami melangkah ke babak baru.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY — PORTRAIT CARDS ==================== -->
+  <section class="section gallery" id="gallery" data-section="gallery">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <p class="section-num">— V —</p>
+        <h2 class="section-title">GALERI</h2>
+        <div class="title-ornament">
+          <span></span>
+          <i class="fa-solid fa-gem"></i>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="portrait-scroll" id="portraitScroll" data-list="gallery">
+      <figure class="portrait-card" data-src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=85">
+        <div class="portrait-img"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt=""></div>
+        <div class="portrait-frame"></div>
+        <span class="portrait-num">I</span>
+      </figure>
+      <figure class="portrait-card" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1400&q=85">
+        <div class="portrait-img"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt=""></div>
+        <div class="portrait-frame"></div>
+        <span class="portrait-num">II</span>
+      </figure>
+      <figure class="portrait-card" data-src="https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=1400&q=85">
+        <div class="portrait-img"><img src="https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=600&q=80" alt=""></div>
+        <div class="portrait-frame"></div>
+        <span class="portrait-num">III</span>
+      </figure>
+      <figure class="portrait-card" data-src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1400&q=85">
+        <div class="portrait-img"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80" alt=""></div>
+        <div class="portrait-frame"></div>
+        <span class="portrait-num">IV</span>
+      </figure>
+      <figure class="portrait-card" data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1400&q=85">
+        <div class="portrait-img"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80" alt=""></div>
+        <div class="portrait-frame"></div>
+        <span class="portrait-num">V</span>
+      </figure>
+      <figure class="portrait-card" data-src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1400&q=85">
+        <div class="portrait-img"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80" alt=""></div>
+        <div class="portrait-frame"></div>
+        <span class="portrait-num">VI</span>
+      </figure>
+      <figure class="portrait-card" data-src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1400&q=85">
+        <div class="portrait-img"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt=""></div>
+        <div class="portrait-frame"></div>
+        <span class="portrait-num">VII</span>
+      </figure>
+      <figure class="portrait-card" data-src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=1400&q=85">
+        <div class="portrait-img"><img src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=600&q=80" alt=""></div>
+        <div class="portrait-frame"></div>
+        <span class="portrait-num">VIII</span>
+      </figure>
+    </div>
+    <p class="scroll-hint-deco">— GESER UNTUK LIHAT SEMUA —</p>
+  </section>
+
+  <!-- RSVP ==================== -->
+  <section class="section rsvp" id="rsvp" data-section="rsvp">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <p class="section-num">— VI —</p>
+        <h2 class="section-title">KONFIRMASI KEHADIRAN</h2>
+        <div class="title-ornament">
+          <span></span>
+          <i class="fa-solid fa-gem"></i>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="rsvp-deco-card blur-reveal">
+        <div class="frame-corner fc-tl"></div>
+        <div class="frame-corner fc-tr"></div>
+        <div class="frame-corner fc-bl"></div>
+        <div class="frame-corner fc-br"></div>
+
+        <p class="rsvp-intro">Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
+
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="deco-input">
+            <label>NAMA LENGKAP</label>
+            <input type="text" id="rsvpName" required placeholder="Tulis nama Anda">
+          </div>
+
+          <div class="deco-input">
+            <label>KEHADIRAN</label>
+            <select id="rsvpAttendance" required>
+              <option value="" disabled selected hidden>Pilih konfirmasi</option>
+              <option value="Hadir">Insya Allah Hadir</option>
+              <option value="Tidak Hadir">Mohon Maaf, Tidak Hadir</option>
+              <option value="Ragu-ragu">Masih Ragu-ragu</option>
+            </select>
+          </div>
+
+          <div class="deco-input">
+            <label>UCAPAN & DOA</label>
+            <textarea id="rsvpMsg" rows="3" placeholder="Tulis pesan untuk mempelai"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn ripple-btn">
+            <span>KIRIM UCAPAN</span>
+            <i class="fa-solid fa-gem"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="rsvp-list" id="rsvpList"></div>
+    </div>
+  </section>
+
+  <!-- GIFT — ART DECO CARDS ==================== -->
+  <section class="section gift" id="gift" data-section="gift">
+    <div class="container">
+      <div class="section-head blur-reveal">
+        <p class="section-num">— VII —</p>
+        <h2 class="section-title">KADO DIGITAL</h2>
+        <div class="title-ornament">
+          <span></span>
+          <i class="fa-solid fa-gem"></i>
+          <span></span>
+        </div>
+        <p class="gift-intro">Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:</p>
+      </div>
+
+      <div class="gift-deco-cards" data-list="banks">
+        <article class="gift-deco blur-reveal">
+          <div class="gift-deco-top">
+            <span class="gift-deco-bank">BCA</span>
+            <span class="gift-deco-diamond"></span>
+          </div>
+          <div class="gift-deco-num" id="rek1">1050083927</div>
+          <div class="gift-deco-name">a.n. Dimas Aryasatya</div>
+          <button class="gift-deco-copy" data-target="rek1">
+            <i class="fa-regular fa-copy"></i> SALIN
+          </button>
+        </article>
+
+        <article class="gift-deco blur-reveal">
+          <div class="gift-deco-top">
+            <span class="gift-deco-bank">MANDIRI</span>
+            <span class="gift-deco-diamond"></span>
+          </div>
+          <div class="gift-deco-num" id="rek2">1490017735268</div>
+          <div class="gift-deco-name">a.n. Larissa Maharani</div>
+          <button class="gift-deco-copy" data-target="rek2">
+            <i class="fa-regular fa-copy"></i> SALIN
+          </button>
+        </article>
+      </div>
+
+      <div class="gift-deco-address blur-reveal">
+        <i class="fa-solid fa-house-chimney"></i>
+        <p>KIRIM KADO KE:</p>
+        <strong>Jl. Cipete Raya No. 88, RT 05/RW 03<br>Cilandak, Jakarta Selatan 12410</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- WISHES ==================== -->
+  <section class="section wishes" data-section="wishes">
+    <div class="container">
+      <div class="wishes-deco blur-reveal">
+        <div class="wishes-orn-top">
+          <span></span>
+          <svg viewBox="0 0 40 40" class="wishes-gem">
+            <polygon points="20,4 36,20 20,36 4,20" fill="none" stroke="currentColor" stroke-width="1"/>
+            <polygon points="20,12 28,20 20,28 12,20" fill="currentColor" opacity="0.4"/>
+          </svg>
+          <span></span>
+        </div>
+        <p class="wishes-text">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.
+        </p>
+        <div class="wishes-sign">
+          <span class="sign-name" data-bind="groom.name">Dimas</span>
+          <span class="sign-amp">&</span>
+          <span class="sign-name" data-bind="bride.name">Larissa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-orn">
+        <span></span>
+        <svg viewBox="0 0 40 40">
+          <polygon points="20,4 36,20 20,36 4,20" fill="none" stroke="currentColor" stroke-width="0.8"/>
+          <polygon points="20,12 28,20 20,28 12,20" fill="currentColor" opacity="0.4"/>
+        </svg>
+        <span></span>
+      </div>
+      <p class="footer-brand">DIMAS & LARISSA</p>
+      <p class="footer-date">20 . 02 . 2027</p>
+      <p class="footer-note">ZANA Studio</p>
+    </div>
+  </footer>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lb-nav lb-prev" id="lbPrev"><i class="fa-solid fa-chevron-left"></i></button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lb-count" id="lbCount">I / VIII</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#cover" class="bn-item" data-nav="cover"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+  <a href="#couple" class="bn-item" data-nav="couple"><i class="fa-solid fa-user-group"></i><span>Mempelai</span></a>
+  <a href="#events" class="bn-item" data-nav="events"><i class="fa-solid fa-calendar-day"></i><span>Acara</span></a>
+  <a href="#gallery" class="bn-item" data-nav="gallery"><i class="fa-solid fa-images"></i><span>Galeri</span></a>
+  <a href="#rsvp" class="bn-item" data-nav="rsvp"><i class="fa-solid fa-envelope"></i><span>RSVP</span></a>
+</nav>
+
+<script src="data.js?v=100"></script>
+<script src="engine.js?v=100"></script>
+<script src="script.js"></script>
+<script src="countdown-fix.js?v=6"></script>
+</body>
+</html>

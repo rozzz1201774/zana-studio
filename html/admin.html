@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>ADMIN — Dashboard</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="admin.css" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-box">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    <p>Verifying access...</p>
+  </div>
+</div>
+
+<!-- DENIED GATE -->
+<div class="gate" id="gate" style="display:none;">
+  <div class="gate-box">
+    <i class="fa-solid fa-lock"></i>
+    <h1>ACCESS DENIED</h1>
+    <p>Login required</p>
+    <a href="login.html" class="btn btn-primary">
+      <i class="fa-solid fa-fingerprint"></i> LOGIN
+    </a>
+    <a href="index.html" class="gate-back">
+      <i class="fa-solid fa-arrow-left"></i> Kembali
+    </a>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <i class="fa-solid fa-shield-halved"></i>
+      <div>
+        <b>CYBER ADMIN</b>
+        <small>v2.0</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#home" class="nav-item active" data-page="home">
+        <i class="fa-solid fa-house"></i> <span>Dashboard</span>
+      </a>
+      <a href="#projects" class="nav-item" data-page="projects">
+        <i class="fa-solid fa-diagram-project"></i> <span>Projects</span>
+      </a>
+      <a href="#orders" class="nav-item" data-page="orders">
+        <i class="fa-solid fa-clipboard-list"></i> <span>Orders</span>
+      </a>
+      <a href="#messages" class="nav-item" data-page="messages">
+        <i class="fa-solid fa-envelope"></i> <span>Messages</span>
+      </a>
+      <a href="#settings" class="nav-item" data-page="settings">
+        <i class="fa-solid fa-gear"></i> <span>Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">R</div>
+        <div>
+          <b id="userName">-</b>
+          <small>Administrator</small>
+        </div>
+      </div>
+      <button class="btn-logout" id="btnLogout" title="Logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="topbar-clock" id="clock">--:--:--</div>
+<button class="topbar-logout" id="topbarLogout" title="Logout">
+  <i class="fa-solid fa-right-from-bracket"></i>
+</button>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <section class="page active" data-page="home">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <i class="fa-solid fa-diagram-project"></i>
+          <div>
+            <span>Projects</span>
+            <b id="statProjects">0</b>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-clipboard-list"></i>
+          <div>
+            <span>Orders</span>
+            <b id="statOrders">0</b>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <span>Pending</span>
+            <b id="statPending">0</b>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-envelope"></i>
+          <div>
+            <span>Unread</span>
+            <b id="statUnread">0</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Recent Orders</h3>
+          <button class="link" onclick="goPage('orders')">Lihat Semua →</button>
+        </div>
+        <div id="recentOrders" class="panel-body">Loading...</div>
+      </div>
+    </section>
+
+    <!-- PAGE: PROJECTS -->
+    <section class="page" data-page="projects">
+      <div class="page-head">
+        <button class="btn btn-primary" id="btnNewProject">
+          <i class="fa-solid fa-plus"></i> Tambah Project
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Title</th><th>Tag</th><th>Link</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="projectsTable">
+            <tr><td colspan="5" class="empty">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE: ORDERS -->
+    <section class="page" data-page="orders">
+      <div class="page-head">
+        <button class="btn btn-primary" id="btnNewOrder">
+          <i class="fa-solid fa-plus"></i> Tambah Order
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Klien</th><th>Paket</th><th>Harga</th><th>Status</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTable">
+            <tr><td colspan="5" class="empty">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE: MESSAGES -->
+    <section class="page" data-page="messages">
+      <div id="messagesList" class="messages">Loading...</div>
+    </section>
+
+    <!-- PAGE: SETTINGS -->
+    <section class="page" data-page="settings">
+      <div class="panel">
+        <div class="panel-head"><h3>Ganti Password</h3></div>
+        <form class="panel-body form" id="formPassword">
+          <label>
+            <span>Password Lama</span>
+            <input type="password" id="oldPass" required>
+          </label>
+          <label>
+            <span>Password Baru</span>
+            <input type="password" id="newPass" required minlength="6">
+          </label>
+          <label>
+            <span>Konfirmasi Password Baru</span>
+            <input type="password" id="confirmPass" required minlength="6">
+          </label>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-save"></i> Simpan
+          </button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Info</h3></div>
+        <div class="panel-body">
+          <div class="info-row"><span>API Status</span><b id="apiStatus">-</b></div>
+          <div class="info-row"><span>Username</span><b id="infoUser">-</b></div>
+          <div class="info-row"><span>Version</span><b>v2.0</b></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL PROJECT -->
+<div class="modal" id="modalProject">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalProjectTitle">Tambah Project</h3>
+      <button class="modal-x" onclick="closeModal('modalProject')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <form class="modal-body form" id="formProject">
+      <input type="hidden" id="projectId">
+      <label><span>Judul</span><input type="text" id="projectTitle" required></label>
+      <label>
+        <span>Tag</span>
+        <select id="projectTag">
+          <option>WEB</option><option>TOOLS</option><option>APPS</option><option>BOT</option>
+        </select>
+      </label>
+      <label><span>Deskripsi</span><textarea id="projectDesc" rows="3" required></textarea></label>
+      <label><span>Tech (pisah koma)</span><input type="text" id="projectTech" placeholder="HTML, CSS, JS"></label>
+      <label><span>Link</span><input type="url" id="projectLink" placeholder="https://..."></label>
+      <label>
+        <span>Warna Thumbnail</span>
+        <select id="projectThumb">
+          <option value="g1">Cyan</option>
+          <option value="g2">Pink</option>
+          <option value="g3">Green</option>
+          <option value="g4">Red</option>
+          <option value="g5">Violet</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('modalProject')">Batal</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL ORDER -->
+<div class="modal" id="modalOrder">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalOrderTitle">Tambah Order</h3>
+      <button class="modal-x" onclick="closeModal('modalOrder')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <form class="modal-body form" id="formOrder">
+      <input type="hidden" id="orderId">
+      <label><span>Nama Klien</span><input type="text" id="orderName" required></label>
+      <label><span>No WhatsApp</span><input type="tel" id="orderWa" placeholder="628..."></label>
+      <label>
+        <span>Paket</span>
+        <select id="orderPackage">
+          <option value="Basic">Basic (Rp 79rb)</option>
+          <option value="Premium">Premium (Rp 180rb)</option>
+          <option value="Business">Business (Rp 299rb)</option>
+        </select>
+      </label>
+      <label><span>Harga (Rp)</span><input type="number" id="orderPrice" placeholder="180000"></label>
+      <label><span>Deadline</span><input type="date" id="orderDeadline"></label>
+      <label>
+        <span>Status</span>
+        <select id="orderStatus">
+          <option value="pending">Pending</option>
+          <option value="progress">Progress</option>
+          <option value="done">Done</option>
+          <option value="cancel">Cancel</option>
+        </select>
+      </label>
+      <label><span>Catatan</span><textarea id="orderNotes" rows="2"></textarea></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('modalOrder')">Batal</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

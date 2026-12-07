@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+<meta name="theme-color" content="#05050f">
+<meta name="description" content="Undangan Pernikahan Rangga & Sekar — ZANA Platinum Cosmic Garden">
+<title>The Cosmic Wedding of Rangga & Sekar — ZANA Platinum</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Great+Vibes&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══ COSMIC BACKGROUND ═══ -->
+<div id="cosmic-bg">
+  <div class="nebula-layer"></div>
+  <canvas id="starfield"></canvas>
+  <canvas id="particles"></canvas>
+</div>
+<div class="grain-overlay"></div>
+
+<!-- ═══ SCROLL PROGRESS ═══ -->
+<div class="scroll-progress-cosmic"><span id="scrollBar"></span></div>
+
+<!-- ═══ MUSIC (VINYL) ═══ -->
+<div class="music-cosmic" id="musicBtn" onclick="toggleMusic()">
+  <div class="music-vinyl" id="musicVinyl">
+    <i class="fas fa-music" id="musicIcon"></i>
+  </div>
+</div>
+<audio id="bgMusic" loop preload="auto">
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ═══ SIDE NAV ═══ -->
+<nav class="side-nav-cosmic" id="sideNav"></nav>
+
+<!-- ═══ SCENE 1 — PRELOADER COSMIC PORTAL ═══ -->
+<div class="preloader-cosmic" id="preloader">
+  <div class="portal-ring r1"></div>
+  <div class="portal-ring r2"></div>
+  <div class="portal-ring r3"></div>
+  <div class="portal-ring r4"></div>
+  <div class="portal-core">
+    <h1 class="portal-title" data-bind="preloaderName">ZANA PLATINUM</h1>
+    <p class="portal-sub" data-bind="wedding.tagline">A Journey Among The Stars</p>
+    <div class="portal-progress">
+      <span class="portal-progress-bar" id="preloaderBar"></span>
+    </div>
+    <p class="portal-hint">Preparing the cosmos...</p>
+  </div>
+</div>
+
+<!-- ═══ SCENE 2 — COVER COSMIC ═══ -->
+<div class="cover-cosmic" id="cover">
+  <div class="cover-bg" id="coverBg" style="background-image: url('foto-pasangan.jpg');"></div>
+  <div class="cover-overlay"></div>
+  <div class="cover-vignette"></div>
+
+  <div class="cover-stage">
+    <div class="envelope-wrap" id="envelopeWrap" onclick="openEnvelope()">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+
+        <!-- Card -->
+        <div class="envelope-card" id="envelopeCard">
+          <p class="card-eyebrow" data-bind="wedding.coverEyebrow">The Cosmic Wedding Of</p>
+          <h1 class="card-title">
+            <span class="card-name" data-bind="groom.name">Rangga</span>
+            <em class="card-amp">&amp;</em>
+            <span class="card-name" data-bind="bride.name">Sekar</span>
+          </h1>
+          <div class="card-divider">
+            <span></span>
+            <i class="fas fa-star"></i>
+            <span></span>
+          </div>
+          <p class="card-date" data-bind="wedding.dateDisplay">Sabtu, 20 Juni 2027</p>
+          <div class="card-guest">
+            <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <h3 id="coverGuest">Tamu Undangan</h3>
+            <small>*) Mohon maaf apabila ada kesalahan penulisan nama/gelar</small>
+          </div>
+          <button class="card-btn" onclick="event.stopPropagation();openInvitation()">
+            <i class="fas fa-envelope-open-text"></i>
+            <span>Buka Undangan</span>
+          </button>
+        </div>
+
+        <!-- Envelope flaps -->
+        <div class="envelope-flap-left"></div>
+        <div class="envelope-flap-right"></div>
+        <div class="envelope-flap-bottom"></div>
+        <div class="envelope-flap-top"></div>
+
+        <!-- Wax seal gold -->
+        <div class="envelope-seal" id="envelopeSeal">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="goldSeal" cx="40%" cy="35%">
+                <stop offset="0%" stop-color="#f4e4c1"/>
+                <stop offset="40%" stop-color="#e8b4a8"/>
+                <stop offset="70%" stop-color="#8b6f2a"/>
+                <stop offset="100%" stop-color="#4a3611"/>
+              </radialGradient>
+            </defs>
+            <polygon points="50,5 62,32 92,32 68,52 78,82 50,64 22,82 32,52 8,32 38,32" fill="url(#goldSeal)"/>
+            <text x="50" y="58" text-anchor="middle" fill="#0a0a1f" font-family="Cormorant Garamond, serif" font-size="20" font-weight="700">R&amp;S</text>
+          </svg>
+        </div>
+      </div>
+      <p class="envelope-hint" id="envelopeHint">
+        <i class="fas fa-hand-pointer"></i>
+        <span>Sentuh amplop untuk membuka</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ SCENE 3 — HERO COSMIC ═══ -->
+<section class="hero-cosmic" id="hero">
+  <div class="hero-layer">
+    <div class="hero-bg-img" style="background-image: url('bg-hero.jpg');"></div>
+    <div class="hero-glow"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-bind="wedding.coverEyebrow">The Cosmic Wedding Of</p>
+    <h1 class="hero-title">
+      <span data-bind="groom.name">Rangga</span>
+      <em class="hero-amp">&amp;</em>
+      <span data-bind="bride.name">Sekar</span>
+    </h1>
+    <div class="hero-divider">
+      <span></span>
+      <i class="fas fa-star"></i>
+      <span></span>
+    </div>
+    <p class="hero-date">
+      <i class="far fa-calendar-alt"></i>
+      <span data-bind="wedding.dateDisplay">Sabtu, 20 Juni 2027</span>
+    </p>
+    <a href="#bismillah" class="hero-scroll">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </div>
+</section>
+
+<!-- ═══ BISMILLAH ═══ -->
+<section class="section-cosmic" id="bismillah">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <p class="closing-arabic" style="font-size: clamp(1.5rem, 5vw, 2rem); color: var(--rose-gold);">
+        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+      </p>
+      <p class="section-desc" style="margin-top: 20px;">
+        "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+      </p>
+      <p style="font-family: var(--font-display); font-style: italic; color: var(--rose-gold); margin-top: 16px; letter-spacing: 3px;">
+        — QS. Ar-Rum : 21 —
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 5 — COUNTDOWN 3D ═══ -->
+<section class="countdown-cosmic" id="countdown">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Counting The Days</span>
+      <h2 class="section-title">Menuju <em>Hari Bahagia</em></h2>
+      <p class="section-desc">InsyaaAllah kami akan menikah dalam:</p>
+    </div>
+
+    <div class="countdown-grid reveal-cosmic">
+      <div class="countdown-box">
+        <div class="countdown-cube">
+          <span class="countdown-num" id="cdDays">00</span>
+        </div>
+        <span class="countdown-label">Hari</span>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-cube">
+          <span class="countdown-num" id="cdHours">00</span>
+        </div>
+        <span class="countdown-label">Jam</span>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-cube">
+          <span class="countdown-num" id="cdMinutes">00</span>
+        </div>
+        <span class="countdown-label">Menit</span>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-cube">
+          <span class="countdown-num" id="cdSeconds">00</span>
+        </div>
+        <span class="countdown-label">Detik</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 4 — MEMPELAI 3D ═══ -->
+<section class="mempelai-cosmic" id="mempelai">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">The Bride &amp; Groom</span>
+      <h2 class="section-title">Kedua <em>Mempelai</em></h2>
+      <p class="section-desc">Sentuh kartu untuk melihat detail</p>
+    </div>
+
+    <div class="mempelai-grid">
+      <!-- Groom -->
+      <div class="hologram-card reveal-cosmic" onclick="this.classList.toggle('flipped')">
+        <div class="hologram-inner">
+          <div class="hologram-front">
+            <img src="pria.jpg" alt="Groom" class="card-img">
+            <div class="card-overlay"></div>
+            <div class="card-frame"></div>
+            <div class="card-info">
+              <span class="card-role" data-bind="groom.role">The Groom</span>
+              <h3 class="card-name" data-bind="groom.name">Rangga</h3>
+              <p class="card-hint"><i class="fas fa-sync-alt"></i> Tap untuk detail</p>
+            </div>
+          </div>
+          <div class="hologram-back">
+            <h3 class="back-name" data-bind="groom.fullName">Rangga Adyatma, S.T.</h3>
+            <p class="back-label" data-bind="groom.parentLabel">Putra pertama dari</p>
+            <p class="back-parents" data-bind="groom.parents">Bapak Surya Adyatma & Ibu Dewi Larasati</p>
+            <p class="back-quote" data-bind="groom.quote">Kamu adalah universe yang aku pilih.</p>
+            <a href="#" class="back-social" data-bind-ig="groom.instagram">
+              <i class="fab fa-instagram"></i>
+              <span data-bind="groom.instagram">@ranggaadyatma</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ampersand -->
+      <div class="amp-cosmic reveal-cosmic">
+        <div class="amp-circle">
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+
+      <!-- Bride -->
+      <div class="hologram-card reveal-cosmic" onclick="this.classList.toggle('flipped')">
+        <div class="hologram-inner">
+          <div class="hologram-front">
+            <img src="wanita.jpg" alt="Bride" class="card-img">
+            <div class="card-overlay"></div>
+            <div class="card-frame"></div>
+            <div class="card-info">
+              <span class="card-role" data-bind="bride.role">The Bride</span>
+              <h3 class="card-name" data-bind="bride.name">Sekar</h3>
+              <p class="card-hint"><i class="fas fa-sync-alt"></i> Tap untuk detail</p>
+            </div>
+          </div>
+          <div class="hologram-back">
+            <h3 class="back-name" data-bind="bride.fullName">Sekar Ayu Maharani, S.Psi.</h3>
+            <p class="back-label" data-bind="bride.parentLabel">Putri kedua dari</p>
+            <p class="back-parents" data-bind="bride.parents">Bapak Bagus Maharani & Ibu Ratna Kusuma</p>
+            <p class="back-quote" data-bind="bride.quote">Kamu adalah bintang arah pulangku.</p>
+            <a href="#" class="back-social">
+              <i class="fab fa-instagram"></i>
+              <span data-bind="bride.instagram">@sekarayuu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SCENE 6 — RUNDOWN 3D ═══ -->
+<section class="rundown-cosmic" id="acara">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Save The Date</span>
+      <h2 class="section-title">Rangkaian <em>Acara</em></h2>
+      <p class="section-desc">Merupakan suatu kehormatan apabila Bapak/Ibu/Saudara/i berkenan hadir</p>
+    </div>
+
+    <div class="rundown-list-cosmic reveal-cosmic" id="rundownList">
+      <!-- Rendered by engine.js -->
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+      <button onclick="saveToCalendar()" class="stream-btn-cosmic">
+        <i class="far fa-calendar-plus"></i>
+        Simpan ke Kalender
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 7 — SPIRAL TIMELINE ═══ -->
+<section class="story-cosmic" id="kisah">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Our Journey</span>
+      <h2 class="section-title">Kisah <em>Cinta Kami</em></h2>
+      <p class="section-desc">Setiap bintang punya cerita, setiap cerita punya jalannya sendiri</p>
+    </div>
+
+    <div class="spiral-wrap">
+      <svg class="spiral-svg" viewBox="0 0 300 1200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="spiralGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#6b4a7a" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#e8b4a8" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#f4e4c1" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 150 0 Q 50 150 150 300 T 150 600 T 150 900 T 150 1200" />
+      </svg>
+      <div id="storyList">
+        <!-- Rendered by engine.js -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 8 — 3D CAROUSEL GALLERY ═══ -->
+<section class="gallery-cosmic" id="galeri">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Stellar Moments</span>
+      <h2 class="section-title">Galeri <em>Kenangan</em></h2>
+      <p class="section-desc">Drag untuk melihat semua momen kami</p>
+    </div>
+  </div>
+
+  <div class="carousel-3d-wrap">
+    <div class="carousel-3d" id="carousel3d">
+      <!-- Rendered by engine.js -->
+    </div>
+  </div>
+  <div class="carousel-dots" id="carouselDots"></div>
+</section>
+
+<!-- ═══ SCENE 9 — MULTI REKENING + KADO ═══ -->
+<section class="gift-cosmic" id="gift">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Wedding Gift</span>
+      <h2 class="section-title">Kado <em>Digital</em></h2>
+      <p class="section-desc">Doa restu Anda adalah hadiah terindah bagi kami</p>
+    </div>
+
+    <div class="gift-cards-cosmic reveal-cosmic" id="bankList">
+      <!-- Rendered by engine.js -->
+    </div>
+
+    <div class="gift-address-cosmic reveal-cosmic" id="giftAddress">
+      <!-- Rendered by engine.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 11 — VOICE NOTE ═══ -->
+<section class="voice-cosmic" id="voice">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Voice Note</span>
+      <h2 class="section-title">Pesan dari <em>Mempelai</em></h2>
+      <p class="section-desc">Dengarkan pesan suara dari kami berdua</p>
+    </div>
+
+    <div class="voice-player reveal-cosmic" id="voicePlayer">
+      <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">
+        <i class="fas fa-play" id="voiceIcon"></i>
+      </button>
+      <div class="voice-info">
+        <h4>Pesan dari Mempelai</h4>
+        <p id="voiceStatus">Tap untuk memutar</p>
+        <div class="voice-bars">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <audio id="voiceAudio" preload="none"></audio>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 10 — RSVP + JUMLAH TAMU ═══ -->
+<section class="rsvp-cosmic" id="rsvp">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Be Our Guest</span>
+      <h2 class="section-title">Konfirmasi <em>Kehadiran</em></h2>
+      <p class="section-desc">Berikan doa terbaik & konfirmasi kehadiran Anda</p>
+    </div>
+
+    <div class="rsvp-stats-cosmic reveal-cosmic">
+      <div class="rsvp-stat">
+        <span class="num" id="statHadir">0</span>
+        <span class="label">Hadir</span>
+      </div>
+      <div class="rsvp-stat">
+        <span class="num" id="statTidak">0</span>
+        <span class="label">Tidak</span>
+      </div>
+      <div class="rsvp-stat">
+        <span class="num" id="statTamu">0</span>
+        <span class="label">Total Tamu</span>
+      </div>
+    </div>
+
+    <form class="rsvp-form-cosmic reveal-cosmic" id="rsvpForm" onsubmit="submitRSVP(event)">
+      <div class="rsvp-field">
+        <label>Nama Lengkap</label>
+        <input type="text" id="rsvpName" required maxlength="50" placeholder="Nama Anda">
+      </div>
+      <div class="rsvp-field">
+        <label>Konfirmasi Kehadiran</label>
+        <div class="rsvp-radio-group">
+          <label class="rsvp-radio"><input type="radio" name="hadir" value="hadir" required><span>Hadir</span></label>
+          <label class="rsvp-radio"><input type="radio" name="hadir" value="tidak"><span>Tidak</span></label>
+          <label class="rsvp-radio"><input type="radio" name="hadir" value="ragu"><span>Ragu</span></label>
+        </div>
+      </div>
+      <div class="rsvp-field">
+        <label>Jumlah Tamu</label>
+        <select id="rsvpGuests">
+          <option value="1">1 orang</option>
+          <option value="2">2 orang</option>
+          <option value="3">3 orang</option>
+          <option value="4">4 orang</option>
+          <option value="5">5+ orang</option>
+        </select>
+      </div>
+      <div class="rsvp-field">
+        <label>Ucapan & Doa</label>
+        <textarea id="rsvpMessage" rows="4" maxlength="500" required placeholder="Tuliskan ucapan..."></textarea>
+      </div>
+      <button type="submit" class="rsvp-submit">
+        <i class="fas fa-paper-plane"></i>
+        Kirim Ucapan
+      </button>
+    </form>
+
+    <div class="rsvp-form-cosmic reveal-cosmic" style="margin-top: 32px;">
+      <h3 style="font-family: var(--font-display); color: var(--champagne); margin-bottom: 20px; text-align: center; font-size: 1.1rem;">
+        <i class="fas fa-comments" style="color: var(--rose-gold);"></i> Ucapan Terbaru
+      </h3>
+      <div id="guestList" style="display: flex; flex-direction: column; gap: 12px;">
+        <p style="text-align: center; color: var(--text-mute); font-style: italic; font-size: 0.85rem;">Memuat ucapan...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SCENE 12 — QR CHECK-IN ═══ -->
+<section class="qr-cosmic" id="checkin">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Guest Check-In</span>
+      <h2 class="section-title">QR <em>Check-In</em></h2>
+      <p class="section-desc">Tunjukkan QR ini kepada penerima tamu saat tiba di lokasi</p>
+    </div>
+
+    <div class="qr-card-cosmic reveal-cosmic">
+      <div class="qr-code-box" id="qrcode"></div>
+      <p class="qr-label-cosmic">Tamu:</p>
+      <p class="qr-name-cosmic" id="qrGuestName">Tamu Undangan</p>
+      <p style="font-size: 0.72rem; color: var(--text-mute); font-style: italic;">Screenshot QR sebagai bukti kehadiran</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 13 — LIVE STREAMING ═══ -->
+<section class="stream-cosmic" id="stream">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Live Streaming</span>
+      <h2 class="section-title">Saksikan <em>Live</em></h2>
+      <p class="section-desc">Bagi Anda yang tidak dapat hadir, saksikan momen bahagia kami secara live</p>
+    </div>
+
+    <div class="stream-card-cosmic reveal-cosmic">
+      <div class="stream-icon-wrap">
+        <i class="fas fa-video"></i>
+        <div class="stream-live-badge">LIVE</div>
+      </div>
+      <h3>Akad Nikah &amp; Resepsi</h3>
+      <p>Sabtu, 20 Juni 2027 · 09.00 WIB</p>
+      <a href="#" target="_blank" rel="noopener" class="stream-btn-cosmic" id="streamBtn">
+        <i class="fab fa-youtube"></i>
+        <span>Tonton di YouTube Live</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DOA & ADAB ═══ -->
+<section class="section-cosmic" id="doa">
+  <div class="wrap">
+    <div class="section-head reveal-cosmic">
+      <span class="section-label">Doa &amp; Adab</span>
+      <h2 class="section-title">Doa untuk <em>Mempelai</em></h2>
+    </div>
+
+    <div class="rsvp-form-cosmic reveal-cosmic" style="text-align: center;">
+      <p class="closing-arabic" style="font-size: 1.4rem; color: var(--champagne); margin-bottom: 16px;">
+        بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِى خَيْرٍ
+      </p>
+      <p style="font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--rose-gold); margin-bottom: 12px;">
+        Barakallahu laka wa baraka 'alaika wa jama'a bainakuma fii khair
+      </p>
+      <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.7;">
+        "Mudah-mudahan Allah memberkahi engkau dalam segala hal yang baik dan mempersatukan kamu berdua dalam kebaikan."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENE 14 — CLOSING COSMIC PORTAL ═══ -->
+<section class="closing-cosmic" id="closing">
+  <div class="closing-portal"></div>
+  <div class="closing-content">
+    <p class="closing-arabic">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+    <h2 class="closing-title">Terima Kasih</h2>
+    <p class="closing-desc">
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+    </p>
+    <h3 class="closing-couple">
+      <span class="closing-script" data-bind="groom.name">Rangga</span>
+      <span class="closing-amp">&amp;</span>
+      <span class="closing-script" data-bind="bride.name">Sekar</span>
+    </h3>
+    <div class="share-section-cosmic">
+      <p>Bagikan undangan ini</p>
+      <div class="share-buttons-cosmic">
+        <button class="share-btn-cosmic wa" onclick="shareWhatsApp()">
+          <i class="fab fa-whatsapp"></i>
+        </button>
+        <button class="share-btn-cosmic cp" onclick="copyLink()">
+          <i class="fas fa-link"></i>
+        </button>
+        <button class="share-btn-cosmic ns" onclick="shareNative()">
+          <i class="fas fa-share-alt"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer-cosmic">
+  <p>Dibuat dengan <i class="fas fa-heart"></i> oleh Roma</p>
+  <small>© 2027 — ZANA Platinum · Cosmic Garden Edition</small>
+</footer>
+
+<!-- ═══ BOTTOM NAV ═══ -->
+<nav class="bottom-nav-cosmic" id="bottomNav">
+  <a href="#hero" class="bn-item-cosmic active"><i class="fas fa-home"></i></a>
+  <a href="#mempelai" class="bn-item-cosmic"><i class="fas fa-heart"></i></a>
+  <a href="#acara" class="bn-item-cosmic"><i class="fas fa-calendar-alt"></i></a>
+  <a href="#kisah" class="bn-item-cosmic"><i class="fas fa-book-open"></i></a>
+  <a href="#galeri" class="bn-item-cosmic"><i class="fas fa-images"></i></a>
+  <a href="#rsvp" class="bn-item-cosmic"><i class="fas fa-comment-dots"></i></a>
+  <a href="#gift" class="bn-item-cosmic"><i class="fas fa-gift"></i></a>
+</nav>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast-cosmic" id="toast"></div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="firebase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="data.js?v=1"></script>
+<script src="engine.js?v=1"></script>
+<script src="platinum.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Abaikan file backup dan sampah
+*_backup-*
+*_trash-*
+*.bak-*
+*.bak
+debug-*.html
+*.py
+
+# Abaikan node_modules (bisa di-install ulang)
+api/node_modules/
+
+# Abaikan file sistem
+.DS_Store
+Thumbs.db

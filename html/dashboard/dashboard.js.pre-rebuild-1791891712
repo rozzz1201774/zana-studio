@@ -1,0 +1,605 @@
+/* ZANA Dashboard v1.0 */
+var API = '/api';
+var TOKEN = localStorage.getItem('zana_token') || '';
+var CURRENT_SLUG = '';
+var CURRENT_DATA = null;
+
+function doLogin(btn) {
+  var u = document.getElementById('userInput').value.trim();
+  var p = document.getElementById('passInput').value;
+  if (!u || !p) { toast('Isi username & password', 1); return; }
+  btn.disabled = true; btn.textContent = 'Loading...';
+  fetch(API + '/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) })
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    if (d.token) { TOKEN = d.token; localStorage.setItem('zana_token', TOKEN); showApp(); }
+    else { toast(d.error || 'Login gagal', 1); btn.disabled = false; btn.textContent = 'Masuk'; }
+  }).catch(function(e) { toast('Error: ' + e.message, 1); btn.disabled = false; btn.textContent = 'Masuk'; });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('passInput').addEventListener('keypress', function(e) { if (e.key === 'Enter') doLogin(document.querySelector('.lbtn')); });
+  if (TOKEN) showApp();
+});
+
+function logout() { if (!confirm('Keluar?')) return; TOKEN = ''; localStorage.removeItem('zana_token'); location.reload(); }
+function showApp() { document.getElementById('loginScreen').style.display = 'none'; document.getElementById('app').classList.add('on'); reloadList(); }
+
+function reloadList() {
+  var el = document.getElementById('clientList');
+  el.innerHTML = '<div class="loading">Memuat...</div>';
+  fetch(API + '/invitations', { headers: { 'Authorization': 'Bearer ' + TOKEN } })
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    if (!d.ok) { el.innerHTML = '<div class="empty">Gagal: ' + esc(d.error || '-') + '</div>'; return; }
+    if (!d.data || !d.data.length) { el.innerHTML = '<div class="empty"><div class="empty-i">&#128233;</div><p>Belum ada undangan</p></div>'; return; }
+    var h = '';
+    d.data.forEach(function(x) {
+      var init = (x.couple || 'Z').charAt(0).toUpperCase();
+      h += '<div class="lcard" onclick="openForm(\'' + esc(x.slug) + '\')"><div class="licon">' + init + '</div><div class="lb"><b>' + esc(x.couple || x.slug) + '</b><small>' + esc(x.date || '-') + '</small><span class="ctag">' + esc(x.template || '') + '</span></div><div class="carrow">&rsaquo;</div></div>';
+    });
+    el.innerHTML = h;
+  }).catch(function(e) { el.innerHTML = '<div class="empty">Error: ' + esc(e.message) + '</div>'; });
+}
+
+function openForm(slug) {
+  CURRENT_SLUG = slug;
+  document.getElementById('listView').classList.add('hidden');
+  document.getElementById('formView').classList.add('on');
+  document.getElementById('saveBar').style.display = 'flex';
+  document.getElementById('formBody').innerHTML = '<div class="loading">Memuat...</div>';
+  document.getElementById('formSlug').textContent = slug;
+  fetch(API + '/invitations/' + encodeURIComponent(slug), { headers: { 'Authorization': 'Bearer ' + TOKEN } })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (!res.ok) { document.getElementById('formBody').innerHTML = '<div class="empty">Gagal: ' + esc(res.error) + '</div>'; return; }
+    CURRENT_DATA = res.data;
+    renderForm();
+  }).catch(function(e) { document.getElementById('formBody').innerHTML = '<div class="empty">Error: ' + esc(e.message) + '</div>'; });
+}
+
+function backToList() {
+  document.getElementById('formView').classList.remove('on');
+  document.getElementById('listView').classList.remove('hidden');
+  document.getElementById('saveBar').style.display = 'none';
+  reloadList();
+}
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function sec(icon, title, open, content) {
+  return '<div class="sec ' + (open ? 'on' : '') + '"><div class="sh" onclick="this.parentElement.classList.toggle(\'on\')"><div class="shl"><span class="sicon">' + icon + '</span><h3>' + title + '</h3></div><span class="chev">&#9660;</span></div><div class="sb">' + content + '</div></div>';
+}
+
+function fld(label, id, v, hint) {
+  return '<div class="f"><label>' + label + '</label><input type="text" id="' + id + '" value="' + esc(v) + '">' + (hint ? '<div class="fh">' + hint + '</div>' : '') + '</div>';
+}
+
+function area(label, id, v, hint) {
+  return '<div class="f"><label>' + label + '</label><textarea id="' + id + '">' + esc(v) + '</textarea>' + (hint ? '<div class="fh">' + hint + '</div>' : '') + '</div>';
+}
+
+function fgrid(a, b) { return '<div class="fgrid">' + a + b + '</div>'; }
+function val(id) { var el = document.getElementById(id); return el ? el.value : ''; }
+
+function renderForm() {
+  var d = CURRENT_DATA;
+  document.getElementById('formCouple').textContent = ((d.groom && d.groom.name) || '?') + ' & ' + ((d.bride && d.bride.name) || '?');
+  // Tambah tombol delete di header form
+var delBtn = document.getElementById('deleteBtn');
+if (!delBtn) {
+  var header = document.querySelector('.fhead');
+  if (header) {
+    delBtn = document.createElement('button');
+    delBtn.id = 'deleteBtn';
+    delBtn.innerHTML = '🗑️';
+    delBtn.title = 'Hapus Klien';
+    delBtn.style.cssText = 'position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(248,113,113,0.15);color:#f87171;border:1px solid rgba(248,113,113,0.3);font-size:1rem;cursor:pointer;';
+    delBtn.onclick = function() { deleteCurrentClient(); };
+    header.style.position = 'relative';
+    header.appendChild(delBtn);
+  }
+}
+  var h = '';
+  h += sec('&#128203;', 'Info Dasar', true,
+  fld('Slug', 'f-slug', d.slug || '') +
+  fld('Template', 'f-template', d.template || '') +
+  fld('Tagline', 'f-tagline', (d.wedding && d.wedding.tagline) || '', 'The Eternal Bond') +
+  fld('Cover Eyebrow', 'f-coverEyebrow', (d.wedding && d.wedding.coverEyebrow) || '', 'The Eternal Wedding Of') +
+  fld('Preloader Name', 'f-preloaderName', d.preloaderName || '', 'ETERNAL LUXURY') +
+  uploadFotoWidget('Foto Cover (Amplop)', 'foto-pasangan.jpg', 'foto-pasangan.jpg') +
+  uploadFotoWidget('Foto Hero Background', 'bg-hero.jpg', 'bg-hero.jpg'));
+  h += sec('&#128104;', 'Mempelai Pria', false,
+  fgrid(fld('Nama Panggilan', 'f-groomName', (d.groom && d.groom.name) || ''), fld('Nama Lengkap', 'f-groomFull', (d.groom && d.groom.fullName) || '')) +
+  fgrid(
+    fld('Role', 'f-groomRole', (d.groom && d.groom.role) || 'The Groom'),
+    fld('Parent Label', 'f-groomParentLabel', (d.groom && d.groom.parentLabel) || 'Putra dari')
+  ) +
+  fld('Orang Tua', 'f-groomParents', (d.groom && d.groom.parents) || '', 'Bapak X & Ibu Y') +
+  fld('Instagram', 'f-groomIg', (d.groom && d.groom.instagram) || '', '@username') +
+  uploadFotoWidget('Foto Pria', 'pria.jpg', (d.groom && d.groom.photo) || 'pria.jpg') +
+  area('Quote', 'f-groomQuote', (d.groom && d.groom.quote) || ''));
+  h += sec('&#128105;', 'Mempelai Wanita', false,
+  fgrid(fld('Nama Panggilan', 'f-brideName', (d.bride && d.bride.name) || ''), fld('Nama Lengkap', 'f-brideFull', (d.bride && d.bride.fullName) || '')) +
+  fgrid(
+    fld('Role', 'f-brideRole', (d.bride && d.bride.role) || 'The Bride'),
+    fld('Parent Label', 'f-brideParentLabel', (d.bride && d.bride.parentLabel) || 'Putri dari')
+  ) +
+  fld('Orang Tua', 'f-brideParents', (d.bride && d.bride.parents) || '') +
+  fld('Instagram', 'f-brideIg', (d.bride && d.bride.instagram) || '') +
+  uploadFotoWidget('Foto Wanita', 'wanita.jpg', (d.bride && d.bride.photo) || 'wanita.jpg') +
+  area('Quote', 'f-brideQuote', (d.bride && d.bride.quote) || ''));
+  h += sec('&#128141;', 'Acara', false,
+  fld('Tanggal Tampil', 'f-dateDisplay', (d.wedding && d.wedding.dateDisplay) || '', 'Sabtu, 8 Agustus 2026') +
+  fld('Tanggal Singkat', 'f-dateShort', (d.wedding && d.wedding.dateShort) || '', '08 . 08 . 2026') +
+  fld('Tanggal ISO', 'f-dateISO', (d.wedding && d.wedding.dateISO) || '', '2027-08-08T09:00:00') +
+  fld('Hashtag', 'f-hashtag', (d.wedding && d.wedding.hashtag) || ''));
+  h += sec('&#128205;', 'Lokasi & Maps', false,
+  fld('Nama Tempat', 'f-venueName', (d.venue && d.venue.name) || '') +
+  area('Alamat', 'f-venueAddress', (d.venue && d.venue.address) || '') +
+  fld('Maps URL', 'f-venueMaps', (d.venue && d.venue.mapsUrl) || '', 'https://maps.google.com/?q=...') +
+  fld('Waktu Akad', 'f-akadTime', (d.venue && d.venue.akad && d.venue.akad.time) || '09.00 WIB — Selesai') +
+  fld('Waktu Resepsi', 'f-resepsiTime', (d.venue && d.venue.resepsi && d.venue.resepsi.time) || '10.00 WIB — Selesai'));
+  h += sec('&#128197;', 'Rundown Acara', false, '<div id="rundownList">' + renderRundown(d.rundown || []) + '</div><button class="add" onclick="addRundown()">+ Tambah Acara</button>');
+  h += sec('&#128149;', 'Kisah Cinta', false, '<div id="loveList">' + renderLove(d.loveStory || []) + '</div><button class="add" onclick="addLove()">+ Tambah Momen</button>');
+  h += sec('&#128248;', 'Galeri Foto', false, '<div id="galleryList">' + renderGallery(d.gallery || []) + '</div><button class="add" onclick="addPhoto()">+ Tambah Foto</button>');
+  h += sec('&#128176;', 'Rekening Kado', false, '<div id="bankList">' + renderBanks(d.gift && d.gift.banks || []) + '</div><button class="add" onclick="addBank()">+ Tambah Rekening</button>' + area('Alamat Kirim Kado', 'f-giftAddress', (d.gift && d.gift.address && d.gift.address.address) || ''));
+  h += sec('&#127912;', 'Dresscode', false, '<div id="dressList">' + renderDress(d.dresscode || []) + '</div><button class="add" onclick="addDress()">+ Tambah Warna</button>');
+  h += sec('&#129330;', 'Doa & Vows', false,
+    area('Doa Arab', 'f-doaArabic', (d.doa && d.doa.arabic) || '') +
+    area('Doa Latin', 'f-doaLatin', (d.doa && d.doa.latin) || '') +
+    area('Doa Arti', 'f-doaArti', (d.doa && d.doa.arti) || '') +
+    area('Vow Pria', 'f-vowGroom', (d.vows && d.vows.groom) || '') +
+    area('Vow Wanita', 'f-vowBride', (d.vows && d.vows.bride) || ''));
+  h += sec('&#127925;', 'Musik Background', false,
+    '<div style="display:flex;flex-direction:column;gap:10px;width:100%;">' +
+    '<input type="file" id="musicFileInput" accept=".mp3,.wav,.m4a" style="width:100%;padding:10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.85rem;box-sizing:border-box;">' +
+    '<button type="button" onclick="uploadMusic(event)" style="width:100%;padding:12px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#000;font-weight:700;border-radius:8px;font-size:.85rem;cursor:pointer;border:none;">Upload MP3</button>' +
+    '<div style="font-size:.75rem;color:var(--muted);">Ganti lagu background untuk template ini (format .mp3, max 15MB).</div>' +
+    '</div>');
+  document.getElementById('formBody').innerHTML = h;
+}
+
+function renderRundown(items) {
+  if (!items.length) return '<p style="color:var(--mute);font-size:.78rem;padding:8px 0">Belum ada.</p>';
+  return items.map(function(r, i) {
+    return '<div class="item"><button class="rm" onclick="removeRundown(' + i + ')">X</button><div class="fgrid"><div class="f"><label>Mulai</label><input type="text" data-rundown="' + i + '" data-key="timeStart" value="' + esc(r.timeStart || '') + '"></div><div class="f"><label>Selesai</label><input type="text" data-rundown="' + i + '" data-key="timeEnd" value="' + esc(r.timeEnd || '') + '"></div></div><div class="f"><label>Judul</label><input type="text" data-rundown="' + i + '" data-key="title" value="' + esc(r.title || '') + '"></div><div class="f"><label>Deskripsi</label><textarea data-rundown="' + i + '" data-key="desc">' + esc(r.desc || '') + '</textarea></div><div class="f"><label>Icon</label><input type="text" data-rundown="' + i + '" data-key="icon" value="' + esc(r.icon || 'fas fa-circle') + '"></div></div>';
+  }).join('');
+}
+function addRundown() { CURRENT_DATA.rundown = CURRENT_DATA.rundown || []; CURRENT_DATA.rundown.push({ timeStart: '08.00', timeEnd: '09.00', title: 'Acara Baru', desc: '', icon: 'fas fa-circle' }); document.getElementById('rundownList').innerHTML = renderRundown(CURRENT_DATA.rundown); }
+function removeRundown(i) { CURRENT_DATA.rundown.splice(i, 1); document.getElementById('rundownList').innerHTML = renderRundown(CURRENT_DATA.rundown); }
+
+function renderLove(items) {
+  if (!items.length) return '<p style="color:var(--mute);font-size:.78rem;padding:8px 0">Belum ada.</p>';
+  return items.map(function(s, i) {
+    return '<div class="item"><button class="rm" onclick="removeLove(' + i + ')">X</button><div class="f"><label>Tahun</label><input type="text" data-love="' + i + '" data-key="year" value="' + esc(s.year || '') + '"></div><div class="f"><label>Judul</label><input type="text" data-love="' + i + '" data-key="title" value="' + esc(s.title || '') + '"></div><div class="f"><label>Cerita</label><textarea data-love="' + i + '" data-key="desc">' + esc(s.desc || '') + '</textarea></div><div class="f"><label>Foto</label><input type="text" data-love="' + i + '" data-key="photo" value="' + esc(s.photo || '') + '"></div></div>';
+  }).join('');
+}
+function addLove() { CURRENT_DATA.loveStory = CURRENT_DATA.loveStory || []; CURRENT_DATA.loveStory.push({ year: '2026', title: 'Momen Baru', desc: '', photo: 'gallery-1.jpg' }); document.getElementById('loveList').innerHTML = renderLove(CURRENT_DATA.loveStory); }
+function removeLove(i) { CURRENT_DATA.loveStory.splice(i, 1); document.getElementById('loveList').innerHTML = renderLove(CURRENT_DATA.loveStory); }
+
+function renderGallery(items) {
+  if (!items.length) return '<p style="color:var(--mute);font-size:.78rem;padding:8px 0">Belum ada.</p>';
+  return items.map(function(g, i) {
+    var fname = g.src || ('gallery-' + (i+1) + '.jpg');
+    return '<div class="item">'
+      + '<button class="rm" onclick="removePhoto(' + i + ')">X</button>'
+      + '<div class="f"><label>File</label><input type="text" data-gallery="' + i + '" data-key="src" value="' + esc(fname) + '"></div>'
+      + '<div class="f"><label>Caption</label><input type="text" data-gallery="' + i + '" data-key="caption" value="' + esc(g.caption || '') + '"></div>'
+      + '<button type="button" class="upload-btn" style="width:100%;padding:10px;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#0a0a0a;border:none;border-radius:8px;font-weight:600;font-size:0.8rem;cursor:pointer;margin-top:6px;" onclick="document.getElementById(\'fileInput_' + i + '\').click()">📤 Upload Foto untuk ' + esc(fname) + '</button>'
+      + '<input type="file" id="fileInput_' + i + '" accept="image/*" style="display:none;" onchange="uploadGalleryItem(this, ' + i + ', \'' + esc(fname) + '\')">'
+      + '</div>';
+  }).join('');
+}
+
+function uploadGalleryItem(input, index, targetName) {
+  if (!input.files || !input.files[0]) return;
+  var file = input.files[0];
+  
+  var btn = input.previousElementSibling;
+  var origText = btn.innerHTML;
+  btn.innerHTML = '⏳ Uploading...';
+  btn.disabled = true;
+  
+  var fd = new FormData();
+  fd.append('file', file);
+  
+  fetch(API + '/invitations/upload/' + encodeURIComponent(CURRENT_SLUG) + '?slug=' + encodeURIComponent(CURRENT_SLUG) + '&target=' + encodeURIComponent(targetName), {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + TOKEN },
+    body: fd
+  })
+  .then(function(r) { return r.text(); })
+  .then(function(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { data = { ok: false, error: 'Server error' }; }
+    
+    if (data.ok) {
+      btn.innerHTML = '✅ ' + targetName + ' berhasil di-upload';
+      btn.style.background = 'linear-gradient(135deg,#4ade80,#16a34a)';
+      toast('✅ Foto berhasil di-upload sebagai ' + targetName, 0);
+    } else {
+      btn.innerHTML = '❌ ' + (data.error || 'Gagal');
+      btn.style.background = 'linear-gradient(135deg,#f87171,#b91c1c)';
+      toast('❌ ' + (data.error || 'Gagal'), 1);
+      setTimeout(function() { btn.innerHTML = origText; btn.disabled = false; btn.style.background = ''; }, 3000);
+    }
+  })
+  .catch(function(e) {
+    btn.innerHTML = '❌ Error';
+    btn.style.background = 'linear-gradient(135deg,#f87171,#b91c1c)';
+    toast('❌ ' + e.message, 1);
+    setTimeout(function() { btn.innerHTML = origText; btn.disabled = false; btn.style.background = ''; }, 3000);
+  });
+}
+function addPhoto() { CURRENT_DATA.gallery = CURRENT_DATA.gallery || []; CURRENT_DATA.gallery.push({ src: 'gallery-' + (CURRENT_DATA.gallery.length + 1) + '.jpg', caption: '' }); document.getElementById('galleryList').innerHTML = renderGallery(CURRENT_DATA.gallery); }
+function removePhoto(i) { CURRENT_DATA.gallery.splice(i, 1); document.getElementById('galleryList').innerHTML = renderGallery(CURRENT_DATA.gallery); }
+
+function renderBanks(items) {
+  if (!items.length) return '<p style="color:var(--mute);font-size:.78rem;padding:8px 0">Belum ada.</p>';
+  return items.map(function(b, i) {
+    return '<div class="item"><button class="rm" onclick="removeBank(' + i + ')">X</button><div class="f"><label>Bank</label><input type="text" data-bank="' + i + '" data-key="bankName" value="' + esc(b.bankName || '') + '"></div><div class="f"><label>No Rekening</label><input type="text" data-bank="' + i + '" data-key="number" value="' + esc(b.number || '') + '"></div><div class="f"><label>Atas Nama</label><input type="text" data-bank="' + i + '" data-key="owner" value="' + esc(b.owner || '') + '"></div></div>';
+  }).join('');
+}
+function addBank() { if (!CURRENT_DATA.gift) CURRENT_DATA.gift = {}; if (!CURRENT_DATA.gift.banks) CURRENT_DATA.gift.banks = []; CURRENT_DATA.gift.banks.push({ bankName: '', number: '', owner: '' }); document.getElementById('bankList').innerHTML = renderBanks(CURRENT_DATA.gift.banks); }
+function removeBank(i) { CURRENT_DATA.gift.banks.splice(i, 1); document.getElementById('bankList').innerHTML = renderBanks(CURRENT_DATA.gift.banks); }
+
+function renderDress(items) {
+  if (!items.length) return '<p style="color:var(--mute);font-size:.78rem;padding:8px 0">Belum ada.</p>';
+  return items.map(function(d, i) {
+    return '<div class="item"><button class="rm" onclick="removeDress(' + i + ')">X</button><div class="fgrid"><div class="f"><label>Nama</label><input type="text" data-dress="' + i + '" data-key="name" value="' + esc(d.name || '') + '"></div><div class="f"><label>Hex</label><input type="text" data-dress="' + i + '" data-key="color" value="' + esc(d.color || '') + '"></div></div></div>';
+  }).join('');
+}
+function addDress() { CURRENT_DATA.dresscode = CURRENT_DATA.dresscode || []; CURRENT_DATA.dresscode.push({ name: 'Warna Baru', color: '#000000' }); document.getElementById('dressList').innerHTML = renderDress(CURRENT_DATA.dresscode); }
+function removeDress(i) { CURRENT_DATA.dresscode.splice(i, 1); document.getElementById('dressList').innerHTML = renderDress(CURRENT_DATA.dresscode); }
+
+function bindUpload() {
+  var z = document.getElementById('uploadZone');
+  var inp = document.getElementById('fileInput');
+  if (!z || !inp) return;
+  z.addEventListener('click', function(e) { if (e.target.id !== 'fileInput') inp.click(); });
+  inp.addEventListener('change', function() { handleFiles(inp.files); });
+}
+function handleFiles(files) {
+  // Prioritas: window._zanaUploadTarget → #currentUploadTarget → nama file asli
+  var target = window._zanaUploadTarget || null;
+  if (!target) {
+    var ti = document.getElementById('currentUploadTarget');
+    target = ti ? ti.value : null;
+  }
+  for (var i = 0; i < files.length; i++) {
+    var fileKey = target ? target : files[i].name;
+    uploadOne(files[i], fileKey);
+  }
+}
+function uploadOne(file, fileKey) {
+  if (!fileKey) fileKey = file.name;
+  var listEl = document.getElementById('uploadedList');
+  if (!listEl) return;
+  var id = 'up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  listEl.innerHTML += '<div class="up-item" id="' + id + '"><span class="up-name">' + esc(file.name) + '</span><span style="color:var(--mute)">...</span></div>';
+  var fd = new FormData();
+  fd.append('file', file);
+  fetch(API + '/invitations/upload/' + encodeURIComponent(CURRENT_SLUG) + '?slug=' + encodeURIComponent(CURRENT_SLUG) + '&target=' + encodeURIComponent(fileKey), { 
+    method: 'POST', 
+    headers: { 'Authorization': 'Bearer ' + TOKEN }, 
+    body: fd 
+  })
+  .then(function(r) { return r.text(); }).then(function(text) {
+    var data; try { data = JSON.parse(text); } catch (e) { data = { ok: false, error: 'Server error' }; }
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (data.ok) { 
+      el.lastElementChild.textContent = 'OK'; 
+      el.lastElementChild.style.color = 'var(--green)'; 
+      toast('✅ ' + file.name + ' → ' + fileKey, 0); 
+    }
+    else { 
+      el.lastElementChild.textContent = 'X'; 
+      el.lastElementChild.style.color = 'var(--red)'; 
+      toast('❌ Gagal: ' + (data.error || '-'), 1); 
+    }
+  }).catch(function(e) { toast('❌ Error: ' + e.message, 1); });
+}
+function collectItems(attr) {
+  var inputs = document.querySelectorAll('[' + attr + ']');
+  var items = [];
+  for (var i = 0; i < inputs.length; i++) {
+    var inp = inputs[i];
+    var idx = parseInt(inp.getAttribute(attr));
+    if (!items[idx]) items[idx] = {};
+    items[idx][inp.dataset.key] = inp.value;
+  }
+  return items;
+}
+
+function saveData() {
+  var btn = document.getElementById('saveBtn');
+  btn.disabled = true; btn.textContent = 'Menyimpan...';
+  var d = CURRENT_DATA;
+  d.template = val('f-template');
+  d.wedding = d.wedding || {};
+  d.preloaderName = val('f-preloaderName');
+d.wedding.coverEyebrow = val('f-coverEyebrow');
+d.wedding.dateDisplay = val('f-dateDisplay');
+d.wedding.dateShort = val('f-dateShort');
+d.wedding.dateISO = val('f-dateISO');
+d.wedding.hashtag = val('f-hashtag');
+  d.groom = d.groom || {};
+  d.groom.name = val('f-groomName');
+d.groom.fullName = val('f-groomFull');
+d.groom.role = val('f-groomRole');
+d.groom.parentLabel = val('f-groomParentLabel');
+d.groom.parents = val('f-groomParents');
+d.groom.instagram = val('f-groomIg');
+d.groom.photo = val('f-groomPhoto');
+d.groom.quote = val('f-groomQuote');
+  d.bride = d.bride || {};
+  d.bride.name = val('f-brideName');
+d.bride.fullName = val('f-brideFull');
+d.bride.role = val('f-brideRole');
+d.bride.parentLabel = val('f-brideParentLabel');
+d.bride.parents = val('f-brideParents');
+d.bride.instagram = val('f-brideIg');
+d.bride.photo = val('f-bridePhoto');
+d.bride.quote = val('f-brideQuote');
+  d.venue = d.venue || {};
+  d.venue.name = val('f-venueName');
+d.venue.address = val('f-venueAddress');
+d.venue.mapsUrl = val('f-venueMaps');
+if (!d.venue.akad) d.venue.akad = {};
+if (!d.venue.resepsi) d.venue.resepsi = {};
+d.venue.akad.time = val('f-akadTime');
+d.venue.resepsi.time = val('f-resepsiTime');
+  d.doa = d.doa || {};
+  d.doa.arabic = val('f-doaArabic'); d.doa.latin = val('f-doaLatin'); d.doa.arti = val('f-doaArti');
+  d.vows = d.vows || {};
+  d.vows.groom = val('f-vowGroom'); d.vows.bride = val('f-vowBride');
+  if (d.gift) { if (!d.gift.address) d.gift.address = {}; d.gift.address.address = val('f-giftAddress'); }
+  d.rundown = collectItems('data-rundown');
+  d.loveStory = collectItems('data-love');
+  d.gallery = collectItems('data-gallery');
+  d.dresscode = collectItems('data-dress');
+  if (d.gift) d.gift.banks = collectItems('data-bank');
+  fetch(API + '/invitations/' + encodeURIComponent(CURRENT_SLUG), { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TOKEN }, body: JSON.stringify(d) })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res.ok) { toast('Tersimpan!', 0); document.getElementById('formCouple').textContent = (d.groom.name || '?') + ' & ' + (d.bride.name || '?'); }
+    else { toast('Gagal: ' + (res.error || '-'), 1); }
+    btn.disabled = false; btn.textContent = 'Simpan';
+  }).catch(function(e) { toast('Error: ' + e.message, 1); btn.disabled = false; btn.textContent = 'Simpan'; });
+}
+
+function openPreview() { window.open('/' + CURRENT_SLUG + '/?t=' + Date.now(), '_blank'); }
+
+var toastT;
+function toast(msg, err) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast on' + (err ? ' err' : ' suc');
+  clearTimeout(toastT);
+  toastT = setTimeout(function() { el.className = 'toast'; }, 3000);
+}
+
+
+/* ═══ FOTO UPLOAD HELPER ═══ */
+function uploadFotoWidget(label, fileKey, currentFile) {
+  var id = 'up_' + fileKey;
+  return ''
+    + '<div class="f">'
+    +   '<label>' + label + '</label>'
+    +   '<div class="upl-widget" style="border:2px dashed #333;border-radius:10px;padding:14px;text-align:center;background:#1e1e2a;margin-top:6px;cursor:pointer;" onclick="document.getElementById(\'' + id + '\').click()">'
+    +     '<input type="file" id="' + id + '" accept="image/*" style="display:none;" onchange="uploadFoto(this, \'' + fileKey + '\')">'
+    +     '<div style="font-size:1.4rem;opacity:0.6;">📤</div>'
+    +     '<div style="font-size:0.78rem;color:#b0b0c0;margin-top:4px;">Tap untuk pilih foto</div>'
+    +     '<div style="font-size:0.68rem;color:#6b6b80;margin-top:2px;">File target: ' + fileKey + '</div>'
+    +   '</div>'
+    +   '<input type="text" id="f_' + fileKey + '" value="' + (currentFile || '') + '" placeholder="nama file foto" style="margin-top:8px;width:100%;padding:10px;border-radius:8px;border:1px solid #2a2a35;background:#1e1e2a;color:#e8e8f0;font-size:0.82rem;">'
+    + '</div>';
+}
+
+function uploadFoto(input, fileKey) {
+  if (!input.files || !input.files[0]) return;
+  var file = input.files[0];
+  
+  var fd = new FormData();
+  fd.append('file', file);
+  fd.append('slug', CURRENT_SLUG);
+  // Ganti nama file jadi nama target
+  fd.append('targetName', fileKey);
+  
+  var widget = input.closest('.upl-widget');
+  var status = widget.querySelector('div:last-child');
+  
+  // Set status loading
+  input.parentElement.querySelector('div:nth-child(2)').textContent = '⏳ Uploading...';
+  
+ fetch(API + '/invitations/upload/' + encodeURIComponent(CURRENT_SLUG) + '?slug=' + encodeURIComponent(CURRENT_SLUG) + '&target=' + fileKey, {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + TOKEN },
+    body: fd
+  }).then(function(r) { return r.text(); }).then(function(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { data = { ok: false, error: 'Server error' }; }
+    if (data.ok) {
+      input.parentElement.querySelector('div:nth-child(2)').textContent = '✅ ' + file.name + ' uploaded';
+      input.parentElement.querySelector('div:nth-child(2)').style.color = '#4ade80';
+      toast('✅ ' + fileKey + ' berhasil di-upload', 0);
+      // Update field text
+      var field = document.getElementById('f_' + fileKey);
+      if (field) field.value = fileKey;
+    } else {
+      input.parentElement.querySelector('div:nth-child(2)').textContent = '❌ Gagal: ' + (data.error || 'unknown');
+      input.parentElement.querySelector('div:nth-child(2)').style.color = '#f87171';
+      toast('❌ Gagal upload', 1);
+    }
+  }).catch(function(e) {
+    input.parentElement.querySelector('div:nth-child(2)').textContent = '❌ Error: ' + e.message;
+    input.parentElement.querySelector('div:nth-child(2)').style.color = '#f87171';
+  });
+}
+
+
+/* ═══ KLIEN BARU ═══ */
+function openNewClientModal() {
+  var m = document.getElementById('newClientModal');
+  if (m) m.style.display = 'flex';
+}
+
+function closeNewClientModal() {
+  var m = document.getElementById('newClientModal');
+  if (m) m.style.display = 'none';
+}
+
+function createNewClient() {
+  var slug = (document.getElementById('nc-slug').value || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
+  var template = document.getElementById('nc-template').value;
+  var groom = (document.getElementById('nc-groom').value || '').trim();
+  var bride = (document.getElementById('nc-bride').value || '').trim();
+  
+  if (!slug || !groom || !bride) {
+    toast('Isi slug, nama pria, nama wanita', 1);
+    return;
+  }
+  
+  var btn = document.getElementById('nc-submit');
+  btn.disabled = true;
+  btn.textContent = 'Membuat...';
+  
+  fetch(API + '/invitations/create', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + TOKEN
+    },
+    body: JSON.stringify({
+      slug: slug,
+      template: template,
+      groomName: groom,
+      brideName: bride
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    btn.disabled = false;
+    btn.textContent = 'Bikin Klien Baru';
+    
+    if (res.ok) {
+      toast('✅ Klien ' + slug + ' berhasil dibuat!', 0);
+      closeNewClientModal();
+      // Reset form
+      document.getElementById('nc-slug').value = '';
+      document.getElementById('nc-groom').value = '';
+      document.getElementById('nc-bride').value = '';
+      
+      // Reload list + langsung buka form edit
+      setTimeout(function() {
+        openForm(res.slug);
+        reloadList();
+      }, 500);
+    } else {
+      toast('❌ ' + (res.error || 'Gagal'), 1);
+    }
+  })
+  .catch(function(e) {
+    btn.disabled = false;
+    btn.textContent = 'Bikin Klien Baru';
+    toast('❌ ' + e.message, 1);
+  });
+}
+
+
+/* ═══ HAPUS KLIEN ═══ */
+function deleteCurrentClient() {
+  if (!CURRENT_SLUG) {
+    toast('Tidak ada klien yang dipilih', 1);
+    return;
+  }
+  
+  var coupleText = document.getElementById('formCouple').textContent;
+  
+  // Cek apakah template demo
+  var isDemo = ['undangan-eternal-luxury', 'undangan-royal-maroon', 'undangan-sakura-blossom', 'undangan-aurora-night'].indexOf(CURRENT_SLUG) !== -1 || CURRENT_SLUG.indexOf('undangan/') === 0;
+  
+  if (isDemo) {
+    toast('❌ Tidak bisa hapus template demo', 1);
+    return;
+  }
+  
+  var confirm1 = confirm('⚠️ HAPUS KLIEN?\n\n' + coupleText + '\n\nFolder: ' + CURRENT_SLUG + '\n\nData akan dihapus permanen.\n(Folder akan di-backup otomatis)');
+  if (!confirm1) return;
+  
+  var confirm2 = confirm('Yakin? Ini tidak bisa dibatalkan!');
+  if (!confirm2) return;
+  
+  toast('⏳ Menghapus...', 0);
+  
+  fetch(API + '/invitations/delete', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + TOKEN
+    },
+    body: JSON.stringify({ slug: CURRENT_SLUG })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res.ok) {
+      toast('✅ Klien dihapus. Backup: ' + (res.backup || '-'), 0);
+      // Kembali ke list
+      setTimeout(function() {
+        backToList();
+        reloadList();
+      }, 500);
+    } else {
+      toast('❌ ' + (res.error || 'Gagal hapus'), 1);
+    }
+  })
+  .catch(function(e) {
+    toast('❌ ' + e.message, 1);
+  });
+}
+
+/* ═══ UPLOAD MUSIC ═══ */
+function uploadMusic(e) {
+  e.preventDefault();
+  var input = document.getElementById('musicFileInput');
+  if (!input || !input.files || !input.files[0]) {
+    if (typeof toast === 'function') toast('⚠️ Pilih file MP3 dulu', 1);
+    else alert('Pilih file MP3 dulu');
+    return;
+  }
+  var file = input.files[0];
+  if (file.size > 15 * 1024 * 1024) {
+    if (typeof toast === 'function') toast('⚠️ File > 15MB', 1);
+    else alert('File terlalu besar');
+    return;
+  }
+
+  var fd = new FormData();
+  fd.append('audio', file);
+
+  if (typeof toast === 'function') toast('⏳ Uploading...', 0);
+
+  fetch(API + '/templates/music/upload?template=' + encodeURIComponent(CURRENT_SLUG), {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + TOKEN },
+    body: fd
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    if (data.success) {
+      if (typeof toast === 'function') toast('✅ Musik berhasil diperbarui!', 0);
+      else alert('✅ Berhasil upload musik');
+      input.value = '';
+    } else {
+      if (typeof toast === 'function') toast('❌ ' + (data.error || 'Gagal'), 1);
+      else alert('Error: ' + (data.error || 'Gagal'));
+    }
+  })
+  .catch(function(err) {
+    if (typeof toast === 'function') toast('❌ ' + err.message, 1);
+    else alert('Error: ' + err.message);
+  });
+}
+

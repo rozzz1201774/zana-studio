@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<title>Generator Link Undangan — ZANA STUDIO</title>
+<link rel="icon" href="logo.jpg" type="image/jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+:root {
+  --bg:#0a0a0f; --bg2:#12121a; --bg3:#1a1a24;
+  --text:#f0f0f5; --text-dim:#888;
+  --emerald:#5fd8a8; --emerald-dark:#2d7a5a;
+  --gold:#c9a961; --coral:#e85a4f;
+  --border:rgba(255,255,255,0.08);
+}
+html, body {
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:16px;
+  overflow-x:hidden;
+}
+body::before {
+  content:'';
+  position:fixed;
+  top:-50%; right:-50%;
+  width:200%; height:200%;
+  background:radial-gradient(circle at 30% 20%, rgba(95,216,168,0.08) 0%, transparent 50%),
+             radial-gradient(circle at 70% 80%, rgba(201,169,97,0.06) 0%, transparent 50%);
+  animation:orbPulse 20s ease-in-out infinite;
+  pointer-events:none;
+  z-index:0;
+}
+@keyframes orbPulse {
+  0%,100% { transform:rotate(0deg) scale(1); }
+  50% { transform:rotate(180deg) scale(1.1); }
+}
+
+.wrap {
+  position:relative;
+  z-index:1;
+  max-width:640px;
+  margin:0 auto;
+  padding:24px 16px 80px;
+}
+
+/* HEADER */
+.hero {
+  text-align:center;
+  padding:32px 0 24px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:28px;
+}
+.hero-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  background:rgba(95,216,168,0.1);
+  border:1px solid rgba(95,216,168,0.3);
+  border-radius:20px;
+  font-size:0.7rem;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--emerald);
+  margin-bottom:16px;
+}
+.hero h1 {
+  font-family:'Instrument Serif',serif;
+  font-size:2rem;
+  line-height:1.15;
+  margin-bottom:8px;
+  font-weight:400;
+}
+.hero h1 em {
+  font-style:italic;
+  background:linear-gradient(135deg, var(--emerald), var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p {
+  font-size:0.9rem;
+  color:var(--text-dim);
+  line-height:1.5;
+}
+
+/* SECTION */
+.sec {
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:16px;
+}
+.sec-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.sec-head i {
+  color:var(--emerald);
+  font-size:0.95rem;
+}
+.sec-head h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:0.85rem;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--text);
+}
+.sec-head .badge {
+  margin-left:auto;
+  font-size:0.65rem;
+  padding:3px 8px;
+  background:rgba(95,216,168,0.1);
+  color:var(--emerald);
+  border-radius:10px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+/* FORM */
+label {
+  display:block;
+  font-size:0.7rem;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--emerald);
+  margin-bottom:8px;
+}
+input[type="text"], textarea {
+  width:100%;
+  padding:12px 14px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  font-family:inherit;
+  font-size:0.95rem;
+  line-height:1.5;
+  transition:all 0.2s;
+}
+input:focus, textarea:focus {
+  outline:none;
+  border-color:var(--emerald);
+  background:rgba(95,216,168,0.05);
+  box-shadow:0 0 0 3px rgba(95,216,168,0.15);
+}
+textarea {
+  resize:vertical;
+  min-height:70px;
+  font-family:'Courier New',monospace;
+  font-size:0.85rem;
+}
+input::placeholder, textarea::placeholder {
+  color:#555;
+}
+
+/* BUTTONS */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 20px;
+  border-radius:10px;
+  border:none;
+  font-family:inherit;
+  font-size:0.85rem;
+  font-weight:600;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-decoration:none;
+}
+.btn-primary {
+  background:linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+  color:#fff;
+  box-shadow:0 4px 15px rgba(95,216,168,0.3);
+}
+.btn-primary:hover {
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(95,216,168,0.5);
+}
+.btn-primary:active { transform:translateY(0); }
+.btn-ghost {
+  background:rgba(255,255,255,0.05);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.btn-ghost:hover {
+  background:rgba(255,255,255,0.1);
+  border-color:var(--emerald);
+}
+.btn-coral {
+  background:linear-gradient(135deg, var(--coral), #b91c1c);
+  color:#fff;
+  box-shadow:0 4px 15px rgba(232,90,79,0.3);
+}
+.btn-coral:hover {
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(232,90,79,0.5);
+}
+.btn-wa {
+  background:linear-gradient(135deg, #25D366, #128C7E);
+  color:#fff;
+  box-shadow:0 4px 15px rgba(37,211,102,0.3);
+}
+.btn-wa:hover {
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(37,211,102,0.5);
+}
+.btn-full { width:100%; }
+.btn-row {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.btn-row .btn { flex:1; min-width:100px; }
+
+/* RESULT */
+.result {
+  background:linear-gradient(135deg, rgba(95,216,168,0.08), rgba(201,169,97,0.08));
+  border:1px solid rgba(95,216,168,0.3);
+  border-radius:12px;
+  padding:16px;
+  margin-top:16px;
+  display:none;
+}
+.result.show { display:block; animation:slideIn 0.3s ease; }
+@keyframes slideIn {
+  from { opacity:0; transform:translateY(-10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.result-label {
+  font-size:0.7rem;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--emerald);
+  margin-bottom:8px;
+}
+.result-name {
+  font-family:'Instrument Serif',serif;
+  font-size:1.3rem;
+  margin-bottom:12px;
+}
+.result-link {
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+  font-family:'Courier New',monospace;
+  font-size:0.75rem;
+  word-break:break-all;
+  color:var(--emerald);
+  margin-bottom:12px;
+  max-height:80px;
+  overflow-y:auto;
+}
+
+/* HISTORY */
+.hist-item {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-bottom:6px;
+  transition:all 0.2s;
+}
+.hist-item:hover {
+  border-color:var(--emerald);
+}
+.hist-item-name {
+  flex:1;
+  font-size:0.85rem;
+  font-weight:500;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.hist-item-actions {
+  display:flex;
+  gap:4px;
+}
+.hist-btn {
+  width:32px;
+  height:32px;
+  padding:0;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:6px;
+  color:var(--text-dim);
+  cursor:pointer;
+  transition:all 0.2s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.75rem;
+}
+.hist-btn:hover {
+  background:rgba(95,216,168,0.15);
+  color:var(--emerald);
+  border-color:var(--emerald);
+}
+.hist-empty {
+  text-align:center;
+  padding:20px;
+  color:var(--text-dim);
+  font-size:0.85rem;
+  font-style:italic;
+}
+
+/* QR MODAL */
+.qr-modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+  padding:20px;
+}
+.qr-modal.show { display:flex; }
+.qr-box {
+  background:var(--bg2);
+  border:1px solid var(--emerald);
+  border-radius:16px;
+  padding:24px;
+  text-align:center;
+  max-width:340px;
+  width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+.qr-box h3 {
+  font-family:'Instrument Serif',serif;
+  font-size:1.2rem;
+  margin-bottom:6px;
+}
+.qr-box p {
+  font-size:0.8rem;
+  color:var(--text-dim);
+  margin-bottom:16px;
+}
+#qrCanvas {
+  background:#fff;
+  padding:16px;
+  border-radius:12px;
+  margin:0 auto 16px;
+  display:block;
+}
+
+/* TOAST */
+.toast {
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+  color:#fff;
+  padding:12px 24px;
+  border-radius:30px;
+  font-size:0.8rem;
+  font-weight:600;
+  letter-spacing:1px;
+  box-shadow:0 8px 30px rgba(95,216,168,0.5);
+  z-index:9999;
+  opacity:0;
+  transition:all 0.3s;
+  pointer-events:none;
+}
+.toast.show {
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+.toast.error {
+  background:linear-gradient(135deg, #ff6b6b, #b91c1c);
+  box-shadow:0 8px 30px rgba(185,28,28,0.5);
+}
+
+/* BULK MODE */
+.bulk-result {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+  margin-top:12px;
+  max-height:400px;
+  overflow-y:auto;
+  font-family:'Courier New',monospace;
+  font-size:0.75rem;
+  line-height:1.8;
+  display:none;
+}
+.bulk-result.show { display:block; }
+.bulk-line {
+  padding:4px 0;
+  border-bottom:1px solid var(--border);
+  word-break:break-all;
+}
+.bulk-line:last-child { border:none; }
+.bulk-name {
+  color:var(--emerald);
+  font-weight:700;
+}
+
+/* FOOTER */
+.footer {
+  text-align:center;
+  padding:32px 0 20px;
+  font-size:0.75rem;
+  color:var(--text-dim);
+  letter-spacing:1px;
+}
+.footer b {
+  color:var(--emerald);
+  font-weight:600;
+}
+
+/* TABS */
+.tabs {
+  display:flex;
+  gap:4px;
+  margin-bottom:16px;
+  background:var(--bg3);
+  padding:4px;
+  border-radius:10px;
+}
+.tab {
+  flex:1;
+  padding:10px 12px;
+  background:transparent;
+  border:none;
+  border-radius:7px;
+  color:var(--text-dim);
+  font-family:inherit;
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.tab.active {
+  background:linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+  color:#fff;
+  box-shadow:0 2px 8px rgba(95,216,168,0.3);
+}
+.tab-panel {
+  display:none;
+}
+.tab-panel.active {
+  display:block;
+  animation:fadeIn 0.3s;
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+/* RESPONSIVE */
+@media (max-width:480px) {
+  .wrap { padding:16px 12px 60px; }
+  .hero h1 { font-size:1.6rem; }
+  .hero { padding:20px 0 16px; }
+  .sec { padding:16px; }
+  .btn { padding:11px 16px; font-size:0.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hero">
+    <div class="hero-badge">
+      <i class="fas fa-link"></i>
+      Generator Link
+    </div>
+    <h1>Undangan <em>personal</em> untuk setiap tamu</h1>
+    <p>Ketik nama tamu → langsung dapat link undangan mereka</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('single')">
+      <i class="fas fa-user"></i> Satu-satu
+    </button>
+    <button class="tab" onclick="switchTab('bulk')">
+      <i class="fas fa-list"></i> Bulk
+    </button>
+  </div>
+
+  <!-- TAB SINGLE -->
+  <div class="tab-panel active" id="tab-single">
+
+    <div class="sec">
+      <div class="sec-head">
+        <i class="fas fa-user-plus"></i>
+        <h2>Nama Tamu</h2>
+      </div>
+
+      <label for="namaInput">Nama Tamu / Gelar</label>
+      <input type="text" id="namaInput" placeholder="Contoh: Budi Santoso" autocomplete="off">
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="generateSingle()">
+          <i class="fas fa-wand-magic-sparkles"></i> Generate Link
+        </button>
+        <button class="btn btn-ghost" onclick="resetSingle()">
+          <i class="fas fa-rotate"></i> Reset
+        </button>
+      </div>
+
+      <!-- RESULT -->
+      <div class="result" id="resultBox">
+        <div class="result-label">Link Undangan</div>
+        <div class="result-name" id="resultName">Budi Santoso</div>
+        <div class="result-link" id="resultLink">https://...</div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyLink()">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+          <button class="btn btn-wa" onclick="shareWA()">
+            <i class="fab fa-whatsapp"></i> Share WA
+          </button>
+          <button class="btn btn-ghost" onclick="showQR()">
+            <i class="fas fa-qrcode"></i> QR
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDIT PESAN WA -->
+    <div class="sec">
+      <div class="sec-head">
+        <i class="fab fa-whatsapp"></i>
+        <h2>Template Pesan WA</h2>
+        <span class="badge">Editable</span>
+      </div>
+
+      <label>Isi Pesan (gunakan {nama} untuk nama tamu)</label>
+      <textarea id="waTemplate" rows="6">Assalamualaikum {nama} 🙏
+
+Kami mengundang Anda untuk hadir di pernikahan kami:
+
+*Rangga & Sekar*
+Sabtu, 20 Juni 2027
+
+Undangan digital Anda:
+{link}
+
+Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.
+
+Terima kasih 🙏</textarea>
+
+      <button class="btn btn-ghost btn-full" style="margin-top:12px;" onclick="saveTemplate()">
+        <i class="fas fa-save"></i> Simpan Template
+      </button>
+    </div>
+
+  </div>
+
+  <!-- TAB BULK -->
+  <div class="tab-panel" id="tab-bulk">
+
+    <div class="sec">
+      <div class="sec-head">
+        <i class="fas fa-list"></i>
+        <h2>Bulk Generator</h2>
+        <span class="badge">100+ Tamu</span>
+      </div>
+
+      <label>Daftar Nama (1 nama per baris)</label>
+      <textarea id="bulkInput" rows="10" placeholder="Budi Santoso&#10;Siti Aminah&#10;Ahmad Fauzi&#10;Roma&#10;Wendah&#10;..."></textarea>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="generateBulk()">
+          <i class="fas fa-bolt"></i> Generate Semua
+        </button>
+        <button class="btn btn-ghost" onclick="resetBulk()">
+          <i class="fas fa-rotate"></i> Reset
+        </button>
+      </div>
+
+      <div class="bulk-result" id="bulkResult"></div>
+
+      <div class="btn-row" id="bulkActions" style="display:none;">
+        <button class="btn btn-primary" onclick="copyBulk()">
+          <i class="fas fa-copy"></i> Copy Semua
+        </button>
+        <button class="btn btn-ghost" onclick="downloadBulk()">
+          <i class="fas fa-download"></i> Download .txt
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- HISTORY -->
+  <div class="sec">
+    <div class="sec-head">
+      <i class="fas fa-history"></i>
+      <h2>History</h2>
+      <span class="badge" id="histCount">0</span>
+    </div>
+    <div id="historyList">
+      <div class="hist-empty">Belum ada history</div>
+    </div>
+    <button class="btn btn-ghost btn-full" style="margin-top:12px;" onclick="clearHistory()">
+      <i class="fas fa-trash"></i> Hapus History
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Made with <b>ZANA Studio</b>
+  </div>
+
+</div>
+
+<!-- QR MODAL -->
+<div class="qr-modal" id="qrModal" onclick="closeQR(event)">
+  <div class="qr-box" onclick="event.stopPropagation()">
+    <h3 id="qrName">Budi Santoso</h3>
+    <p>Scan QR untuk buka undangan</p>
+    <canvas id="qrCanvas"></canvas>
+    <button class="btn btn-primary btn-full" onclick="closeQR()">
+      <i class="fas fa-check"></i> Tutup
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- QR LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   GENERATOR LINK UNDANGAN — ZANA STUDIO
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+
+  var BASE_URL = 'https://hbw.my.id/undangan-adat-jawa/';
+  var STORAGE_KEY = 'zana_generator_history';
+  var TEMPLATE_KEY = 'zana_generator_template';
+  var MAX_HISTORY = 30;
+
+  var currentLink = '';
+
+  /* ═══ TABS ═══ */
+  window.switchTab = function(name){
+    document.querySelectorAll('.tab').forEach(function(t){
+      t.classList.toggle('active', t.getAttribute('onclick').indexOf(name) > -1);
+    });
+    document.querySelectorAll('.tab-panel').forEach(function(p){
+      p.classList.toggle('active', p.id === 'tab-' + name);
+    });
+  };
+
+  /* ═══ GENERATE SINGLE ═══ */
+  window.generateSingle = function(){
+    var nama = (document.getElementById('namaInput').value || '').trim();
+    if (!nama){
+      showToast('⚠️ Isi nama tamu dulu', true);
+      return;
+    }
+    if (nama.length > 100){
+      showToast('⚠️ Nama terlalu panjang', true);
+      return;
+    }
+
+    var encoded = encodeURIComponent(nama);
+    currentLink = BASE_URL + '?to=' + encoded;
+
+    document.getElementById('resultName').textContent = nama;
+    document.getElementById('resultLink').textContent = currentLink;
+    document.getElementById('resultBox').classList.add('show');
+
+    // Scroll ke result
+    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    // Save to history
+    saveHistory(nama, currentLink);
+    showToast('✅ Link dibuat!');
+  };
+
+  window.resetSingle = function(){
+    document.getElementById('namaInput').value = '';
+    document.getElementById('resultBox').classList.remove('show');
+    currentLink = '';
+    document.getElementById('namaInput').focus();
+  };
+
+  /* ═══ COPY LINK ═══ */
+  window.copyLink = function(){
+    if (!currentLink){
+      showToast('⚠️ Generate link dulu', true);
+      return;
+    }
+    copyToClipboard(currentLink);
+    showToast('✅ Link di-copy!');
+  };
+
+  /* ═══ SHARE WA ═══ */
+  window.shareWA = function(){
+    if (!currentLink){
+      showToast('⚠️ Generate link dulu', true);
+      return;
+    }
+    var nama = document.getElementById('resultName').textContent;
+    var template = document.getElementById('waTemplate').value || '';
+
+    var pesan = template
+      .replace(/\{nama\}/g, nama)
+      .replace(/\{link\}/g, currentLink);
+
+    var waUrl = 'https://wa.me/?text=' + encodeURIComponent(pesan);
+    window.open(waUrl, '_blank');
+  };
+
+  /* ═══ SHOW QR ═══ */
+  window.showQR = function(){
+    if (!currentLink){
+      showToast('⚠️ Generate link dulu', true);
+      return;
+    }
+    var nama = document.getElementById('resultName').textContent;
+    document.getElementById('qrName').textContent = nama;
+
+    var canvas = document.getElementById('qrCanvas');
+    if (typeof QRCode === 'undefined'){
+      showToast('❌ Library QR belum ke-load', true);
+      return;
+    }
+    QRCode.toCanvas(canvas, currentLink, {
+      width: 240,
+      margin: 2,
+      color: { dark: '#1a1a24', light: '#ffffff' }
+    }, function(err){
+      if (err){
+        console.error(err);
+        showToast('❌ Gagal generate QR', true);
+        return;
+      }
+      document.getElementById('qrModal').classList.add('show');
+    });
+  };
+
+  window.closeQR = function(e){
+    if (e && e.stopPropagation) e.stopPropagation();
+    document.getElementById('qrModal').classList.remove('show');
+  };
+
+  /* ═══ BULK GENERATE ═══ */
+  window.generateBulk = function(){
+    var input = (document.getElementById('bulkInput').value || '').trim();
+    if (!input){
+      showToast('⚠️ Isi daftar nama dulu', true);
+      return;
+    }
+
+    var names = input.split('\n').map(function(n){ return n.trim(); }).filter(Boolean);
+    if (!names.length){
+      showToast('⚠️ Tidak ada nama valid', true);
+      return;
+    }
+
+    var html = '';
+    names.forEach(function(nama){
+      var link = BASE_URL + '?to=' + encodeURIComponent(nama);
+      html += '<div class="bulk-line"><span class="bulk-name">' + escapeHtml(nama) + '</span><br>' + escapeHtml(link) + '</div>';
+      saveHistory(nama, link);
+    });
+
+    var box = document.getElementById('bulkResult');
+    box.innerHTML = html;
+    box.classList.add('show');
+    document.getElementById('bulkActions').style.display = 'flex';
+
+    showToast('✅ ' + names.length + ' link dibuat!');
+
+    window._bulkResult = names.map(function(nama){
+      return { nama: nama, link: BASE_URL + '?to=' + encodeURIComponent(nama) };
+    });
+  };
+
+  window.resetBulk = function(){
+    document.getElementById('bulkInput').value = '';
+    document.getElementById('bulkResult').innerHTML = '';
+    document.getElementById('bulkResult').classList.remove('show');
+    document.getElementById('bulkActions').style.display = 'none';
+    window._bulkResult = null;
+  };
+
+  window.copyBulk = function(){
+    if (!window._bulkResult || !window._bulkResult.length){
+      showToast('⚠️ Generate dulu', true);
+      return;
+    }
+    var text = window._bulkResult.map(function(r){ return r.nama + '\n' + r.link; }).join('\n\n');
+    copyToClipboard(text);
+    showToast('✅ ' + window._bulkResult.length + ' link di-copy!');
+  };
+
+  window.downloadBulk = function(){
+    if (!window._bulkResult || !window._bulkResult.length){
+      showToast('⚠️ Generate dulu', true);
+      return;
+    }
+    var lines = ['Nama | Link', '─────────────────────────────'];
+    window._bulkResult.forEach(function(r){
+      lines.push(r.nama + ' | ' + r.link);
+    });
+    var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'link-undangan-' + Date.now() + '.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('✅ File di-download!');
+  };
+
+  /* ═══ TEMPLATE WA ═══ */
+  window.saveTemplate = function(){
+    var tpl = document.getElementById('waTemplate').value;
+    try {
+      localStorage.setItem(TEMPLATE_KEY, tpl);
+      showToast('✅ Template tersimpan!');
+    } catch(e){
+      showToast('❌ Gagal simpan', true);
+    }
+  };
+
+  function loadTemplate(){
+    try {
+      var tpl = localStorage.getItem(TEMPLATE_KEY);
+      if (tpl){
+        document.getElementById('waTemplate').value = tpl;
+      }
+    } catch(e){}
+  }
+
+  /* ═══ HISTORY ═══ */
+  function loadHistory(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch(e){
+      return [];
+    }
+  }
+
+  function saveHistory(nama, link){
+    try {
+      var hist = loadHistory();
+      // Remove duplicate nama
+      hist = hist.filter(function(h){ return h.nama !== nama; });
+      // Add new at front
+      hist.unshift({ nama: nama, link: link, ts: Date.now() });
+      // Limit
+      hist = hist.slice(0, MAX_HISTORY);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(hist));
+      renderHistory();
+    } catch(e){}
+  }
+
+  function renderHistory(){
+    var hist = loadHistory();
+    var wrap = document.getElementById('historyList');
+    var count = document.getElementById('histCount');
+    count.textContent = hist.length;
+
+    if (!hist.length){
+      wrap.innerHTML = '<div class="hist-empty">Belum ada history</div>';
+      return;
+    }
+
+    var html = '';
+    hist.forEach(function(h){
+      var namaEnc = escapeHtml(h.nama);
+      html += '<div class="hist-item">' +
+        '<div class="hist-item-name">' + namaEnc + '</div>' +
+        '<div class="hist-item-actions">' +
+          '<button class="hist-btn" onclick="histCopy(\'' + encodeURIComponent(h.link) + '\')" title="Copy"><i class="fas fa-copy"></i></button>' +
+          '<button class="hist-btn" onclick="histWA(\'' + encodeURIComponent(h.nama) + '\', \'' + encodeURIComponent(h.link) + '\')" title="WA"><i class="fab fa-whatsapp"></i></button>' +
+        '</div>' +
+      '</div>';
+    });
+    wrap.innerHTML = html;
+  }
+
+  window.histCopy = function(linkEnc){
+    var link = decodeURIComponent(linkEnc);
+    copyToClipboard(link);
+    showToast('✅ Link di-copy!');
+  };
+
+  window.histWA = function(namaEnc, linkEnc){
+    var nama = decodeURIComponent(namaEnc);
+    var link = decodeURIComponent(linkEnc);
+    var template = document.getElementById('waTemplate').value || '';
+    var pesan = template.replace(/\{nama\}/g, nama).replace(/\{link\}/g, link);
+    window.open('https://wa.me/?text=' + encodeURIComponent(pesan), '_blank');
+  };
+
+  window.clearHistory = function(){
+    if (!confirm('Hapus semua history?')) return;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+      showToast('✅ History dihapus');
+    } catch(e){}
+  };
+
+  /* ═══ UTILS ═══ */
+  function copyToClipboard(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).catch(function(){
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function escapeHtml(s){
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  var toastTimer;
+  function showToast(msg, isError){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (isError ? ' error' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      t.className = 'toast';
+    }, 2500);
+  }
+
+  /* ═══ INIT ═══ */
+  function init(){
+    loadTemplate();
+    renderHistory();
+
+    // Enter key di input nama
+    document.getElementById('namaInput').addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){
+        generateSingle();
+      }
+    });
+
+    console.log('%c🔗 ZANA Link Generator Ready', 'background:#5fd8a8;color:#0a0a0f;padding:6px 12px;border-radius:4px;font-weight:bold;');
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Wedding of Yudha & Nissa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="loader-content">
+    <svg class="monogram-svg" viewBox="0 0 200 200">
+      <circle class="mono-circle" cx="100" cy="100" r="70" fill="none" stroke="#d4af37" stroke-width="1"/>
+      <text class="mono-text" x="100" y="115" text-anchor="middle" fill="#d4af37" font-family="'Great Vibes', cursive" font-size="48">Y & N</text>
+    </svg>
+    <p class="loader-text">Preparing The Moment</p>
+  </div>
+</div>
+
+<!-- PARTIKEL EMAS -->
+<div class="particles-container" id="particles"></div>
+
+<!-- COVER SECTION -->
+<div class="cover-section" id="cover">
+  <div class="cover-content">
+    
+    <!-- Ornamen PNG -->
+    <img src="bunga-kiri-atas.png" class="cover-ornament top-left" alt="">
+    <img src="bunga-kanan-bawah.png" class="cover-ornament bottom-right" alt="">
+    <img src="kupu-kupu.png" class="cover-butterfly" alt="">
+
+    <p class="sub-title">The Wedding Of</p>
+    
+    <div class="cover-photo">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop" alt="Wedding">
+    </div>
+
+    <h1 class="cover-names">
+      <span class="name">Yudha</span>
+      <span class="amp">&</span>
+      <span class="name">Nissa</span>
+    </h1>
+
+    <p class="cover-date">12 . 12 . 2024</p>
+
+    <div class="guest-box">
+      <span class="guest-label">Kepada Yth.</span>
+      <h3 class="guest-name" id="cover-guest-name">Tamu Undangan</h3>
+    </div>
+
+    <button class="btn-open" onclick="openInvitation()">
+      <i class="fas fa-envelope-open"></i> Buka Undangan
+    </button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="main-content">
+  
+  <section class="section-bismillah reveal">
+    <p class="arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <p class="quote">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."</p>
+    <span class="source">— QS. Ar-Rum : 21 —</span>
+  </section>
+
+  <section class="section-mempelai reveal">
+    <h2 class="section-title">Mempelai</h2>
+    <div class="person">
+      <div class="person-photo arch">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" alt="Yudha">
+      </div>
+      <h3 class="p-name">Yudha Hermansyah</h3>
+      <p class="p-role">Putra dari Bapak Hermansyah & Ibu Siti</p>
+    </div>
+    <div class="and-divider">&</div>
+    <div class="person">
+      <div class="person-photo arch">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&auto=format&fit=crop" alt="Nissa">
+      </div>
+      <h3 class="p-name">Nissa Amelia</h3>
+      <p class="p-role">Putri dari Bapak Amelia & Ibu Rina</p>
+    </div>
+  </section>
+
+  <section class="section-countdown reveal">
+    <h2 class="section-title">Counting Down</h2>
+    <div class="countdown-grid">
+      <div class="cd-box"><span id="days">00</span><small>Hari</small></div>
+      <div class="cd-box"><span id="hours">00</span><small>Jam</small></div>
+      <div class="cd-box"><span id="minutes">00</span><small>Menit</small></div>
+      <div class="cd-box"><span id="seconds">00</span><small>Detik</small></div>
+    </div>
+  </section>
+
+  <section class="section-closing reveal">
+    <h2 class="section-title">Terima Kasih</h2>
+    <p class="quote">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+    <h1 class="closing-names">Yudha & Nissa</h1>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

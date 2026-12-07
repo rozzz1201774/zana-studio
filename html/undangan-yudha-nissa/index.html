@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Wedding of Yudha & Nissa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- ═══ COVER SECTION ═══ -->
+<div class="cover-section" id="cover-section">
+    <div class="cover-bg">
+        <img src="foto-pasangan.jpg" alt="Wedding">
+    </div>
+    <div class="cover-content">
+        <div class="cover-ornament tl"></div>
+        <div class="cover-ornament tr"></div>
+        <div class="cover-ornament bl"></div>
+        <div class="cover-ornament br"></div>
+
+        <p class="sub-title">The Wedding Of</p>
+        <h1 class="names">
+            <span class="name">Yudha</span>
+            <span class="amp">&</span>
+            <span class="name">Nissa</span>
+        </h1>
+        <p class="date">Minggu, 12 Desember 2024</p>
+        <div class="cover-guest">
+            <p class="guest-label">Kepada Yth.</p>
+            <h3 id="cover-guest-name">Tamu Undangan</h3>
+        </div>
+        <button class="btn-open" onclick="openInvitation()">
+            <i class="fas fa-envelope-open"></i> Buka Undangan
+        </button>
+    </div>
+</div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="main-content" id="main-content">
+    
+    <!-- Hero -->
+    <section class="hero-section reveal">
+        <h1 class="section-title">Yudha & Nissa</h1>
+        <p class="section-desc">Minggu, 12 Desember 2024</p>
+    </section>
+
+    <!-- Bismillah -->
+    <section class="bismillah reveal">
+        <p class="arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+        <p class="section-desc">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan untukmu..."</p>
+    </section>
+
+    <!-- Mempelai -->
+    <section class="mempelai reveal">
+        <h2 class="section-title">Mempelai</h2>
+        <div class="person">
+            <div class="person-photo"><img src="pria.jpg" alt="Yudha"></div>
+            <h3>Yudha</h3>
+            <p>Putra dari Bapak & Ibu</p>
+        </div>
+        <div class="divider">&</div>
+        <div class="person">
+            <div class="person-photo"><img src="wanita.jpg" alt="Nissa"></div>
+            <h3>Nissa</h3>
+            <p>Putri dari Bapak & Ibu</p>
+        </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown reveal">
+        <h2 class="section-title">Hitung Mundur</h2>
+        <div class="countdown-grid">
+            <div class="cd-box"><span id="days">00</span><small>Hari</small></div>
+            <div class="cd-box"><span id="hours">00</span><small>Jam</small></div>
+            <div class="cd-box"><span id="minutes">00</span><small>Menit</small></div>
+            <div class="cd-box"><span id="seconds">00</span><small>Detik</small></div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="galeri reveal">
+        <h2 class="section-title">Galeri</h2>
+        <div class="gallery-grid">
+            <img src="gallery-1.jpg" alt="Foto 1">
+            <img src="gallery-2.jpg" alt="Foto 2">
+            <img src="gallery-3.jpg" alt="Foto 3">
+        </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closing reveal">
+        <h2 class="section-title">Terima Kasih</h2>
+        <p class="section-desc">Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir.</p>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

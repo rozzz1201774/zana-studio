@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZANA Debug v3</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, system-ui, monospace; background: #0a0a0f; color: #e8e8f0; padding: 16px; line-height: 1.5; font-size: 13px; }
+h1 { color: #d4af37; font-size: 18px; margin-bottom: 8px; }
+h2 { color: #4ade80; font-size: 14px; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #333; }
+.template-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 16px; }
+.template-btn { padding: 12px 8px; border-radius: 8px; border: 1px solid #333; background: #16161f; color: #e8e8f0; font-size: 11px; cursor: pointer; font-weight: 600; text-align: center; }
+.template-btn.active { background: linear-gradient(135deg, #d4af37, #8b6f2a); color: #000; border-color: #d4af37; }
+.box { background: #16161f; padding: 10px 14px; border-radius: 8px; margin: 6px 0; border-left: 3px solid #4ade80; word-break: break-word; }
+.box.ok { border-left-color: #4ade80; color: #4ade80; }
+.box.err { border-left-color: #f87171; color: #f87171; }
+.box.warn { border-left-color: #fbbf24; color: #fbbf24; }
+.box.info { border-left-color: #60a5fa; color: #93c5fd; }
+.btn { padding: 14px 24px; border-radius: 8px; border: none; background: linear-gradient(135deg, #d4af37, #8b6f2a); color: #000; font-weight: bold; font-size: 14px; margin: 8px 0; width: 100%; cursor: pointer; }
+.iframe-wrap { position: relative; margin-top: 20px; border: 2px solid #d4af37; border-radius: 12px; overflow: hidden; height: 500px; }
+iframe { width: 100%; height: 100%; border: none; background: #fff; }
+.action-bar { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+.action-bar button { flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid #333; background: #16161f; color: #e8e8f0; font-size: 12px; cursor: pointer; font-weight: 600; }
+.action-bar button:hover { border-color: #d4af37; color: #d4af37; }
+.status-line { display: flex; justify-content: space-between; padding: 4px 0; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>🔍 ZANA Debug v3</h1>
+
+<h2>1️⃣ Pilih Template</h2>
+<div class="template-bar" id="templateBar"></div>
+
+<h2>2️⃣ Hasil Cek Data.js</h2>
+<button class="btn" onclick="runDebug()">▶ CEK ULANG</button>
+<div id="out">⏳ Loading...</div>
+
+<h2>3️⃣ Live Preview</h2>
+<div class="action-bar">
+  <button onclick="openInNewTab()">🔗 Buka Tab Baru</button>
+  <button onclick="reloadIframe()">🔄 Reload</button>
+  <button onclick="copyUrl()">📋 Copy URL</button>
+</div>
+<div class="iframe-wrap">
+  <iframe id="previewFrame" src=""></iframe>
+</div>
+
+<script>
+var TEMPLATES = [
+  { slug: 'undangan-eternal-luxury', name: 'Eternal Luxury', tier: 'Premium' },
+  { slug: 'undangan-royal-maroon', name: 'Royal Maroon', tier: 'Premium' },
+  { slug: 'undangan-sakura-blossom', name: 'Sakura Blossom', tier: 'Premium' },
+  { slug: 'undangan-aurora-night', name: 'Aurora Night', tier: 'Premium' },
+  { slug: 'undangan/celestial', name: 'Celestial', tier: 'Elegan' },
+  { slug: 'undangan/botanical', name: 'Botanical', tier: 'Elegan' },
+  { slug: 'undangan/sapphire', name: 'Sapphire', tier: 'Elegan' },
+  { slug: 'undangan/blush', name: 'Blush', tier: 'Elegan' }
+];
+
+var CURRENT = TEMPLATES[0];
+
+function renderTemplateBar() {
+  var bar = document.getElementById('templateBar');
+  bar.innerHTML = TEMPLATES.map(function(t) {
+    return '<button class="template-btn' + (t.slug === CURRENT.slug ? ' active' : '') + '" onclick="selectTemplate(\'' + t.slug + '\')">' + t.name + '<br><small style="opacity:0.6;font-size:9px;">' + t.tier + '</small></button>';
+  }).join('');
+}
+
+function selectTemplate(slug) {
+  CURRENT = TEMPLATES.filter(function(t) { return t.slug === slug; })[0];
+  renderTemplateBar();
+  reloadIframe();
+  runDebug();
+}
+
+function reloadIframe() {
+  document.getElementById('previewFrame').src = '/' + CURRENT.slug + '/?v=' + Date.now();
+}
+
+function openInNewTab() {
+  window.open('/' + CURRENT.slug + '/?v=' + Date.now(), '_blank');
+}
+
+function copyUrl() {
+  var url = 'https://hbw.my.id/' + CURRENT.slug + '/?v=' + Date.now();
+  navigator.clipboard.writeText(url).then(function() {
+    alert('URL: ' + url);
+  });
+}
+
+function log(msg, cls) {
+  document.getElementById('out').innerHTML += '<div class="box ' + (cls || '') + '">' + msg + '</div>';
+}
+function section(t) {
+  document.getElementById('out').innerHTML += '<h2>' + t + '</h2>';
+}
+
+async function runDebug() {
+  document.getElementById('out').innerHTML = '';
+  log('⏳ Loading ' + CURRENT.name + '...', 'info');
+  
+  // 1. FETCH data.js — source of truth
+  var D = null;
+  try {
+    var res = await fetch('/' + CURRENT.slug + '/data.js?v=' + Date.now());
+    var text = await res.text();
+    
+    // Extract JSON dari data.js
+    var start = text.indexOf('{');
+    var end = text.lastIndexOf('}');
+    if (start === -1 || end === -1) throw new Error('JSON object gak ketemu di data.js');
+    var jsonStr = text.substring(start, end + 1);
+// Eval via Function (support JS object + JSON)
+try {
+  D = new Function('return (' + jsonStr + ')')();
+} catch (e) {
+  // Fallback: kalau JS object gagal, coba JSON.parse
+  D = JSON.parse(jsonStr);
+}
+    document.getElementById('out').innerHTML = '';
+  } catch (e) {
+    document.getElementById('out').innerHTML = '';
+    log('❌ Gagal fetch data.js: ' + e.message, 'err');
+    return;
+  }
+  
+  // 2. LOG DATA
+  section('📋 TEMPLATE: ' + CURRENT.name + ' (' + CURRENT.tier + ')');
+  log('Slug: ' + CURRENT.slug, 'info');
+  
+  section('1️⃣ Data.js');
+  if (!D.slug) { log('❌ Slug kosong', 'err'); }
+  else {
+    log('✅ Slug: ' + D.slug, 'ok');
+    log('Template: ' + (D.template || '❌ kosong'), D.template ? 'ok' : 'err');
+    log('Groom: ' + (D.groom && D.groom.name || '❌ kosong'), D.groom && D.groom.name ? 'ok' : 'err');
+    log('Bride: ' + (D.bride && D.bride.name || '❌ kosong'), D.bride && D.bride.name ? 'ok' : 'err');
+    log('Tanggal: ' + (D.wedding && D.wedding.dateDisplay || '❌ kosong'), 'info');
+  }
+  
+  section('2️⃣ Venue');
+  var v = D.venue || {};
+  log('Name: ' + (v.name || '❌ kosong'), v.name ? 'ok' : 'err');
+  log('Address: ' + (v.address || '❌ kosong'), v.address ? 'ok' : 'err');
+  log('Maps URL: ' + (v.mapsUrl || '❌ kosong'), v.mapsUrl ? 'ok' : 'warn');
+  log('Akad Time: ' + (v.akad && v.akad.time || '❌ kosong'), (v.akad && v.akad.time) ? 'ok' : 'warn');
+  log('Resepsi Time: ' + (v.resepsi && v.resepsi.time || '❌ kosong'), (v.resepsi && v.resepsi.time) ? 'ok' : 'warn');
+  
+  section('3️⃣ Data Arrays');
+  log('rundown: ' + (D.rundown && D.rundown.length || 0) + ' item', D.rundown && D.rundown.length ? 'ok' : 'warn');
+  log('loveStory: ' + (D.loveStory && D.loveStory.length || 0) + ' item', D.loveStory && D.loveStory.length ? 'ok' : 'warn');
+  log('gallery: ' + (D.gallery && D.gallery.length || 0) + ' item', D.gallery && D.gallery.length ? 'ok' : 'warn');
+  log('banks: ' + (D.gift && D.gift.banks && D.gift.banks.length || 0) + ' item', D.gift && D.gift.banks && D.gift.banks.length ? 'ok' : 'warn');
+  log('adab: ' + (D.adab && D.adab.length || 0) + ' item', D.adab && D.adab.length ? 'ok' : 'warn');
+  log('dresscode: ' + (D.dresscode && D.dresscode.length || 0) + ' item', D.dresscode && D.dresscode.length ? 'ok' : 'warn');
+  
+  section('4️⃣ Cek HTML via iframe');
+  await cekHTML();
+  
+  section('✅ DEBUG SELESAI');
+}
+
+function cekHTML() {
+  return new Promise(function(resolve) {
+    var iframe = document.createElement('iframe');
+    iframe.style.cssText = 'position:fixed;left:-9999px;width:1024px;height:768px;';
+    iframe.src = '/' + CURRENT.slug + '/?v=' + Date.now() + '&_=' + Math.random();
+    document.body.appendChild(iframe);
+    
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      try {
+        var doc = iframe.contentDocument;
+        var bindCount = doc.querySelectorAll('[data-bind]').length;
+        var listCount = doc.querySelectorAll('[data-list]').length;
+        var hrefCount = doc.querySelectorAll('[data-bind-href]').length;
+        log('data-bind: ' + bindCount, bindCount > 10 ? 'ok' : bindCount > 0 ? 'warn' : 'err');
+        log('data-bind-href: ' + hrefCount, hrefCount > 0 ? 'ok' : 'warn');
+        log('data-list: ' + listCount, listCount > 3 ? 'ok' : listCount > 0 ? 'warn' : 'err');
+        
+        // Cek data-list render
+        ['rundown', 'loveStory', 'gallery', 'adab', 'dresscode', 'banks'].forEach(function(name) {
+          var el = doc.querySelector('[data-list="' + name + '"]');
+          if (!el) { log('❌ data-list="' + name + '" GAK KETEMU', 'err'); return; }
+          var count = el.children.length;
+          if (count === 0) { log('⚠️ data-list="' + name + '" ADA tapi KOSONG', 'warn'); return; }
+          log('✅ data-list="' + name + '" — ' + count + ' item', 'ok');
+        });
+      } catch (e) {
+        log('❌ Gagal baca iframe: ' + e.message, 'err');
+      }
+      document.body.removeChild(iframe);
+      resolve();
+    }
+    
+    iframe.onload = function() {
+      setTimeout(finish, 2500);
+    };
+    setTimeout(finish, 6000);
+  });
+}
+
+// Init
+renderTemplateBar();
+reloadIframe();
+setTimeout(runDebug, 500);
+</script>
+</body>
+</html>

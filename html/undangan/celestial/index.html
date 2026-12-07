@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0A0B16">
+<title>Raka & Nadia — Undangan Pernikahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <svg class="monogram" viewBox="0 0 200 200">
+    <circle class="mono-circle" cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <path class="mono-m" d="M 55 130 L 55 75 L 100 115 L 145 75 L 145 130" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono-text" x="100" y="170" text-anchor="middle" data-bind="svgInitials">R & N</text>
+  </svg>
+  <p class="preload-text" data-bind="preloaderName">Preparing something beautiful</p>
+</div>
+
+<canvas id="starCanvas"></canvas>
+<div class="aurora-layer">
+  <div class="aurora-blob a1"></div>
+  <div class="aurora-blob a2"></div>
+  <div class="aurora-blob a3"></div>
+</div>
+<div class="grain-overlay"></div>
+
+<button class="music-btn" id="musicBtn" aria-label="Toggle music">
+  <div class="wave">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</button>
+
+<div class="progress" id="progress"></div>
+
+<div class="side-dots" id="sideDots">
+  <a href="#cover" class="dot active" data-label="Home"></a>
+  <a href="#couple" class="dot" data-label="Mempelai"></a>
+  <a href="#countdown" class="dot" data-label="Acara"></a>
+  <a href="#story" class="dot" data-label="Cerita"></a>
+  <a href="#gallery" class="dot" data-label="Galeri"></a>
+  <a href="#rsvp" class="dot" data-label="RSVP"></a>
+  <a href="#gift" class="dot" data-label="Kado"></a>
+</div>
+
+<section class="cover" id="cover">
+  <div class="cover-constellation">
+    <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+      <g class="const-lines" stroke="rgba(232,195,158,0.3)" stroke-width="0.5" fill="none">
+        <line x1="50" y1="100" x2="150" y2="80"/>
+        <line x1="150" y1="80" x2="280" y2="120"/>
+        <line x1="280" y1="120" x2="340" y2="220"/>
+        <line x1="340" y1="220" x2="280" y2="320"/>
+        <line x1="280" y1="320" x2="120" y2="310"/>
+        <line x1="120" y1="310" x2="50" y2="100"/>
+        <line x1="150" y1="80" x2="200" y2="200"/>
+        <line x1="200" y1="200" x2="340" y2="220"/>
+        <line x1="200" y1="200" x2="280" y2="320"/>
+      </g>
+      <g class="const-dots" fill="#E8C39E">
+        <circle cx="50" cy="100" r="2"/>
+        <circle cx="150" cy="80" r="2.5"/>
+        <circle cx="280" cy="120" r="2"/>
+        <circle cx="340" cy="220" r="2.5"/>
+        <circle cx="280" cy="320" r="2"/>
+        <circle cx="120" cy="310" r="2.5"/>
+        <circle cx="200" cy="200" r="3"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-top">
+      <div class="crown-line">
+        <span class="line"></span>
+        <svg class="crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M3 18h18M4 18l-1-8 5 4 4-8 4 8 5-4-1 8"/>
+        </svg>
+        <span class="line"></span>
+      </div>
+      <p class="cover-eyebrow" data-bind="wedding.coverEyebrow">The Wedding Celebration Of</p>
+    </div>
+
+    <h1 class="cover-names">
+      <span class="name-part" data-text-bind="groom.fullName" data-text="Raka Adiputra"></span>
+      <span class="amp-display">&</span>
+      <span class="name-part" data-text-bind="bride.fullName" data-text="Nadia Kirana"></span>
+    </h1>
+
+    <div class="cover-date-wrap">
+      <span class="date-line"></span>
+      <span class="cover-date" data-bind="wedding.dateShort">15 · 11 · 2026</span>
+      <span class="date-line"></span>
+    </div>
+
+    <div class="cover-guest">
+      <p class="guest-label">Kepada</p>
+      <h3 class="guest-name" id="guestName">Tamu Undangan</h3>
+      <p class="guest-hint">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di hari bahagia kami</p>
+    </div>
+
+    <button class="open-btn" id="openBtn">
+      <span class="btn-bg"></span>
+      <span class="btn-text">
+        <i class="fa-regular fa-envelope-open"></i>
+        Buka Undangan
+      </span>
+      <span class="btn-shine"></span>
+    </button>
+  </div>
+
+  <div class="scroll-hint-cover">
+    <span>Scroll setelah dibuka</span>
+  </div>
+</section>
+
+<div class="curtain" id="curtain">
+  <div class="curtain-panel curtain-left">
+    <div class="curtain-texture"></div>
+  </div>
+  <div class="curtain-panel curtain-right">
+    <div class="curtain-texture"></div>
+  </div>
+</div>
+
+<main class="main" id="main">
+
+  <section class="section hero" data-section="hero">
+    <div class="container">
+      <div class="hero-ornament">
+        <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M30 5 L30 15 M30 45 L30 55 M5 30 L15 30 M45 30 L55 30 M12 12 L18 18 M42 42 L48 48 M48 12 L42 18 M18 42 L12 48"/>
+          <circle cx="30" cy="30" r="6"/>
+          <circle cx="30" cy="30" r="2" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="bismillah reveal">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="quote reveal">
+        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu dapat ketenangan hati dan menjadikan kasih sayang di antara kamu. Sesungguhnya yang demikian itu menjadi tanda-tanda kebesaran-Nya bagi orang-orang yang berpikir."
+      </p>
+      <p class="quote-src reveal">— QS. Ar-Rum: 21 —</p>
+    </div>
+  </section>
+
+  <section class="section couple" id="couple" data-section="couple">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">The Bride & Groom</p>
+        <h2 class="section-title">Mempelai</h2>
+        <span class="title-ornament">❦</span>
+      </div>
+
+      <div class="couple-grid">
+        <article class="person reveal" data-tilt>
+          <div class="person-photo-wrap">
+            <div class="photo-frame">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Raka Adiputra">
+            </div>
+            <div class="photo-glow"></div>
+          </div>
+          <h3 class="person-name" data-bind="groom.fullName">Raka Adiputra, S.T.</h3>
+          <p class="person-order" data-bind="groom.parentLabel">Putra dari</p>
+          <p class="person-parents">Bapak Sutrisno Wijaya<br>& Ibu Endah Kusumawati</p>
+          <a href="https://instagram.com/rakaadiputra" target="_blank" class="person-ig">
+            <i class="fa-brands fa-instagram"></i>
+            @rakaadiputra
+          </a>
+        </article>
+
+        <div class="amp-divider reveal">
+          <span class="amp-line"></span>
+          <span class="amp-big">&</span>
+          <span class="amp-line"></span>
+        </div>
+
+        <article class="person reveal" data-tilt>
+          <div class="person-photo-wrap">
+            <div class="photo-frame">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Nadia Kirana">
+            </div>
+            <div class="photo-glow"></div>
+          </div>
+          <h3 class="person-name" data-bind="bride.fullName">Nadia Kirana, S.Psi.</h3>
+          <p class="person-order" data-bind="bride.parentLabel">Putri dari</p>
+          <p class="person-parents">Bapak Bambang Setiawan<br>& Ibu Ratna Sari Dewi</p>
+          <a href="https://instagram.com/nadiakirana" target="_blank" class="person-ig">
+            <i class="fa-brands fa-instagram"></i>
+            @nadiakirana
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section countdown-sec" id="countdown" data-section="countdown">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Counting The Days</p>
+        <h2 class="section-title">Menuju Hari Bahagia</h2>
+        <span class="title-ornament">❦</span>
+      </div>
+
+      <div class="countdown-grid reveal">
+        <div class="cd-box">
+          <div class="cd-inner">
+            <span class="cd-num" id="cdDays">00</span>
+          </div>
+          <span class="cd-label">Hari</span>
+        </div>
+        <div class="cd-box">
+          <div class="cd-inner">
+            <span class="cd-num" id="cdHours">00</span>
+          </div>
+          <span class="cd-label">Jam</span>
+        </div>
+        <div class="cd-box">
+          <div class="cd-inner">
+            <span class="cd-num" id="cdMins">00</span>
+          </div>
+          <span class="cd-label">Menit</span>
+        </div>
+        <div class="cd-box">
+          <div class="cd-inner">
+            <span class="cd-num" id="cdSecs">00</span>
+          </div>
+          <span class="cd-label">Detik</span>
+        </div>
+      </div>
+
+      <p class="cd-target reveal">
+        <i class="fa-regular fa-calendar-check"></i>
+        Minggu, 15 November 2026
+      </p>
+    </div>
+  </section>
+
+  <section class="section events" id="events" data-section="events">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Save The Date</p>
+        <h2 class="section-title">Rangkaian Acara</h2>
+        <span class="title-ornament">❦</span>
+      </div>
+
+      <div class="events-grid" data-list="rundown">
+        <article class="event-card reveal">
+          <div class="event-glow"></div>
+          <div class="event-icon-wrap">
+            <i class="fa-solid fa-ring"></i>
+          </div>
+          <h3>Akad Nikah</h3>
+          <div class="event-detail">
+            <p class="ev-date" data-bind="wedding.dateDisplay">Minggu, 15 November 2026</p>
+            <p class="ev-time" data-bind="venue.akad.time">08.00 — 10.00 WIB</p>
+          </div>
+          <div class="event-divider"></div>
+          <p class="ev-place">
+            <strong data-bind="venue.akad.name">Masjid Agung Al-Azhar</strong><br>
+            Jl. Sisingamangaraja No. 1,<br>Kebayoran Baru, Jakarta Selatan
+          </p>
+          <a href="https://maps.google.com/?q=Masjid+Agung+Al-Azhar+Jakarta" data-bind-href="venue.akad.maps" target="_blank" class="btn-maps">
+            <i class="fa-solid fa-location-dot"></i>
+            Buka Maps
+          </a>
+        </article>
+
+        <article class="event-card reveal">
+          <div class="event-glow"></div>
+          <div class="event-icon-wrap">
+            <i class="fa-solid fa-champagne-glasses"></i>
+          </div>
+          <h3>Resepsi</h3>
+          <div class="event-detail">
+            <p class="ev-date">Minggu, 15 November 2026</p>
+            <p class="ev-time" data-bind="venue.resepsi.time">11.00 — 14.00 WIB</p>
+          </div>
+          <div class="event-divider"></div>
+          <p class="ev-place">
+            <strong data-bind="venue.resepsi.name">The Grand Ballroom — Hotel Mulia</strong><br>
+            Jl. Asia Afrika No. 8,<br>Senayan, Jakarta Pusat
+          </p>
+          <a href="https://maps.google.com/?q=Hotel+Mulia+Senayan+Jakarta" data-bind-href="venue.resepsi.maps" target="_blank" class="btn-maps">
+            <i class="fa-solid fa-location-dot"></i>
+            Buka Maps
+          </a>
+        </article>
+      </div>
+
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Raka+%26+Nadia&dates=20261115T010000Z/20261115T070000Z&details=Dengan+penuh+sukacita+kami+mengundang+Anda+untuk+hadir+di+hari+bahagia+kami.&location=Hotel+Mulia+Senayan+Jakarta" target="_blank" class="btn-calendar reveal">
+        <i class="fa-regular fa-calendar-plus"></i>
+        Simpan ke Kalender
+      </a>
+    </div>
+  </section>
+
+  <section class="section story" id="story" data-section="story">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Our Journey</p>
+        <h2 class="section-title">Love Story</h2>
+        <span class="title-ornament">❦</span>
+      </div>
+
+      <div class="timeline" data-list="loveStory">
+        <div class="timeline-line"></div>
+        <article class="timeline-item reveal">
+          <div class="tl-node"><span></span></div>
+          <div class="tl-card">
+            <span class="tl-year">2019</span>
+            <h4>Pertemuan Pertama</h4>
+            <p>Kami dipertemukan di sebuah acara kampus di Bandung. Sebuah kebetulan yang ternyata bukan kebetulan — semesta sedang merancang cerita indah untuk kami.</p>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <div class="tl-node"><span></span></div>
+          <div class="tl-card">
+            <span class="tl-year">2021</span>
+            <h4>Mulai Menjalin Kasih</h4>
+            <p>Setelah dua tahun berteman, kami memutuskan untuk melangkah bersama. LDR Jakarta–Bandung mengajarkan kami arti sabar, percaya, dan setia.</p>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <div class="tl-node"><span></span></div>
+          <div class="tl-card">
+            <span class="tl-year">2025</span>
+            <h4>Lamaran</h4>
+            <p>Di bawah langit senja Bali, Raka mengucapkan kalimat yang mengubah segalanya. Nadia mengangguk sambil meneteskan air mata bahagia.</p>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <div class="tl-node"><span></span></div>
+          <div class="tl-card">
+            <span class="tl-year">2026</span>
+            <h4>Menuju Halal</h4>
+            <p>Dengan menyebut nama Allah, kami memantapkan hati untuk menyempurnakan separuh agama. Inilah awal dari selamanya.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery" id="gallery" data-section="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Captured Moments</p>
+        <h2 class="section-title">Galeri</h2>
+        <span class="title-ornament">❦</span>
+      </div>
+
+      <div class="gallery-grid reveal" data-list="gallery">
+        <figure class="g-item" data-src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Momen 1">
+        </figure>
+        <figure class="g-item" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt="Momen 2">
+        </figure>
+        <figure class="g-item" data-src="https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=600&q=80" alt="Momen 3">
+        </figure>
+        <figure class="g-item" data-src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80" alt="Momen 4">
+        </figure>
+        <figure class="g-item" data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80" alt="Momen 5">
+        </figure>
+        <figure class="g-item" data-src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80" alt="Momen 6">
+        </figure>
+        <figure class="g-item" data-src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt="Momen 7">
+        </figure>
+        <figure class="g-item" data-src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=600&q=80" alt="Momen 8">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rsvp" id="rsvp" data-section="rsvp">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Be Our Guest</p>
+        <h2 class="section-title">RSVP</h2>
+        <span class="title-ornament">❦</span>
+      </div>
+
+      <form class="rsvp-form reveal" id="rsvpForm">
+        <div class="input-wrap">
+          <input type="text" id="rsvpName" required placeholder=" ">
+          <label for="rsvpName">Nama Anda</label>
+          <span class="input-border"></span>
+        </div>
+
+        <div class="input-wrap">
+          <select id="rsvpAttendance" required>
+            <option value="" disabled selected hidden></option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+            <option value="Ragu-ragu">Ragu-ragu</option>
+          </select>
+          <label for="rsvpAttendance" class="select-label">Konfirmasi Kehadiran</label>
+          <span class="input-border"></span>
+        </div>
+
+        <div class="input-wrap">
+          <textarea id="rsvpMsg" rows="3" placeholder=" "></textarea>
+          <label for="rsvpMsg">Ucapan & Doa</label>
+          <span class="input-border"></span>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span>Kirim Ucapan</span>
+          <i class="fa-regular fa-paper-plane"></i>
+        </button>
+      </form>
+
+      <div class="rsvp-list reveal" id="rsvpList"></div>
+    </div>
+  </section>
+
+  <section class="section gift" id="gift" data-section="gift">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-eyebrow">Wedding Gift</p>
+        <h2 class="section-title">Kado Digital</h2>
+        <span class="title-ornament">❦</span>
+      </div>
+
+      <p class="gift-desc reveal">
+        Doa restu Anda adalah hadiah terindah bagi kami. Namun jika Anda ingin memberi tanda kasih, kami sediakan dengan penuh cinta:
+      </p>
+
+      <div class="gift-cards" data-list="banks">
+        <article class="gift-card reveal">
+          <div class="gift-card-glow"></div>
+          <div class="gift-head">
+            <span class="gift-bank">BCA</span>
+            <span class="gift-chip"></span>
+          </div>
+          <div class="gift-rek" id="rek1">7385019284</div>
+          <div class="gift-name" data-bind="gift.banks[0].owner">a.n. Raka Adiputra</div>
+          <button class="copy-btn" data-target="rek1">
+            <i class="fa-regular fa-copy"></i> Salin
+          </button>
+        </article>
+
+        <article class="gift-card reveal">
+          <div class="gift-card-glow"></div>
+          <div class="gift-head">
+            <span class="gift-bank">Mandiri</span>
+            <span class="gift-chip"></span>
+          </div>
+          <div class="gift-rek" id="rek2">1400028374915</div>
+          <div class="gift-name" data-bind="gift.banks[1].owner">a.n. Nadia Kirana</div>
+          <button class="copy-btn" data-target="rek2">
+            <i class="fa-regular fa-copy"></i> Salin
+          </button>
+        </article>
+      </div>
+
+      <div class="gift-address reveal">
+        <i class="fa-solid fa-location-dot"></i>
+        <p>Kirim kado ke:</p>
+        <strong>Jl. Kenanga Raya No. 27, RT 04/RW 08,<br>Bintaro, Tangerang Selatan 15412</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wishes" data-section="wishes">
+    <div class="container">
+      <div class="wishes-card reveal">
+        <svg class="wishes-orn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" opacity="0.3"/>
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+        <p>
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.
+        </p>
+        <div class="wishes-sign">
+          <span class="sign-name" data-bind="groom.name">Raka</span>
+          <span class="sign-amp">&</span>
+          <span class="sign-name" data-bind="bride.name">Nadia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mono">R & N</div>
+      <p class="footer-brand">ZANA STUDIO</p>
+      <p class="footer-note">Crafted with <i class="fa-solid fa-heart"></i> for your beautiful moment</p>
+      <p class="footer-copy">© 2026 · All Rights Reserved</p>
+    </div>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lb-nav lb-prev" id="lbPrev"><i class="fa-solid fa-chevron-left"></i></button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lb-count" id="lbCount">1 / 8</div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#cover" class="bn-item" data-nav="cover">
+    <i class="fa-solid fa-house"></i>
+    <span>Home</span>
+  </a>
+  <a href="#couple" class="bn-item" data-nav="couple">
+    <i class="fa-solid fa-user-group"></i>
+    <span>Mempelai</span>
+  </a>
+  <a href="#events" class="bn-item" data-nav="events">
+    <i class="fa-solid fa-calendar-day"></i>
+    <span>Acara</span>
+  </a>
+  <a href="#gallery" class="bn-item" data-nav="gallery">
+    <i class="fa-solid fa-images"></i>
+    <span>Galeri</span>
+  </a>
+  <a href="#rsvp" class="bn-item" data-nav="rsvp">
+    <i class="fa-solid fa-envelope"></i>
+    <span>RSVP</span>
+  </a>
+</nav>
+
+<script src="data.js?v=100"></script>
+<script src="engine.js?v=100"></script>
+<script src="script.js"></script>
+<script src="countdown-fix.js?v=6"></script>
+</body>
+</html>

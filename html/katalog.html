@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katalog ZANA Studio</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(180deg, #1a0a10 0%, #0d0508 100%);
+  color: #fff;
+  padding: 24px 20px;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+.logo {
+  font-size: 0.7rem;
+  letter-spacing: 8px;
+  color: #d4af37;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.title {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.title em { color: #d4af37; font-style: italic; }
+.subtitle {
+  font-size: 0.85rem;
+  color: #c9a961;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+.tagline {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 12px;
+}
+
+/* SECTION */
+.section-title {
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  color: #d4af37;
+  text-transform: uppercase;
+  margin: 24px 0 14px;
+  text-align: center;
+  position: relative;
+}
+.section-title::before,
+.section-title::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+.section-title::before { left: 0; }
+.section-title::after { right: 0; }
+
+/* PAKET GRID */
+.paket-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.paket-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 14px;
+  padding: 14px 12px;
+  position: relative;
+}
+.paket-card.premium {
+  border-color: #d4af37;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
+  grid-column: span 2;
+}
+.paket-badge {
+  display: inline-block;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  color: #d4af37;
+  padding: 3px 8px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 20px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.paket-badge.hot {
+  background: linear-gradient(135deg, #ff6b00, #d4af37);
+  color: #000;
+  border-color: transparent;
+  font-weight: 700;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.paket-name {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.paket-desc {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+.paket-price {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #d4af37;
+  line-height: 1;
+}
+.paket-price small {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.5);
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+.paket-price span {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.7);
+}
+.paket-features {
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.7);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.paket-features li {
+  list-style: none;
+  padding-left: 12px;
+  position: relative;
+}
+.paket-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #d4af37;
+  font-weight: 700;
+}
+
+/* TEMA GRID */
+.tema-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tema-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tema-thumb {
+  width: 100%;
+  height: 90px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tema-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.8) 100%);
+}
+.tema-info {
+  padding: 8px 10px;
+}
+.tema-tier {
+  font-size: 0.5rem;
+  letter-spacing: 2px;
+  color: #d4af37;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+}
+.tema-name {
+  font-family: Georgia, serif;
+  font-size: 0.78rem;
+  color: #fff;
+  font-weight: 600;
+}
+.tema-couple {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.6);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* COLORS */
+.bg-eternal { background: linear-gradient(135deg, #2a2015 0%, #8b6f2a 100%); }
+.bg-royal { background: linear-gradient(135deg, #3d0a12 0%, #8b1a2a 100%); }
+.bg-sakura { background: linear-gradient(135deg, #f4c4cc 0%, #e8899a 100%); }
+.bg-aurora { background: linear-gradient(135deg, #0a1a3a 0%, #1a4a6b 100%); }
+.bg-celestial { background: linear-gradient(135deg, #1a0a2a 0%, #4a2a6b 100%); }
+.bg-botanical { background: linear-gradient(135deg, #1a2a1a 0%, #4a6b3a 100%); }
+.bg-sapphire { background: linear-gradient(135deg, #0a1a3a 0%, #3a5a8b 100%); }
+.bg-blush { background: linear-gradient(135deg, #4a1a2a 0%, #e8b4a8 100%); }
+
+/* CTA */
+.cta {
+  margin-top: 24px;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 16px;
+  text-align: center;
+}
+.cta-title {
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  color: #d4af37;
+  margin-bottom: 10px;
+}
+.cta-line {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 6px;
+}
+.cta-line strong { color: #d4af37; }
+.cta-wa {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 26px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+/* WEBSITE */
+.website {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.5);
+}
+.website strong { color: #d4af37; }
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Z A N A  S T U D I O</div>
+  <h1 class="title">Undangan <em>Digital</em> Premium</h1>
+  <p class="subtitle">"Undangan yang bercerita"</p>
+  <p class="tagline">Bukan template. Setiap undangan dibuat personal.</p>
+</div>
+
+<h2 class="section-title">Pilih Paket</h2>
+
+<div class="paket-grid">
+
+  <div class="paket-card">
+    <span class="paket-badge">Minimalis</span>
+    <div class="paket-name">Ringkas</div>
+    <div class="paket-desc">Simpel, clean, modern.</div>
+    <div class="paket-price">Rp 50<span>rb</span></div>
+    <ul class="paket-features">
+      <li>Info Acara + Countdown</li>
+      <li>Galeri max 10 foto</li>
+      <li>RSVP + Ucapan</li>
+      <li>Hosting 1 bulan</li>
+    </ul>
+  </div>
+
+  <div class="paket-card">
+    <span class="paket-badge">Adat / Islami</span>
+    <div class="paket-name">Tradisional</div>
+    <div class="paket-desc">Nuansa adat atau islami.</div>
+    <div class="paket-price">Rp 70<span>rb</span></div>
+    <ul class="paket-features">
+      <li>Semua fitur Minimalis</li>
+      <li>Doa + Adab Walimah</li>
+      <li>Ornamen adat</li>
+      <li>Hosting 2 bulan</li>
+    </ul>
+  </div>
+
+  <div class="paket-card">
+    <span class="paket-badge">⭐ Elegan</span>
+    <div class="paket-name">Favorit</div>
+    <div class="paket-desc">Paling banyak dipilih!</div>
+    <div class="paket-price">Rp 100<span>rb</span></div>
+    <ul class="paket-features">
+      <li>Semua fitur Adat</li>
+      <li>4 tema eksklusif</li>
+      <li>Love Story Timeline</li>
+      <li>Hosting 3 bulan</li>
+    </ul>
+  </div>
+
+  <div class="paket-card">
+    <span class="paket-badge hot">🔥 PROMO 46%</span>
+    <div class="paket-name">Premium Eksklusif</div>
+    <div class="paket-desc">Semua fitur. Unlimited. Custom.</div>
+    <div class="paket-price"><small>Rp 250rb</small>Rp 135<span>rb</span></div>
+    <ul class="paket-features">
+      <li>Semua fitur Elegan</li>
+      <li>Galeri Unlimited</li>
+      <li>Custom desain (warna, font)</li>
+      <li>Personal Nama Tamu</li>
+      <li>QR Code cetak + Backup</li>
+      <li>Hosting 6 bulan + 6x revisi</li>
+    </ul>
+  </div>
+
+</div>
+
+<h2 class="section-title">8 Tema Ready</h2>
+
+<div class="tema-grid">
+
+  <div class="tema-card">
+    <div class="tema-thumb bg-eternal"></div>
+    <div class="tema-info">
+      <div class="tema-tier">Premium</div>
+      <div class="tema-name">Eternal Luxury</div>
+      <div class="tema-couple">Fajar & Citra</div>
+    </div>
+  </div>
+
+  <div class="tema-card">
+    <div class="tema-thumb bg-royal"></div>
+    <div class="tema-info">
+      <div class="tema-tier">Premium</div>
+      <div class="tema-name">Royal Maroon</div>
+      <div class="tema-couple">Andi & Sinta</div>
+    </div>
+  </div>
+
+  <div class="tema-card">
+    <div class="tema-thumb bg-sakura"></div>
+    <div class="tema-info">
+      <div class="tema-tier">Premium</div>
+      <div class="tema-name">Sakura Blossom</div>
+      <div class="tema-couple">Rizki & Ayu</div>
+    </div>
+  </div>
+
+  <div class="tema-card">
+    <div class="tema-thumb bg-aurora"></div>
+    <div class="tema-info">
+      <div class="tema-tier">Premium</div>
+      <div class="tema-name">Aurora Night</div>
+      <div class="tema-couple">Dimas & Larissa</div>
+    </div>
+  </div>
+
+  <div class="tema-card">
+    <div class="tema-thumb bg-celestial"></div>
+    <div class="tema-info">
+      <div class="tema-tier">Elegan</div>
+      <div class="tema-name">Celestial Night</div>
+      <div class="tema-couple">Raka & Nadia</div>
+    </div>
+  </div>
+
+  <div class="tema-card">
+    <div class="tema-thumb bg-botanical"></div>
+    <div class="tema-info">
+      <div class="tema-tier">Elegan</div>
+      <div class="tema-name">Botanical Sage</div>
+      <div class="tema-couple">Bayu & Ayu</div>
+    </div>
+  </div>
+
+  <div class="tema-card">
+    <div class="tema-thumb bg-sapphire"></div>
+    <div class="tema-info">
+      <div class="tema-tier">Elegan</div>
+      <div class="tema-name">Royal Sapphire</div>
+      <div class="tema-couple">Dimas & Larissa</div>
+    </div>
+  </div>
+
+  <div class="tema-card">
+    <div class="tema-thumb bg-blush"></div>
+    <div class="tema-info">
+      <div class="tema-tier">Elegan</div>
+      <div class="tema-name">Blush Romance</div>
+      <div class="tema-couple">Arka & Keisha</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta">
+  <div class="cta-title">💕 Siap Bikin Undangan Impian?</div>
+  <div class="cta-line">Konsultasi <strong>GRATIS</strong> · Pengerjaan <strong>1×24 jam</strong></div>
+  <div class="cta-line">DP 50% · Bayar sisanya setelah jadi</div>
+  <a href="https://wa.me/6283893897346" class="cta-wa">💬 Chat WhatsApp</a>
+</div>
+
+<div class="website">
+  🌐 <strong>hbw.my.id/undangan.html</strong>
+</div>
+
+<div class="footer">
+  ZANA STUDIO · UNDANGAN YANG BERCERITA
+</div>
+
+</body>
+</html>

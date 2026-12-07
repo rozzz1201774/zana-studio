@@ -1,0 +1,697 @@
+/* =====================================================
+   ZANA PLATINUM — Script v1
+   Preloader · Cover · Hero · Music · Nav · Countdown
+   ===================================================== */
+
+/* ═══ PRELOADER → COVER ═══ */
+(function () {
+  const preVideo = document.getElementById('preVideo');
+  const preloader = document.getElementById('preloader');
+  const cover = document.getElementById('cover');
+
+  function showCover() {
+    preloader.classList.add('hide');
+    setTimeout(() => {
+      cover.classList.add('show');
+      startStarfield();
+      startMelati();
+    }, 200);
+  }
+  let triggered = false;
+  function trigger() {
+    if (triggered) return;
+    triggered = true;
+    showCover();
+  }
+  if (preVideo) {
+    preVideo.addEventListener('ended', trigger);
+    preVideo.addEventListener('error', trigger);
+    setTimeout(trigger, 6000);
+    preVideo.play().catch(() => setTimeout(trigger, 300));
+  } else {
+    setTimeout(trigger, 800);
+  }
+})();
+
+/* ═══ GUEST NAME FROM URL ═══ */
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const tamu = params.get('to') || params.get('dear') || params.get('kepada');
+  if (tamu) {
+    const name = decodeURIComponent(tamu.replace(/\+/g, ' '));
+    const els = document.querySelectorAll('#guestName, .guest-name-personalize');
+    els.forEach(el => el.textContent = name);
+  }
+})();
+
+/* ═══ OPEN INVITATION ═══ */
+function openInvitation() {
+  const cover = document.getElementById('cover');
+  cover.classList.add('slide-up');
+  document.body.classList.add('invitation-open');
+  document.body.style.overflow = 'auto';
+  startMusic();
+  setTimeout(() => {
+    const hero = document.getElementById('hero');
+    if (hero) hero.scrollIntoView({ behavior: 'smooth' });
+  }, 400);
+}
+
+/* ═══ MUSIC ═══ */
+let isPlaying = false;
+const music = document.getElementById('bg-music');
+function startMusic() {
+  if (!music) return;
+  music.volume = 0;
+  music.play().then(() => {
+    isPlaying = true;
+    const icon = document.getElementById('music-icon');
+    if (icon) icon.parentElement.classList.add('spinning');
+    let vol = 0;
+    const fade = setInterval(() => {
+      vol += 0.04;
+      if (vol >= 0.7) { vol = 0.7; clearInterval(fade); }
+      music.volume = vol;
+    }, 100);
+  }).catch(e => console.log('Autoplay blocked:', e));
+}
+function toggleMusic() {
+  if (!music) return;
+  const icon = document.getElementById('music-icon');
+  if (isPlaying) {
+    music.pause();
+    if (icon) icon.parentElement.classList.remove('spinning');
+    isPlaying = false;
+  } else {
+    music.play().then(() => {
+      if (icon) icon.parentElement.classList.add('spinning');
+      isPlaying = true;
+    });
+  }
+}
+
+/* ═══ STARFIELD COVER ═══ */
+function startStarfield() {
+  const canvas = document.getElementById('starfield');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  const stars = [];
+  for (let i = 0; i < 90; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.3 + 0.3,
+      vy: Math.random() * 0.12 + 0.03,
+      vx: (Math.random() - 0.5) * 0.08,
+      pulse: Math.random() * Math.PI * 2,
+      pulseSpeed: Math.random() * 0.025 + 0.008,
+      color: Math.random() > 0.7 ? '#c9a961' : (Math.random() > 0.6 ? '#e8b4a8' : '#ffffff')
+    });
+  }
+  function animate() {
+    ctx.fillStyle = 'rgba(5,2,5,0.18)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.y += s.vy; s.x += s.vx; s.pulse += s.pulseSpeed;
+      if (s.y > canvas.height + 5) { s.y = -5; s.x = Math.random() * canvas.width; }
+      if (s.x < -5) s.x = canvas.width + 5;
+      if (s.x > canvas.width + 5) s.x = -5;
+      const alpha = 0.35 + 0.5 * Math.sin(s.pulse);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = alpha;
+      ctx.shadowBlur = 6;
+      ctx.shadowColor = s.color;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+/* ═══ HERO GYRO PARALLAX ═══ */
+(function () {
+  const layers = document.querySelectorAll('.hero-layer');
+  if (!layers.length) return;
+
+  let targetX = 0, targetY = 0;
+  let currentX = 0, currentY = 0;
+  const MAX = 20;
+
+  function updateTarget(nx, ny) {
+    targetX = nx * MAX;
+    targetY = ny * MAX;
+  }
+
+  /* Mouse (desktop) */
+  document.addEventListener('mousemove', (e) => {
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    updateTarget(nx, ny);
+  });
+
+  /* Gyro (mobile) */
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      const nx = Math.max(-1, Math.min(1, e.gamma / 45));
+      const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 45));
+      updateTarget(nx, ny);
+    }, true);
+  }
+
+  /* RAF loop */
+  function animate() {
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+    layers.forEach(layer => {
+      const depth = parseFloat(layer.dataset.depth) || 1;
+      layer.style.transform = `translate3d(${-currentX * depth}px, ${-currentY * depth}px, 0)`;
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ═══ SCROLL PROGRESS ═══ */
+(function () {
+  const bar = document.getElementById('scroll-progress-bar');
+  if (!bar) return;
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = scrolled + '%';
+  });
+})();
+
+/* ═══ SCROLL SPY (Side + Bottom Nav) ═══ */
+(function () {
+  const sections = document.querySelectorAll('section[id]');
+  const dots = document.querySelectorAll('.side-dot');
+  const bottomItems = document.querySelectorAll('.bn-item');
+  if (!sections.length) return;
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const scrollY = window.scrollY + 250;
+    sections.forEach(sec => {
+      if (scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight) {
+        current = sec.id;
+      }
+    });
+    dots.forEach(d => d.classList.toggle('active', d.dataset.section === current));
+    bottomItems.forEach(d => d.classList.toggle('active', d.dataset.section === current));
+  });
+
+  [...dots, ...bottomItems].forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+
+/* ═══ REVEAL OBSERVER ═══ */
+(function () {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('active');
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('section').forEach(s => obs.observe(s));
+  document.querySelectorAll('.reveal-item').forEach(el => obs.observe(el));
+})();
+
+/* ═══ HERO SPARKLES ═══ */
+(function () {
+  const c = document.getElementById('hero-sparkles');
+  if (!c) return;
+  const emojis = ['✦', '◆', '✧', '❖'];
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement('span');
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 4 + 's';
+    s.style.animationDuration = (3 + Math.random() * 2) + 's';
+    s.style.fontSize = (10 + Math.random() * 12) + 'px';
+    c.appendChild(s);
+  }
+})();
+
+/* ═══ COUNTDOWN 3D CUBE ═══ */
+(function () {
+  const D = window.WEDDING_DATA || {};
+  const target = new Date((D.wedding && D.wedding.dateISO) || '2027-06-20T09:00:00').getTime();
+  if (isNaN(target)) return;
+
+  const els = {
+    d: document.getElementById('cd-days'),
+    h: document.getElementById('cd-hours'),
+    m: document.getElementById('cd-mins'),
+    s: document.getElementById('cd-secs')
+  };
+  if (!els.d) return;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function setVal(el, val) {
+    if (!el) return;
+    const str = pad(val);
+    if (el.textContent !== str) {
+      el.classList.remove('tick');
+      void el.offsetWidth;
+      el.classList.add('tick');
+      el.textContent = str;
+    }
+  }
+
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      setVal(els.d, 0);
+      setVal(els.h, 0);
+      setVal(els.m, 0);
+      setVal(els.s, 0);
+      return;
+    }
+    const dd = Math.floor(diff / 86400000);
+    const hh = Math.floor((diff % 86400000) / 3600000);
+    const mm = Math.floor((diff % 3600000) / 60000);
+    const ss = Math.floor((diff % 60000) / 1000);
+    setVal(els.d, dd);
+    setVal(els.h, hh);
+    setVal(els.m, mm);
+    setVal(els.s, ss);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* ═══ PARTICLE BURST WAYANG (saat flip card) ═══ */
+(function () {
+  const cards = document.querySelectorAll('.flip-card');
+  if (!cards.length) return;
+
+  const CHARS = ['✦', '◆', '✧', '❖', '✶'];
+
+  function burst(x, y) {
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement('div');
+      p.className = 'wayang-burst';
+      p.textContent = CHARS[Math.floor(Math.random() * CHARS.length)];
+      p.style.cssText = `
+        position: fixed;
+        left: ${x}px;
+        top: ${y}px;
+        color: #c9a961;
+        font-size: ${10 + Math.random() * 12}px;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 1;
+        filter: drop-shadow(0 0 8px rgba(201,169,97,0.9));
+        transform: translate(-50%, -50%);
+        transition: all ${0.8 + Math.random() * 0.6}s cubic-bezier(0.16, 1, 0.3, 1);
+      `;
+      document.body.appendChild(p);
+
+      const angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
+      const dist = 60 + Math.random() * 80;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+
+      requestAnimationFrame(() => {
+        p.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${Math.random() * 720 - 360}deg) scale(0.3)`;
+        p.style.opacity = '0';
+      });
+
+      setTimeout(() => p.remove(), 1600);
+    }
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      setTimeout(() => burst(cx, cy), 200);
+    });
+  });
+})();
+
+/* ═══ RUNDOWN REVEAL (auto hide reveal animation jika di luar viewport) ═══ */
+(function () {
+  const items = document.querySelectorAll('.rundown-item, .venue-card');
+  if (!items.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('active');
+    });
+  }, { threshold: 0.15 });
+  items.forEach(el => obs.observe(el));
+})();
+
+/* ═══ LOVE SPIRAL REVEAL ═══ */
+(function () {
+  const items = document.querySelectorAll('.love-item');
+  if (!items.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('active'), i * 100);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -100px 0px' });
+  items.forEach(el => obs.observe(el));
+})();
+
+/* ═══ GALLERY 3D COVERFLOW ═══ */
+/* ═══ GALLERY 3D COVERFLOW ═══ */
+(function () {
+  const stage = document.getElementById('gallery-coverflow');
+  if (!stage) return;
+  const D = window.WEDDING_DATA || {};
+  const photos = (D.gallery && D.gallery.length) ? D.gallery : [];
+  if (!photos.length) return;
+
+  let currentIndex = 0;
+  let items = [];
+  let isAnimating = false;
+
+  function buildDOM() {
+    stage.innerHTML = photos.map((p, i) => `
+      <figure class="cover-item" data-index="${i}">
+        <img src="${p.src}" alt="" loading="lazy">
+        <figcaption>${p.caption || ''}</figcaption>
+      </figure>
+    `).join('');
+    items = Array.from(stage.querySelectorAll('.cover-item'));
+
+    items.forEach((el, i) => {
+      /* Tap: kalau center → lightbox, kalau bukan → geser jadi center */
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (i === currentIndex) {
+          if (typeof window.openLightbox === 'function') window.openLightbox(i);
+        } else {
+          currentIndex = i;
+          layout();
+        }
+      });
+    });
+  }
+
+  function layout() {
+    console.log('🎨 layout() dipanggil, items:', items.length, 'idx:', currentIndex);
+    if (!items.length) return;
+    const total = items.length;
+    items.forEach((el, i) => {
+      let offset = i - currentIndex;
+      if (offset > total / 2) offset -= total;
+      if (offset < -total / 2) offset += total;
+      const abs = Math.abs(offset);
+      const sign = offset < 0 ? -1 : 1;
+      const x = offset * 130;
+      const scale = Math.max(0.55, 1 - abs * 0.18);
+      const rotateY = sign * Math.min(60, abs * 22);
+      const z = -abs * 180;
+      const opacity = Math.max(0.3, 1 - abs * 0.22);
+      const tfm = 'translateX(' + x + 'px) translateZ(' + z + 'px) rotateY(' + rotateY + 'deg) scale(' + scale + ')';
+      el.setAttribute('style', 'transform:' + tfm + ';opacity:' + opacity + ';z-index:' + (100 - abs) + ';position:absolute;');
+      el.classList.toggle('center', offset === 0);
+    });
+    console.log('✅ layout() selesai');
+  }
+  }
+
+  function nav(dir) {
+    if (isAnimating) return;
+    isAnimating = true;
+    currentIndex = (currentIndex + dir + items.length) % items.length;
+    layout();
+    setTimeout(() => { isAnimating = false; }, 400);
+  }
+
+  window.coverflowNav = nav;
+
+  /* Swipe support — pakai closest untuk deteksi */
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let swiped = false;
+
+  stage.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    swiped = false;
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', e => {
+    if (swiped) return;
+    const dx = Math.abs(e.touches[0].clientX - touchStartX);
+    const dy = Math.abs(e.touches[0].clientY - touchStartY);
+    if (dx > 40 && dx > dy) swiped = true;
+  }, { passive: true });
+
+  stage.addEventListener('touchend', e => {
+    if (!swiped) return;
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (diff > 50) nav(-1);
+    else if (diff < -50) nav(1);
+    swiped = false;
+  }, { passive: true });
+
+  /* Keyboard */
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if (lb && lb.classList.contains('active')) return;
+    const section = document.getElementById('galeri');
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    if (rect.top > window.innerHeight || rect.bottom < 0) return;
+    if (e.key === 'ArrowRight') nav(1);
+    if (e.key === 'ArrowLeft') nav(-1);
+  });
+
+  buildDOM();
+  console.log('🎨 buildDOM selesai, items:', items.length);
+  try { layout(); console.log('✅ layout OK (direct)'); } catch(e) { console.error('❌ layout error:', e.message); }
+  setTimeout(() => { try { layout(); console.log('✅ layout OK (timeout)'); } catch(e) {} }, 300);
+  setTimeout(() => { try { layout(); } catch(e) {} }, 1500);
+  window.debugCoverflowLayout = layout;
+})();
+/* ═══ LIGHTBOX ═══ */
+(function () {
+  const D = window.WEDDING_DATA || {};
+  const photos = (D.gallery && D.gallery.length) ? D.gallery : [];
+  if (!photos.length) return;
+
+  let currentIndex = 0;
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-img');
+  const counter = document.getElementById('lb-current');
+  const total = document.getElementById('lb-total');
+  const thumbs = document.getElementById('lb-thumbs');
+  if (!lb || !img) return;
+
+  if (total) total.textContent = photos.length;
+
+  /* Build thumbs */
+  if (thumbs) {
+    thumbs.innerHTML = photos.map((p, i) =>
+      `<div class="lb-thumb" data-index="${i}"><img src="${p.src}" alt=""></div>`
+    ).join('');
+    thumbs.querySelectorAll('.lb-thumb').forEach(t => {
+      t.addEventListener('click', () => {
+        currentIndex = parseInt(t.dataset.index);
+        update();
+      });
+    });
+  }
+
+window.openLightbox = function (i) {
+    currentIndex = (typeof i === 'number' && i >= 0) ? i : 0;
+    update();
+    lb.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeLightbox = function () {
+    lb.classList.remove('active');
+    img.classList.remove('zoomed');
+    document.body.style.overflow = '';
+  };
+
+  window.nextImage = function () {
+    currentIndex = (currentIndex + 1) % photos.length;
+    update();
+  };
+
+  window.prevImage = function () {
+    currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+    update();
+  };
+
+  window.downloadImage = function () {
+    const p = photos[currentIndex];
+    if (!p) return;
+    const a = document.createElement('a');
+    a.href = p.src;
+    a.download = (p.caption || 'foto').replace(/\s+/g, '-').toLowerCase() + '.jpg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('📸 Foto sedang diunduh');
+  };
+
+  window.shareImage = function () {
+    const p = photos[currentIndex];
+    if (!p) return;
+    const fullUrl = window.location.origin + window.location.pathname.replace(/[^\/]*$/, '') + p.src;
+    if (navigator.share) {
+      navigator.share({
+        title: 'Momen Bahagia',
+        text: 'Lihat momen bahagia kami 💎',
+        url: fullUrl
+      }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(fullUrl);
+      showToast('Link foto disalin');
+    }
+  };
+
+  function update() {
+    const p = photos[currentIndex];
+    if (!p) return;
+    img.src = p.src;
+    img.classList.remove('zoomed');
+    if (counter) counter.textContent = currentIndex + 1;
+    thumbs.querySelectorAll('.lb-thumb').forEach((t, i) => {
+      t.classList.toggle('active', i === currentIndex);
+      if (i === currentIndex) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+  }
+
+  /* Click zoom */
+  img.addEventListener('click', () => img.classList.toggle('zoomed'));
+
+  /* Backdrop close */
+  const bd = lb.querySelector('.lightbox-backdrop');
+  if (bd) bd.addEventListener('click', closeLightbox);
+
+  /* Keyboard */
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') nextImage();
+    if (e.key === 'ArrowLeft') prevImage();
+  });
+
+  /* Swipe */
+  let tStart = 0;
+  lb.addEventListener('touchstart', e => { tStart = e.changedTouches[0].screenX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    const diff = tStart - e.changedTouches[0].screenX;
+    if (Math.abs(diff) < 60) return;
+    if (diff > 0) nextImage();
+    else prevImage();
+  }, { passive: true });
+})();
+
+/* ═══ TOAST ═══ */
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  const msgEl = document.getElementById('toast-msg');
+  if (!toast || !msgEl) return;
+  msgEl.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+function copyRekening(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const original = btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML = '<i class="fas fa-check"></i> Berhasil Disalin!';
+    showToast('💎 Berhasil disalin');
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = original;
+    }, 2200);
+  }).catch(() => showToast('Gagal menyalin'));
+}
+function copyHashtag() {
+  const el = document.getElementById('hashtag-text');
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+    showToast('✨ Hashtag disalin');
+  });
+}
+function saveToCalendar() {
+  const D = window.WEDDING_DATA || {};
+  const w = D.wedding || {};
+  const v = D.venue || {};
+  const date = new Date(w.dateISO || '2027-06-20T09:00:00');
+  const start = date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const end = new Date(date.getTime() + 5*60*60*1000).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//ZANA Platinum//ID',
+    'BEGIN:VEVENT',
+    'UID:' + Date.now() + '@zana-platinum',
+    'DTSTAMP:' + start,
+    'DTSTART:' + start,
+    'DTEND:' + end,
+    'SUMMARY:Pernikahan ' + (D.groom && D.groom.name) + ' & ' + (D.bride && D.bride.name),
+    'LOCATION:' + (v.name || ''),
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'wedding.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('📅 Disimpan ke kalender');
+}
+
+/* ═══ CONSOLE SIGNATURE ═══ */
+console.log(
+  '%c👑 ZANA PLATINUM %c Adat Jawa by ZANA ',
+  'background:linear-gradient(135deg,#8b6f2a,#c9a961,#f4e4c1,#c9a961,#8b6f2a);color:#050205;font-family:Cinzel,serif;font-size:13px;font-weight:700;padding:8px 16px;border-radius:4px 0 0 4px;letter-spacing:3px;',
+  'background:#050205;color:#c9a961;font-family:Cinzel,serif;font-size:13px;font-weight:700;padding:8px 16px;border-radius:0 4px 4px 0;letter-spacing:3px;border:1px solid #c9a961;'
+);
+
+/* ═══ MELATI FALLING (partikel gold) ═══ */
+function startMelati() {
+  const chars = ['✦', '◆', '✧', '❖'];
+  setInterval(() => {
+    const p = document.createElement('div');
+    p.className = 'melati';
+    p.textContent = chars[Math.floor(Math.random() * chars.length)];
+    p.style.left = (Math.random() * 100) + 'vw';
+    p.style.fontSize = (8 + Math.random() * 8) + 'px';
+    p.style.animationDuration = (8 + Math.random() * 4) + 's';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 13000);
+  }, 900);
+}

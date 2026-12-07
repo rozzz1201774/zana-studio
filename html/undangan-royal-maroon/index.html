@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a0f12">
+<meta name="description" content="Undangan Pernikahan Andi & Sinta — 15 Maret 2026">
+<title>The Royal Wedding of Andi & Sinta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" class="preloader">
+  <div class="preloader-inner">
+    <svg class="preloader-ring" viewBox="0 0 120 120">
+      <defs>
+        <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c9a26a"/>
+          <stop offset="50%" stop-color="#f4d58d"/>
+          <stop offset="100%" stop-color="#8b6f3a"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldRing)" stroke-width="1" opacity="0.3"/>
+      <circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldRing)" stroke-width="2" stroke-dasharray="339.29" stroke-dashoffset="339.29" class="preloader-progress-ring"/>
+    </svg>
+    <div class="preloader-monogram">
+      <span data-bind="groomInitial">A</span>
+      <em>&amp;</em>
+      <span data-bind="brideInitial">S</span>
+    </div>
+    <div class="preloader-bar"><span id="preloader-progress"></span></div>
+    <p class="preloader-text" data-bind="preloaderName">The Royal Wedding</p>
+    <p class="preloader-sub" data-bind="wedding.dateShort">15 · 03 · 2026</p>
+  </div>
+</div>
+
+<!-- ============ AUDIO ============ -->
+<audio id="bg-music" loop preload="auto">
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ============ VINYL MUSIC ============ -->
+<button id="music-btn" class="vinyl-btn" onclick="toggleMusic()" aria-label="Toggle Music">
+  <div class="vinyl">
+    <div class="vinyl-grooves"></div>
+    <div class="vinyl-label"><i id="music-icon" class="fas fa-music"></i></div>
+  </div>
+</button>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="scroll-progress"><span id="scroll-progress-bar"></span></div>
+
+<!-- ============ SIDE NAV ============ -->
+<nav class="side-nav">
+  <a href="#hero" data-section="hero" class="side-dot active"><span>Beranda</span></a>
+  <a href="#bismillah" data-section="bismillah" class="side-dot"><span>Bismillah</span></a>
+  <a href="#mempelai" data-section="mempelai" class="side-dot"><span>Mempelai</span></a>
+  <a href="#acara" data-section="acara" class="side-dot"><span>Acara</span></a>
+  <a href="#countdown" data-section="countdown" class="side-dot"><span>Hitung Hari</span></a>
+  <a href="#kisah" data-section="kisah" class="side-dot"><span>Kisah</span></a>
+  <a href="#galeri" data-section="galeri" class="side-dot"><span>Galeri</span></a>
+  <a href="#ucapan" data-section="ucapan" class="side-dot"><span>Ucapan</span></a>
+  <a href="#gift" data-section="gift" class="side-dot"><span>Kado</span></a>
+  <a href="#doa" data-section="doa" class="side-dot"><span>Doa</span></a>
+</nav>
+
+<!-- ============ COVER — WAX SEAL + UNROLL ============ -->
+<div id="welcome-cover" class="welcome-cover">
+  <div class="cover-bg-layer">
+    <img src="foto-pasangan.jpg" alt="" class="cover-bg-img">
+    <div class="cover-bg-overlay"></div>
+    <div class="cover-vignette"></div>
+  </div>
+
+  <canvas id="gold-particles" class="gold-particles"></canvas>
+
+  <div class="cover-ornament tl"></div>
+  <div class="cover-ornament tr"></div>
+  <div class="cover-ornament bl"></div>
+  <div class="cover-ornament br"></div>
+
+  <div class="cover-stage" id="cover-stage">
+    <div class="cover-paper" id="cover-paper">
+      <div class="paper-top-edge">
+        <svg viewBox="0 0 400 30" preserveAspectRatio="none">
+          <path d="M0,30 Q50,0 100,15 T200,15 T300,15 T400,30 L400,0 L0,0 Z" fill="#fdf8f3"/>
+        </svg>
+      </div>
+      <div class="paper-content">
+        <p class="cover-eyebrow" data-bind="wedding.coverEyebrow">The Royal Wedding Of</p>
+        <h1 class="cover-title">
+          <span class="cover-name" data-bind="groom.name">Andi</span>
+          <em class="cover-amp">&amp;</em>
+          <span class="cover-name" data-bind="bride.name">Sinta</span>
+        </h1>
+        <div class="cover-divider">
+          <span class="divider-line"></span>
+          <i class="fas fa-crown"></i>
+          <span class="divider-line"></span>
+        </div>
+        <p class="cover-date" data-bind="wedding.dateDisplay">Sabtu, 15 Maret 2026</p>
+        <div class="cover-guest">
+          <p class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <h3 id="cover-guest-name">Tamu Undangan</h3>
+          <small>*) Mohon maaf apabila ada kesalahan penulisan nama/gelar</small>
+        </div>
+        <button class="open-btn" onclick="openInvitation()">
+          <i class="fas fa-envelope-open-text"></i>
+          <span>Buka Undangan</span>
+        </button>
+      </div>
+      <div class="paper-bottom-edge">
+        <svg viewBox="0 0 400 30" preserveAspectRatio="none">
+          <path d="M0,0 Q50,30 100,15 T200,15 T300,15 T400,0 L400,30 L0,30 Z" fill="#fdf8f3"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="wax-seal" id="wax-seal" onclick="breakSeal()">
+      <div class="seal-outer">
+        <svg viewBox="0 0 140 140" class="seal-svg">
+          <defs>
+            <radialGradient id="waxGrad" cx="50%" cy="40%">
+              <stop offset="0%" stop-color="#a8232f"/>
+              <stop offset="35%" stop-color="#7a1520"/>
+              <stop offset="70%" stop-color="#5a0e18"/>
+              <stop offset="100%" stop-color="#2a0508"/>
+            </radialGradient>
+            <radialGradient id="waxHighlight" cx="35%" cy="30%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.4)"/>
+              <stop offset="50%" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="70" cy="70" r="62" fill="url(#waxGrad)"/>
+          <circle cx="70" cy="70" r="62" fill="url(#waxHighlight)"/>
+          <circle cx="70" cy="70" r="56" fill="none" stroke="#c9a26a" stroke-width="1" opacity="0.7"/>
+          <circle cx="70" cy="70" r="52" fill="none" stroke="#c9a26a" stroke-width="0.5" opacity="0.5"/>
+          <circle cx="70" cy="70" r="48" fill="none" stroke="#c9a26a" stroke-width="0.3" opacity="0.4" stroke-dasharray="2 3"/>
+          <path d="M50 82 L50 62 L60 70 L70 54 L80 70 L90 62 L90 82 Z" fill="#c9a26a" opacity="0.95"/>
+          <text x="70" y="98" text-anchor="middle" fill="#e8d5b7" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="3" data-bind="svgInitials">A &amp; S</text>
+        </svg>
+        <div class="seal-shine"></div>
+      </div>
+      <p class="seal-hint">
+        <i class="fas fa-hand-pointer"></i>
+        <span>Sentuh segel untuk membuka</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero-full" id="hero">
+  <img src="bg-hero.jpg" alt="" class="hero-bg-img" id="hero-bg">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-ornament top-left"></div>
+  <div class="hero-ornament top-right"></div>
+  <div class="hero-ornament bottom-left"></div>
+  <div class="hero-ornament bottom-right"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow hero-anim" data-bind="wedding.coverEyebrow">The Royal Wedding Of</p>
+    <h1 class="hero-title hero-anim">
+      <span data-bind="groom.name">Andi</span>
+      <em>&amp;</em>
+      <span data-bind="bride.name">Sinta</span>
+    </h1>
+    <div class="hero-divider hero-anim">
+      <span></span>
+      <i class="fas fa-crown"></i>
+      <span></span>
+    </div>
+    <p class="hero-date hero-anim"><i class="far fa-calendar-alt"></i> <span data-bind="wedding.dateDisplay">Sabtu, 15 Maret 2026</span></p>
+    <a href="#bismillah" class="hero-scroll hero-anim">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </div>
+</section>
+
+<!-- ============ BISMILLAH ============ -->
+<section id="bismillah" class="section-bismillah reveal-on-scroll">
+  <div class="arabesque-ornament top"></div>
+  <div class="section-inner">
+    <p class="arabic reveal-item">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <p class="bismillah-text reveal-item">
+      "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+    </p>
+    <span class="bismillah-ref reveal-item">— QS. Ar-Rum : 21 —</span>
+  </div>
+  <div class="arabesque-ornament bottom"></div>
+</section>
+
+<main id="main-content">
+
+<!-- ============ MEMPELAI ============ -->
+<section id="mempelai" class="section section-mempelai reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">The Bride &amp; Groom</span>
+    <h2 class="section-title reveal-item">Mempelai</h2>
+    <p class="section-desc reveal-item">
+      Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, insyaaAllah kami akan menyelenggarakan acara pernikahan:
+    </p>
+
+    <div class="mempelai-wrap">
+      <article class="mempelai-block reveal-item">
+        <div class="mempelai-photo-frame">
+          <img src="pria.jpg" alt="Mempelai Pria">
+          <div class="photo-ring-outer"></div>
+          <div class="photo-ring-inner"></div>
+          <div class="photo-crown"><i class="fas fa-crown"></i></div>
+        </div>
+        <h3 class="mempelai-name" data-bind="groom.fullName">Andi Pratama</h3>
+        <p class="mempelai-label">Putra Pertama dari</p>
+        <p class="mempelai-parents">Bapak Surya &amp; Ibu Dewi</p>
+        <a href="#" class="mempelai-social" aria-label="Instagram Mempelai Pria">
+          <i class="fab fa-instagram"></i>
+          <span data-bind="groom.instagram">@andipratama</span>
+        </a>
+      </article>
+
+      <div class="mempelai-center reveal-item">
+        <div class="ampersand-wrap">
+          <span class="amp-line"></span>
+          <span class="amp-symbol">&amp;</span>
+          <span class="amp-line"></span>
+        </div>
+      </div>
+
+      <article class="mempelai-block reveal-item">
+        <div class="mempelai-photo-frame">
+          <img src="wanita.jpg" alt="Mempelai Wanita">
+          <div class="photo-ring-outer"></div>
+          <div class="photo-ring-inner"></div>
+          <div class="photo-crown"><i class="fas fa-crown"></i></div>
+        </div>
+        <h3 class="mempelai-name" data-bind="bride.fullName">Sinta Maharani</h3>
+        <p class="mempelai-label">Putri Kedua dari</p>
+        <p class="mempelai-parents">Bapak Hadi &amp; Ibu Rina</p>
+        <a href="#" class="mempelai-social" aria-label="Instagram Mempelai Wanita">
+          <i class="fab fa-instagram"></i>
+          <span data-bind="bride.instagram">@sintamaharani</span>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACARA ============ -->
+<section id="acara" class="section section-acara reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Save The Date</span>
+    <h2 class="section-title reveal-item">Rangkaian Acara</h2>
+    <p class="section-desc reveal-item">Merupakan suatu kehormatan apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+
+    <div class="event-timeline" data-list="rundown">
+      <div class="event-timeline-line"></div>
+
+      <div class="event-timeline-item reveal-item">
+        <div class="event-tl-marker"><i class="fas fa-ring"></i></div>
+        <div class="event-tl-card">
+          <span class="event-tl-badge">Akad Nikah</span>
+          <h3 data-bind="wedding.dateDisplay">Sabtu, 15 Maret 2026</h3>
+          <p class="event-tl-time"><i class="far fa-clock"></i> <span data-bind="venue.akad.time">09.00 WIB — Selesai</span></p>
+          <p class="event-tl-loc">
+            <i class="fas fa-map-marker-alt"></i><br>
+            Gedung Graha Wisata, Jl. Raya TMII<br>
+            <span data-bind="venue.address">Ceger, Cipayung, Jakarta Timur</span>
+          </p>
+          <a href="https://maps.google.com/?q=Graha+Wisata+TMII+Jakarta" data-bind-href="venue.mapsUrl" target="_blank" rel="noopener" class="event-tl-btn">
+            <i class="fas fa-map-marked-alt"></i> Lihat Lokasi
+          </a>
+        </div>
+      </div>
+
+      <div class="event-timeline-item reveal-item">
+        <div class="event-tl-marker"><i class="fas fa-glass-cheers"></i></div>
+        <div class="event-tl-card">
+          <span class="event-tl-badge">Resepsi</span>
+          <h3 data-bind="wedding.dateDisplay">Sabtu, 15 Maret 2026</h3>
+          <p class="event-tl-time"><i class="far fa-clock"></i> <span data-bind="venue.resepsi.time">10.00 WIB — Selesai</span></p>
+          <p class="event-tl-loc">
+            <i class="fas fa-map-marker-alt"></i><br>
+            Gedung Graha Wisata, Jl. Raya TMII<br>
+            <span data-bind="venue.address">Ceger, Cipayung, Jakarta Timur</span>
+          </p>
+          <a href="https://maps.google.com/?q=Graha+Wisata+TMII+Jakarta" data-bind-href="venue.mapsUrl" target="_blank" rel="noopener" class="event-tl-btn">
+            <i class="fas fa-map-marked-alt"></i> Lihat Lokasi
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="saveToCalendar()" class="btn-calendar reveal-item">
+      <i class="far fa-calendar-plus"></i> Simpan ke Kalender
+    </button>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section id="countdown" class="section-countdown reveal-on-scroll">
+  <div class="countdown-ornament top"></div>
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Menghitung Hari</span>
+    <h2 class="section-title reveal-item">Menuju Hari Bahagia</h2>
+    <p class="section-desc reveal-item">InsyaaAllah kami akan menikah dalam:</p>
+    <div class="flip-countdown reveal-item">
+      <div class="flip-box"><div class="flip-inner"><span id="days">00</span><small>Hari</small></div></div>
+      <div class="flip-sep">:</div>
+      <div class="flip-box"><div class="flip-inner"><span id="hours">00</span><small>Jam</small></div></div>
+      <div class="flip-sep">:</div>
+      <div class="flip-box"><div class="flip-inner"><span id="minutes">00</span><small>Menit</small></div></div>
+      <div class="flip-sep">:</div>
+      <div class="flip-box"><div class="flip-inner"><span id="seconds">00</span><small>Detik</small></div></div>
+    </div>
+  </div>
+  <div class="countdown-ornament bottom"></div>
+</section>
+
+<!-- ============ KISAH CINTA ============ -->
+<section id="kisah" class="section section-love reveal-on-scroll">
+  <div class="floating-hearts">
+    <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+  </div>
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Our Journey</span>
+    <h2 class="section-title reveal-item">Kisah Cinta Kami</h2>
+    <p class="section-desc reveal-item">Setiap kisah punya jalan yang indah untuk dikenang.</p>
+  </div>
+  <div class="love-timeline" data-list="loveStory">
+    <div class="love-line"></div>
+
+    <div class="love-item left">
+      <div class="love-dot"><i class="fas fa-seedling"></i></div>
+      <div class="love-card">
+        <span class="love-year">2018</span>
+        <h3>Awal Bertemu</h3>
+        <p>Kami dipertemukan di sebuah acara kampus. Obrolan singkat tentang kopi dan buku, ternyata jadi awal dari segalanya.</p>
+      </div>
+    </div>
+
+    <div class="love-item right">
+      <div class="love-dot"><i class="fas fa-comments"></i></div>
+      <div class="love-card">
+        <span class="love-year">2019</span>
+        <h3>Mulai Dekat</h3>
+        <p>Pesan singkat berubah jadi percakapan panjang. Kami mulai saling mengenal lebih dalam—kebiasaan, mimpi, dan ketakutan.</p>
+      </div>
+    </div>
+
+    <div class="love-item left">
+      <div class="love-dot"><i class="fas fa-mountain"></i></div>
+      <div class="love-card">
+        <span class="love-year">2020</span>
+        <h3>Ujian Jarak</h3>
+        <p>Waktu memisahkan kami sementara—kuliah, kerja, dan pandemi. Tapi komunikasi tetap terjaga, setiap hari tanpa terlewat.</p>
+      </div>
+    </div>
+
+    <div class="love-item right">
+      <div class="love-dot"><i class="fas fa-heart"></i></div>
+      <div class="love-card">
+        <span class="love-year">2021</span>
+        <h3>Memutuskan Bersama</h3>
+        <p>Setelah tiga tahun saling mengenal, kami memutuskan untuk serius. Bukan sekadar pacaran—tapi menuju sesuatu yang lebih sakral.</p>
+      </div>
+    </div>
+
+    <div class="love-item left">
+      <div class="love-dot"><i class="fas fa-ring"></i></div>
+      <div class="love-card">
+        <span class="love-year">2025</span>
+        <h3>Lamaran</h3>
+        <p>Di depan keluarga besar, dengan restu kedua orang tua, aku melamar dia. Alhamdulillah, jawabannya adalah "iya".</p>
+      </div>
+    </div>
+
+    <div class="love-item right">
+      <div class="love-dot"><i class="fas fa-mosque"></i></div>
+      <div class="love-card">
+        <span class="love-year">2026</span>
+        <h3>Menuju Halal</h3>
+        <p>Bismillah. Kami melangkah ke jenjang berikutnya, memohon doa restu dari semua yang kami cintai.</p>
+      </div>
+    </div>
+
+    <div class="love-closing">
+      <div class="love-quote-icon"><i class="fas fa-quote-left"></i></div>
+      <p>Semoga Allah menjadikan pernikahan kami sebagai pernikahan yang <em>sakinah, mawaddah, wa rahmah</em>—penuh keberkahan sampai akhir.</p>
+      <div class="love-signature"><span data-bind="coupleSignature">— Andi &amp; Sinta —</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERI ============ -->
+<section id="galeri" class="section section-galeri reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Our Moments</span>
+    <h2 class="section-title reveal-item">Galeri Foto</h2>
+    <p class="section-desc reveal-item">Momen kebahagiaan kami dalam bingkai kenangan.</p>
+  </div>
+
+  <div class="gallery-grid" id="gallery-grid" data-list="gallery">
+    <figure class="gallery-item tall reveal-item" data-index="0">
+      <img src="gallery-1.jpg" alt="Momen 1" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-icon"><i class="fas fa-expand"></i></div>
+        <span class="gallery-label">Momen 01</span>
+      </div>
+      <div class="gallery-shine"></div>
+    </figure>
+    <figure class="gallery-item reveal-item" data-index="1">
+      <img src="gallery-2.jpg" alt="Momen 2" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-icon"><i class="fas fa-expand"></i></div>
+        <span class="gallery-label">Momen 02</span>
+      </div>
+      <div class="gallery-shine"></div>
+    </figure>
+    <figure class="gallery-item reveal-item" data-index="2">
+      <img src="gallery-3.jpg" alt="Momen 3" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-icon"><i class="fas fa-expand"></i></div>
+        <span class="gallery-label">Momen 03</span>
+      </div>
+      <div class="gallery-shine"></div>
+    </figure>
+    <figure class="gallery-item tall reveal-item" data-index="3">
+      <img src="gallery-4.jpg" alt="Momen 4" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-icon"><i class="fas fa-expand"></i></div>
+        <span class="gallery-label">Momen 04</span>
+      </div>
+      <div class="gallery-shine"></div>
+    </figure>
+    <figure class="gallery-item reveal-item" data-index="4">
+      <img src="gallery-5.jpg" alt="Momen 5" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-icon"><i class="fas fa-expand"></i></div>
+        <span class="gallery-label">Momen 05</span>
+      </div>
+      <div class="gallery-shine"></div>
+    </figure>
+    <figure class="gallery-item reveal-item" data-index="5">
+      <img src="gallery-6.jpg" alt="Momen 6" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-icon"><i class="fas fa-expand"></i></div>
+        <span class="gallery-label">Momen 06</span>
+      </div>
+      <div class="gallery-shine"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ RSVP + UCAPAN ============ -->
+<section id="ucapan" class="section section-ucapan reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">RSVP &amp; Doa</span>
+    <h2 class="section-title reveal-item">Ucapan &amp; Doa</h2>
+    <p class="section-desc reveal-item">Berikan doa terbaik dan konfirmasi kehadiran Anda.</p>
+
+    <div class="guest-stats reveal-item">
+      <div class="stat-box"><span id="stat-hadir">0</span><small>Hadir</small></div>
+      <div class="stat-box"><span id="stat-tidak">0</span><small>Tidak Hadir</small></div>
+      <div class="stat-box"><span id="stat-ragu">0</span><small>Ragu</small></div>
+    </div>
+
+    <form id="guest-form" class="guest-form reveal-item" onsubmit="submitGuest(event)">
+      <div class="form-row">
+        <label>Nama Lengkap</label>
+        <input type="text" id="g-name" placeholder="Masukkan nama lengkap" required maxlength="50">
+      </div>
+      <div class="form-row">
+        <label>Konfirmasi Kehadiran</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="attendance" value="hadir" required><span><i class="fas fa-check"></i> Hadir</span></label>
+          <label class="radio-item"><input type="radio" name="attendance" value="tidak-hadir"><span><i class="fas fa-times"></i> Tidak Hadir</span></label>
+          <label class="radio-item"><input type="radio" name="attendance" value="ragu"><span><i class="far fa-meh"></i> Ragu</span></label>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Ucapan &amp; Doa</label>
+        <textarea id="g-message" rows="3" placeholder="Tuliskan ucapan terbaik..." required maxlength="500"></textarea>
+        <small class="char-count"><span id="char-count">0</span>/500</small>
+      </div>
+      <button type="submit" class="btn-submit" id="btn-submit-guest">
+        <i class="fas fa-paper-plane"></i> Kirim Ucapan
+      </button>
+    </form>
+
+    <div class="guest-list-wrap reveal-item">
+      <h3 class="guest-list-title"><i class="fas fa-comments"></i> Ucapan Terbaru</h3>
+      <div id="guest-list" class="guest-list">
+        <div class="guest-loading"><i class="fas fa-circle-notch fa-spin"></i> Memuat ucapan...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GIFT ============ -->
+<section id="gift" class="section section-gift reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Wedding Gift</span>
+    <h2 class="section-title reveal-item">Kado Digital</h2>
+    <p class="section-desc reveal-item">Tanpa mengurangi rasa hormat, bagi Anda yang ingin memberikan tanda kasih untuk mempelai, dapat melalui:</p>
+
+    <div class="gift-cards" data-list="banks">
+    <div class="gift-card reveal-item">
+      <div class="gift-card-header"><span>BANK BCA</span><i class="fas fa-credit-card"></i></div>
+      <div class="gift-chip"></div>
+      <p class="gift-number" id="rek-bca">1234567890</p>
+      <p class="gift-owner" data-bind="gift.banks[0].owner">a.n. Andi Pratama</p>
+      <button class="btn-copy" onclick="copyRekening('1234567890', this)">
+        <i class="far fa-copy"></i> <span>Salin No. Rekening</span>
+      </button>
+    </div>
+
+    <div class="gift-card reveal-item">
+      <div class="gift-card-header"><span>BANK MANDIRI</span><i class="fas fa-credit-card"></i></div>
+      <div class="gift-chip"></div>
+      <p class="gift-number" id="rek-mandiri">9876543210</p>
+      <p class="gift-owner" data-bind="gift.banks[1].owner">a.n. Sinta Maharani</p>
+      <button class="btn-copy" onclick="copyRekening('9876543210', this)">
+        <i class="far fa-copy"></i> <span>Salin No. Rekening</span>
+      </button>
+    </div>
+    </div>
+
+    <div class="gift-address reveal-item">
+      <h4><i class="fas fa-gift"></i> Kirim Kado</h4>
+      <p>Penerima: <b data-bind="gift.address.receiver">Andi Pratama</b></p>
+      <p>Gedung Graha Wisata, Jl. Raya TMII<br><span data-bind="venue.address">Ceger, Cipayung, Jakarta Timur</span></p>
+      <button class="btn-copy" onclick="copyRekening('Gedung Graha Wisata, Jl. Raya TMII, <span data-bind="venue.address">Ceger, Cipayung, Jakarta Timur</span>', this)">
+        <i class="far fa-copy"></i> <span>Salin Alamat</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOA ============ -->
+<section id="doa" class="section section-doa reveal-on-scroll">
+  <div class="section-inner">
+    <span class="badge-mini reveal-item">Doa &amp; Adab</span>
+    <h2 class="section-title reveal-item">Doa untuk Mempelai</h2>
+
+    <div class="doa-card reveal-item">
+      <p class="arabic">بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِى خَيْرٍ</p>
+      <p class="doa-latin">Barakallahu laka wa baraka 'alaika wa jama'a bainakuma fii khair</p>
+      <p class="doa-arti">"Mudah-mudahan Allah memberkahi engkau dalam segala hal (yang baik) dan mempersatukan kamu berdua dalam kebaikan."</p>
+    </div>
+
+    <h3 class="adab-title reveal-item">Adab Menghadiri Walimah</h3>
+    <div class="adab-grid" data-list="adab">
+      <div class="adab-item reveal-item"><i class="fas fa-hands-praying"></i><p>Memberikan doa restu terbaik kepada kedua mempelai</p></div>
+      <div class="adab-item reveal-item"><i class="fas fa-user-tie"></i><p>Menggunakan pakaian yang sopan dan menutup aurat</p></div>
+      <div class="adab-item reveal-item"><i class="fas fa-mosque"></i><p>Memperhatikan waktu shalat dan tidak meninggalkan shalat wajib</p></div>
+      <div class="adab-item reveal-item"><i class="fas fa-utensils"></i><p>Memperhatikan adab makan-minum: duduk, tangan kanan, baca bismillah</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="section-closing reveal-on-scroll">
+  <div class="section-inner">
+    <p class="arabic reveal-item">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+    <h2 class="closing-title reveal-item">Terima Kasih</h2>
+    <p class="closing-desc reveal-item">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu. Atas kehadiran serta doanya, kami ucapkan terima kasih.</p>
+    <p class="closing-sign reveal-item">Sampai jumpa di hari bahagia kami,</p>
+    <h3 class="closing-couple reveal-item" data-bind="coupleSignature">Andi &amp; Sinta</h3>
+    <div class="share-section reveal-item">
+      <p>Bagikan undangan ini:</p>
+      <div class="share-buttons">
+        <button onclick="shareWhatsApp()" class="share-btn wa"><i class="fab fa-whatsapp"></i></button>
+        <button onclick="copyLink(this)" class="share-btn cp"><i class="fas fa-link"></i></button>
+        <button onclick="shareNative()" class="share-btn ns"><i class="fas fa-share-alt"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================== -->
+<!-- ═══════════ WEDDING HASHTAG ═══════════ -->
+<!-- ==================================================== -->
+<!-- ==================================================== -->
+<!-- ═══════════ LIVE STREAMING ═══════════ -->
+<!-- ==================================================== -->
+<!-- ==================================================== -->
+<!-- ═══════════ DRESS CODE ═══════════ -->
+<!-- ==================================================== -->
+<!-- ==================================================== -->
+<!-- ═══════════ ANNIVERSARY COUNTER (hidden) ═══════════ -->
+<!-- ==================================================== -->
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <p>ZANA Studio</p>
+  <small>© 2027 — Royal Maroon Edition</small>
+</footer>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav">
+  <a href="#hero" class="bn-item active"><i class="fas fa-home"></i></a>
+  <a href="#mempelai" class="bn-item"><i class="fas fa-heart"></i></a>
+  <a href="#acara" class="bn-item"><i class="fas fa-calendar-alt"></i></a>
+  <a href="#kisah" class="bn-item"><i class="fas fa-scroll"></i></a>
+  <a href="#galeri" class="bn-item"><i class="fas fa-images"></i></a>
+  <a href="#ucapan" class="bn-item"><i class="fas fa-comment-dots"></i></a>
+  <a href="#gift" class="bn-item"><i class="fas fa-gift"></i></a>
+</nav>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox" class="lightbox">
+  <div class="lightbox-backdrop"></div>
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Close"><i class="fas fa-times"></i></button>
+  <div class="lb-counter">
+    <span id="lb-current">1</span>
+    <span class="lb-divider">/</span>
+    <span id="lb-total">6</span>
+  </div>
+  <button class="lb-nav lb-prev" onclick="prevImage()" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+  <button class="lb-nav lb-next" onclick="nextImage()" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  <div class="lb-stage">
+    <img id="lightbox-img" class="lb-image" src="" alt="Preview">
+    <div class="lb-loader"><i class="fas fa-circle-notch fa-spin"></i></div>
+  </div>
+  <div class="lb-actions">
+    <button onclick="downloadImage()" aria-label="Download"><i class="fas fa-download"></i></button>
+    <button onclick="shareImage()" aria-label="Share"><i class="fas fa-share-alt"></i></button>
+  </div>
+  <div class="lb-thumbs" id="lb-thumbs"></div>
+  <div class="lb-hint">Tap gambar untuk zoom • Geser untuk navigasi</div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="toast"><span id="toast-msg"></span></div>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="firebase.js"></script>
+<script src="data.js?v=100"></script>
+<script src="engine.js?v=100"></script>
+<script src="script.js"></script>
+<script src="countdown-fix.js?v=6"></script>
+<script src="debug-overlay.js"></script>
+</body>
+</html>

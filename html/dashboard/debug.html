@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐛 Debug Dashboard — ZANA</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#0a0a0f;
+  color:#f0f0f0;
+  font-family:'Courier New',monospace;
+  font-size:13px;
+  padding:12px;
+  line-height:1.5;
+}
+h1 {
+  font-size:14px;
+  color:#5fd8a8;
+  margin-bottom:12px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(95,216,168,0.3);
+  letter-spacing:1px;
+}
+.section {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(95,216,168,0.2);
+  border-radius:8px;
+  padding:12px;
+  margin-bottom:12px;
+}
+.section-title {
+  font-size:11px;
+  color:#5fd8a8;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:10px;
+  font-weight:bold;
+}
+.check {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:6px 0;
+  font-size:12px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.check:last-child { border:none; }
+.check-icon {
+  flex-shrink:0;
+  width:20px;
+  font-size:14px;
+}
+.check-icon.ok { color:#4ade80; }
+.check-icon.fail { color:#ef4444; }
+.check-icon.warn { color:#f59e0b; }
+.check-label {
+  flex:1;
+  word-break:break-word;
+}
+.check-value {
+  color:#888;
+  font-size:11px;
+  margin-top:2px;
+  word-break:break-all;
+}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:10px 16px;
+  background:linear-gradient(135deg, #5fd8a8, #2d7a5a);
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  margin-right:6px;
+  margin-bottom:6px;
+  transition:all 0.2s;
+}
+.btn:hover { transform:translateY(-2px); }
+.btn-rose { background:linear-gradient(135deg, #c4667a, #8b2842); }
+.btn-ghost {
+  background:rgba(95,216,168,0.15);
+  border:1px solid rgba(95,216,168,0.4);
+  color:#5fd8a8;
+}
+.btn-danger { background:linear-gradient(135deg, #ef4444, #b91c1c); }
+.log {
+  background:#000;
+  border:1px solid rgba(95,216,168,0.2);
+  border-radius:6px;
+  padding:10px;
+  font-size:11px;
+  max-height:400px;
+  overflow-y:auto;
+  white-space:pre-wrap;
+  word-break:break-all;
+  line-height:1.6;
+}
+.log-entry {
+  padding:3px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.log-entry .time {
+  color:#555;
+  margin-right:6px;
+}
+.log-entry.info { color:#5fd8a8; }
+.log-entry.error { color:#ef4444; }
+.log-entry.warn { color:#f59e0b; }
+.log-entry.success { color:#4ade80; font-weight:bold; }
+.log-entry.data { color:#a0e8c8; }
+.iframe-wrap {
+  position:relative;
+  width:100%;
+  height:500px;
+  border:2px solid rgba(95,216,168,0.4);
+  border-radius:8px;
+  overflow:hidden;
+  background:#000;
+  margin-bottom:12px;
+}
+iframe {
+  width:100%;
+  height:100%;
+  border:none;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+.stat {
+  background:rgba(95,216,168,0.1);
+  border:1px solid rgba(95,216,168,0.3);
+  border-radius:6px;
+  padding:8px;
+  text-align:center;
+}
+.stat-num {
+  font-size:18px;
+  font-weight:bold;
+  color:#5fd8a8;
+}
+.stat-label {
+  font-size:9px;
+  color:#888;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+pre {
+  background:#000;
+  border:1px solid rgba(95,216,168,0.2);
+  border-radius:6px;
+  padding:10px;
+  font-size:11px;
+  overflow-x:auto;
+  color:#a0e8c8;
+}
+</style>
+</head>
+<body>
+
+<h1>🐛 DEBUG DASHBOARD — ZANA</h1>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num" id="statChecks">0</div>
+    <div class="stat-label">Cek</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statOk" style="color:#4ade80;">0</div>
+    <div class="stat-label">OK</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statFail" style="color:#ef4444;">0</div>
+    <div class="stat-label">Fail</div>
+  </div>
+</div>
+
+<!-- DIAGNOSTIC -->
+<div class="section">
+  <div class="section-title">🔍 Diagnostic (langsung di parent)</div>
+  <div id="diagnosticWrap">
+    <div class="check"><div class="check-icon">⏳</div><div class="check-label">Menjalankan diagnostic di parent window...</div></div>
+  </div>
+  <div style="margin-top:12px;">
+    <button class="btn" onclick="runDiagnostic()">🔄 Ulangi</button>
+    <button class="btn btn-ghost" onclick="copyLog()">📋 Copy Log</button>
+  </div>
+</div>
+
+<!-- IFRAME: DASHBOARD PREVIEW -->
+<div class="section">
+  <div class="section-title">📱 Dashboard Preview (Live Iframe)</div>
+  <div class="iframe-wrap">
+    <iframe id="dashFrame" src="/dashboard/?v=debug"></iframe>
+  </div>
+  <div style="margin-top:8px;">
+    <button class="btn" onclick="reloadIframe()">🔄 Reload Iframe</button>
+    <button class="btn btn-ghost" onclick="inspectIframe()">🔍 Inspect Iframe DOM</button>
+    <button class="btn btn-ghost" onclick="testToolkitInIframe()">📚 Test Toolkit di Iframe</button>
+  </div>
+</div>
+
+<!-- IFRAME DIAGNOSTIC RESULT -->
+<div class="section">
+  <div class="section-title">📊 Iframe DOM Analysis</div>
+  <div id="iframeResult">
+    <div style="color:#888;font-style:italic;font-size:11px;">Klik tombol "Inspect Iframe DOM" dulu</div>
+  </div>
+</div>
+
+<!-- LOG -->
+<div class="section">
+  <div class="section-title">📜 Log</div>
+  <div class="log" id="logBox"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var debugLog = [];
+  var checkStats = { total: 0, ok: 0, fail: 0 };
+
+  function log(level, msg, data){
+    var time = new Date().toLocaleTimeString('id-ID', { hour12: false });
+    debugLog.push({ time: time, level: level, msg: msg, data: data });
+    var el = document.createElement('div');
+    el.className = 'log-entry ' + level;
+    var text = '[' + time + '] ' + msg;
+    if (data !== undefined){
+      text += ' → ' + (typeof data === 'object' ? JSON.stringify(data) : data);
+    }
+    el.textContent = text;
+    var box = document.getElementById('logBox');
+    if (box){ box.appendChild(el); box.scrollTop = box.scrollHeight; }
+  }
+
+  function check(label, fn, level){
+    level = level || 'critical';
+    checkStats.total++;
+    var result = false, detail = '';
+    try {
+      var r = fn();
+      if (r === true){ result = true; detail = 'OK'; }
+      else if (typeof r === 'string'){ result = true; detail = r; }
+      else if (r === false || r === null || r === undefined){ result = false; detail = 'Gagal'; }
+      else { result = true; detail = String(r); }
+    } catch(e){
+      result = false; detail = 'Error: ' + e.message;
+    }
+    if (result) checkStats.ok++;
+    else checkStats.fail++;
+
+    var wrap = document.getElementById('diagnosticWrap');
+    if (wrap.querySelector('.check:only-child') && wrap.querySelector('.check:only-child').querySelector('div[style]')){
+      // placeholder
+    }
+    var icon = result ? '✅' : (level === 'warn' ? '⚠️' : '❌');
+    var cls = result ? 'ok' : (level === 'warn' ? 'warn' : 'fail');
+    var html = '<div class="check">' +
+      '<div class="check-icon ' + cls + '">' + icon + '</div>' +
+      '<div class="check-label">' + label +
+        '<div class="check-value">' + detail + '</div>' +
+      '</div>' +
+    '</div>';
+    wrap.insertAdjacentHTML('beforeend', html);
+    log(result ? 'success' : (level === 'warn' ? 'warn' : 'error'),
+        (result ? '✅' : '❌') + ' ' + label,
+        result ? 'OK' : detail);
+    return result;
+  }
+
+  function updateStats(){
+    document.getElementById('statChecks').textContent = checkStats.total;
+    document.getElementById('statOk').textContent = checkStats.ok;
+    document.getElementById('statFail').textContent = checkStats.fail;
+  }
+
+  window.runDiagnostic = function(){
+    checkStats = { total: 0, ok: 0, fail: 0 };
+    document.getElementById('diagnosticWrap').innerHTML = '';
+    log('info', '═══ DIAGNOSTIC START (PARENT) ═══');
+
+    // Cek frame load
+    var iframe = document.getElementById('dashFrame');
+    check('Iframe element exists', function(){ return iframe ? 'Found' : false; });
+
+    // Cek contentWindow (same origin?)
+    check('Iframe contentWindow accessible', function(){
+      try {
+        var w = iframe.contentWindow;
+        if (!w) return false;
+        var d = w.document;
+        return d ? 'Accessible (same origin)' : false;
+      } catch(e){
+        return 'Error: ' + e.message;
+      }
+    });
+
+    // Cek element dashboard di iframe
+    check('dashboard: #app element', function(){
+      try {
+        var el = iframe.contentDocument.getElementById('app');
+        return el ? 'Found (' + el.children.length + ' children)' : 'NOT FOUND';
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    check('dashboard: #toolkitView element', function(){
+      try {
+        var el = iframe.contentDocument.getElementById('toolkitView');
+        if (!el) return 'NOT FOUND';
+        return 'Found | display=' + el.style.display + ' | children=' + el.children.length;
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    check('dashboard: #btnToolkit button', function(){
+      try {
+        var el = iframe.contentDocument.getElementById('btnToolkit');
+        return el ? 'Found | onclick=' + (el.onclick ? 'wired' : 'NOT wired') : 'NOT FOUND';
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    check('dashboard: #listView element', function(){
+      try {
+        var el = iframe.contentDocument.getElementById('listView');
+        return el ? 'Found | display=' + (el.style.display || 'default') : 'NOT FOUND';
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    check('dashboard: #landingView element', function(){
+      try {
+        var el = iframe.contentDocument.getElementById('landingView');
+        return el ? 'Found | display=' + el.style.display : 'NOT FOUND';
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    check('dashboard: openToolkit function', function(){
+      try {
+        var w = iframe.contentWindow;
+        return typeof w.openToolkit === 'function' ? 'DEFINED' : 'NOT DEFINED';
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    check('dashboard: switchToolkitTab function', function(){
+      try {
+        var w = iframe.contentWindow;
+        return typeof w.switchToolkitTab === 'function' ? 'DEFINED' : 'NOT DEFINED';
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    check('dashboard: .tk-tabs element', function(){
+      try {
+        var el = iframe.contentDocument.querySelector('.tk-tabs');
+        return el ? 'Found' : 'NOT FOUND';
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    check('dashboard: .tk-panel-katalog element', function(){
+      try {
+        var el = iframe.contentDocument.getElementById('tk-panel-katalog');
+        return el ? 'Found | class=' + el.className : 'NOT FOUND';
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    check('dashboard: CSS .tk loaded', function(){
+      try {
+        var el = iframe.contentDocument.querySelector('.tk');
+        if (!el) return 'Element not found';
+        var style = iframe.contentWindow.getComputedStyle(el);
+        return 'padding=' + style.padding + ' | max-width=' + style.maxWidth;
+      } catch(e){ return 'Error: ' + e.message; }
+    }, 'warn');
+
+    updateStats();
+    log('info', '═══ DIAGNOSTIC COMPLETE ═══');
+  };
+
+  window.reloadIframe = function(){
+    document.getElementById('dashFrame').src = '/dashboard/?v=' + Date.now();
+    log('info', '🔄 Iframe reloaded');
+  };
+
+  window.inspectIframe = function(){
+    log('info', '🔍 Inspecting iframe DOM...');
+    var result = '';
+    try {
+      var doc = document.getElementById('dashFrame').contentDocument;
+      var win = document.getElementById('dashFrame').contentWindow;
+
+      // Cek 4 view utama
+      ['listView', 'formView', 'landingView', 'toolkitView'].forEach(function(id){
+        var el = doc.getElementById(id);
+        var status = el ? ('display=' + (el.style.display || 'default')) : 'NOT FOUND';
+        result += '• #' + id + ': ' + status + '\n';
+      });
+
+      result += '\n';
+
+      // Cek toolkit children
+      var tk = doc.getElementById('toolkitView');
+      if (tk){
+        result += '📚 toolkitView children: ' + tk.children.length + '\n';
+        for (var i = 0; i < tk.children.length; i++){
+          var c = tk.children[i];
+          result += '   [' + i + '] ' + c.tagName + '.' + (c.className || '-') + ' | id=' + (c.id || '-') + '\n';
+        }
+      }
+
+      result += '\n';
+
+      // Cek JS functions
+      result += '⚙️ JS Functions:\n';
+      ['openToolkit', 'closeToolkit', 'switchToolkitTab', 'copyToolkit', 'showApp'].forEach(function(fn){
+        result += '   ' + fn + '(): ' + (typeof win[fn]) + '\n';
+      });
+
+    } catch(e){
+      result = '❌ Error: ' + e.message;
+    }
+
+    document.getElementById('iframeResult').innerHTML = '<pre>' + escapeHtml(result) + '</pre>';
+    log('data', 'Iframe inspected');
+  };
+
+  window.testToolkitInIframe = function(){
+    log('info', '📚 Testing openToolkit() in iframe...');
+    try {
+      var win = document.getElementById('dashFrame').contentWindow;
+      if (typeof win.openToolkit !== 'function'){
+        log('error', '❌ openToolkit is not defined in iframe');
+        return;
+      }
+      win.openToolkit();
+      log('success', '✅ openToolkit() called successfully');
+
+      // Cek hasil setelah 500ms
+      setTimeout(function(){
+        try {
+          var tk = win.document.getElementById('toolkitView');
+          var stat = 'display=' + tk.style.display +
+                     ' | children=' + tk.children.length +
+                     ' | offsetHeight=' + tk.offsetHeight;
+          log('data', 'After openToolkit: ' + stat);
+        } catch(e){
+          log('error', 'Cek after: ' + e.message);
+        }
+      }, 500);
+    } catch(e){
+      log('error', '❌ Error: ' + e.message);
+    }
+  };
+
+  window.copyLog = function(){
+    var text = debugLog.map(function(e){
+      var line = '[' + e.time + '][' + e.level.toUpperCase() + '] ' + e.msg;
+      if (e.data !== undefined){
+        line += ' → ' + (typeof e.data === 'object' ? JSON.stringify(e.data) : e.data);
+      }
+      return line;
+    }).join('\n');
+    if (navigator.clipboard){
+      navigator.clipboard.writeText(text).then(function(){
+        log('success', '✅ Log copied!');
+      });
+    }
+  };
+
+  function escapeHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // ═══ INIT ═══
+  window.addEventListener('load', function(){
+    log('info', '🐛 Debug page loaded');
+    setTimeout(runDiagnostic, 1500);  // tunggu iframe load
+  });
+
+})();
+</script>
+
+</body>
+</html>

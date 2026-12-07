@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐛 Debug Scanner — QR Check-In</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#0a0a0f;
+  color:#f0f0f0;
+  font-family:'Courier New',monospace;
+  font-size:13px;
+  padding:12px;
+  line-height:1.5;
+}
+h1 {
+  font-size:14px;
+  color:#5fd8a8;
+  margin-bottom:12px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(95,216,168,0.3);
+  letter-spacing:1px;
+}
+.section {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(95,216,168,0.2);
+  border-radius:8px;
+  padding:12px;
+  margin-bottom:12px;
+}
+.section-title {
+  font-size:11px;
+  color:#5fd8a8;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:8px;
+  font-weight:bold;
+}
+.check {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:6px 0;
+  font-size:12px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.check:last-child { border:none; }
+.check-icon {
+  flex-shrink:0;
+  width:20px;
+  font-size:14px;
+}
+.check-icon.ok { color:#4ade80; }
+.check-icon.fail { color:#ef4444; }
+.check-icon.warn { color:#f59e0b; }
+.check-label {
+  flex:1;
+  word-break:break-word;
+}
+.check-value {
+  color:#888;
+  font-size:11px;
+  margin-top:2px;
+}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  background:linear-gradient(135deg, #5fd8a8, #2d7a5a);
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  margin-right:6px;
+  margin-bottom:6px;
+}
+.btn-ghost {
+  background:rgba(95,216,168,0.15);
+  border:1px solid rgba(95,216,168,0.4);
+  color:#5fd8a8;
+}
+.btn-danger {
+  background:linear-gradient(135deg, #ef4444, #b91c1c);
+}
+.log {
+  background:#000;
+  border:1px solid rgba(95,216,168,0.2);
+  border-radius:6px;
+  padding:10px;
+  font-size:11px;
+  max-height:300px;
+  overflow-y:auto;
+  white-space:pre-wrap;
+  word-break:break-all;
+  line-height:1.6;
+}
+.log-entry {
+  padding:3px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.log-entry .time {
+  color:#555;
+  margin-right:6px;
+}
+.log-entry.info { color:#5fd8a8; }
+.log-entry.error { color:#ef4444; }
+.log-entry.warn { color:#f59e0b; }
+.log-entry.success { color:#4ade80; font-weight:bold; }
+.log-entry.data { color:#a0e8c8; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+.stat {
+  background:rgba(95,216,168,0.1);
+  border:1px solid rgba(95,216,168,0.3);
+  border-radius:6px;
+  padding:8px;
+  text-align:center;
+}
+.stat-num {
+  font-size:18px;
+  font-weight:bold;
+  color:#5fd8a8;
+}
+.stat-label {
+  font-size:9px;
+  color:#888;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.iframe-wrap {
+  position:relative;
+  width:100%;
+  height:400px;
+  border:2px solid rgba(95,216,168,0.4);
+  border-radius:8px;
+  overflow:hidden;
+  background:#000;
+}
+iframe {
+  width:100%;
+  height:100%;
+  border:none;
+}
+.hidden { display:none; }
+</style>
+</head>
+<body>
+
+<h1>🐛 DEBUG SCANNER — QR Check-In</h1>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num" id="statChecks">0</div>
+    <div class="stat-label">Cek</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statOk" style="color:#4ade80;">0</div>
+    <div class="stat-label">OK</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statFail" style="color:#ef4444;">0</div>
+    <div class="stat-label">Fail</div>
+  </div>
+</div>
+
+<!-- DIAGNOSTIC -->
+<div class="section">
+  <div class="section-title">🔍 Diagnostic</div>
+  <div id="diagnosticWrap">
+    <div class="check"><div class="check-icon">⏳</div><div class="check-label">Menjalankan...</div></div>
+  </div>
+  <div style="margin-top:12px;">
+    <button class="btn" onclick="runDiagnostic()">🔄 Ulangi Cek</button>
+    <button class="btn btn-ghost" onclick="copyLog()">📋 Copy Log</button>
+  </div>
+</div>
+
+<!-- ACTIONS -->
+<div class="section">
+  <div class="section-title">⚡ Test Actions</div>
+  <button class="btn btn-ghost" onclick="testManualToken()">🧪 Test Token Manual</button>
+  <button class="btn btn-ghost" onclick="testFirebaseWrite()">🔥 Test Firebase Write</button>
+  <button class="btn btn-ghost" onclick="testFirebaseRead()">📖 Test Firebase Read</button>
+  <button class="btn btn-ghost" onclick="openScanner()">📱 Buka Scanner</button>
+  <button class="btn btn-danger" onclick="clearLog()">🗑️ Clear Log</button>
+</div>
+
+<!-- IFRAME -->
+<div class="section">
+  <div class="section-title">📱 Scanner Preview (Live)</div>
+  <div class="iframe-wrap">
+    <iframe id="scanFrame" src="about:blank"></iframe>
+  </div>
+  <div style="margin-top:8px;">
+    <button class="btn" onclick="loadScanner()">📱 Load Scanner</button>
+    <button class="btn btn-ghost" onclick="reloadScanner()">🔄 Reload</button>
+  </div>
+</div>
+
+<!-- LOG -->
+<div class="section">
+  <div class="section-title">📜 Console Log</div>
+  <div class="log" id="logBox"></div>
+</div>
+
+<!-- FIREBASE LIB -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="firebase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+
+<script>
+(function(){
+  'use strict';
+
+  var SLUG = 'undangan-adat-jawa';
+  var BASE_URL = 'https://hbw.my.id/undangan-adat-jawa/';
+  var SCANNER_URL = BASE_URL + 'scan.html';
+  var debugLog = [];
+
+  /* ═══ LOG SYSTEM ═══ */
+  function log(level, msg, data){
+    var time = new Date().toLocaleTimeString('id-ID', { hour12: false });
+    var entry = { time: time, level: level, msg: msg, data: data };
+
+    debugLog.push(entry);
+
+    var el = document.createElement('div');
+    el.className = 'log-entry ' + level;
+    var text = '[' + time + '] ' + msg;
+    if (data !== undefined){
+      text += ' → ' + (typeof data === 'object' ? JSON.stringify(data) : data);
+    }
+    el.textContent = text;
+
+    var box = document.getElementById('logBox');
+    if (box){
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+    }
+  }
+
+  window.clearLog = function(){
+    debugLog = [];
+    document.getElementById('logBox').innerHTML = '';
+    log('info', 'Log cleared');
+  };
+
+  window.copyLog = function(){
+    var text = debugLog.map(function(e){
+      var line = '[' + e.time + '][' + e.level.toUpperCase() + '] ' + e.msg;
+      if (e.data !== undefined){
+        line += ' → ' + (typeof e.data === 'object' ? JSON.stringify(e.data) : e.data);
+      }
+      return line;
+    }).join('\n');
+
+    if (navigator.clipboard){
+      navigator.clipboard.writeText(text).then(function(){
+        log('success', '✅ Log copied to clipboard!');
+      }).catch(function(){
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  };
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    log('success', '✅ Log copied (fallback)');
+  }
+
+  /* ═══ DIAGNOSTIC ═══ */
+  var checkStats = { total: 0, ok: 0, fail: 0 };
+
+  function check(label, fn, level){
+    level = level || 'critical';
+    checkStats.total++;
+
+    var result = false;
+    var detail = '';
+
+    try {
+      var r = fn();
+      if (r === true){
+        result = true;
+        detail = 'OK';
+      } else if (typeof r === 'string'){
+        result = true;
+        detail = r;
+      } else if (r === false || r === null || r === undefined){
+        result = false;
+        detail = 'Gagal';
+      } else {
+        result = true;
+        detail = String(r);
+      }
+    } catch(e){
+      result = false;
+      detail = 'Error: ' + e.message;
+    }
+
+    if (result) checkStats.ok++;
+    else if (level === 'critical') checkStats.fail++;
+    else checkStats.fail++;
+
+    var wrap = document.getElementById('diagnosticWrap');
+
+    // Remove placeholder
+    if (wrap.querySelector('.check:only-child')) wrap.innerHTML = '';
+
+    var icon = result ? '✅' : (level === 'warn' ? '⚠️' : '❌');
+    var cls = result ? 'ok' : (level === 'warn' ? 'warn' : 'fail');
+
+    var html = '<div class="check">' +
+      '<div class="check-icon ' + cls + '">' + icon + '</div>' +
+      '<div class="check-label">' + label +
+        '<div class="check-value">' + detail + '</div>' +
+      '</div>' +
+    '</div>';
+
+    wrap.insertAdjacentHTML('beforeend', html);
+
+    log(result ? 'success' : (level === 'warn' ? 'warn' : 'error'),
+        (result ? '✅' : '❌') + ' ' + label,
+        result ? 'OK' : detail);
+
+    return result;
+  }
+
+  window.runDiagnostic = function(){
+    checkStats = { total: 0, ok: 0, fail: 0 };
+    document.getElementById('diagnosticWrap').innerHTML = '';
+
+    log('info', '═══ DIAGNOSTIC START ═══');
+
+    /* 1. HTTPS check */
+    check('Protocol HTTPS', function(){
+      return location.protocol === 'https:' ? 'Secure (' + location.protocol + ')' : false;
+    });
+
+    /* 2. Firebase loaded */
+    check('Firebase SDK loaded', function(){
+      return typeof firebase !== 'undefined' ? 'v' + (firebase.SDK_VERSION || '?') : false;
+    });
+
+    /* 3. window.db */
+    check('window.db (database)', function(){
+      return window.db ? 'Ready' : false;
+    });
+
+    /* 4. db.ref available */
+    check('db.ref() function', function(){
+      return window.db && typeof window.db.ref === 'function' ? 'Available' : false;
+    });
+
+    /* 5. QRCode library */
+    check('QRCode library', function(){
+      return typeof QRCode !== 'undefined' ? 'v' + (QRCode.VERSION || '1.x') : false;
+    });
+
+    /* 6. Html5Qrcode library */
+    check('Html5Qrcode library', function(){
+      return typeof Html5Qrcode !== 'undefined' ? 'Loaded' : false;
+    }, 'warn');
+
+    /* 7. navigator.mediaDevices */
+    check('navigator.mediaDevices', function(){
+      return navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function'
+        ? 'Available' : false;
+    }, 'warn');
+
+    /* 8. getUserMedia permission */
+    check('Camera permission state', function(){
+      if (!navigator.permissions || !navigator.permissions.query){
+        return 'Query not supported (skip)';
+      }
+      // Async check — fire and forget, will update via log
+      navigator.permissions.query({ name: 'camera' }).then(function(p){
+        log('data', '🎥 Camera permission state: ' + p.state);
+      }).catch(function(){});
+      return 'Checking... (see log below)';
+    }, 'warn');
+
+    /* 9. LocalStorage */
+    check('localStorage access', function(){
+      try {
+        localStorage.setItem('_test', '1');
+        localStorage.removeItem('_test');
+        return 'Writable';
+      } catch(e){
+        return false;
+      }
+    }, 'warn');
+
+    /* 10. Network (fetch) */
+    check('Network connectivity', function(){
+      return navigator.onLine ? 'Online' : false;
+    });
+
+    /* 11. Firebase DB URL accessible */
+    check('Firebase DB URL (async)', function(){
+      var url = 'https://undangan-web-acbb8-default-rtdb.asia-southeast1.firebasedatabase.app/.json?shallow=true';
+      fetch(url).then(function(r){
+        if (r.ok){
+          log('success', '✅ Firebase REST API reachable');
+        } else {
+          log('error', '❌ Firebase REST API: HTTP ' + r.status);
+        }
+      }).catch(function(e){
+        log('error', '❌ Firebase REST API: ' + e.message);
+      });
+      return 'Checking... (see log)';
+    }, 'warn');
+
+    /* 12. File scan.html accessible */
+    check('scan.html accessible', function(){
+      fetch(SCANNER_URL, { method: 'HEAD' })
+        .then(function(r){
+          if (r.ok){
+            log('success', '✅ scan.html: HTTP ' + r.status);
+          } else {
+            log('error', '❌ scan.html: HTTP ' + r.status);
+          }
+        }).catch(function(e){
+          log('error', '❌ scan.html fetch: ' + e.message);
+        });
+      return 'Checking... (see log)';
+    }, 'warn');
+
+    /* 13. Test QR generation */
+    check('QR Code generation', function(){
+      try {
+        var testDiv = document.createElement('div');
+        testDiv.style.display = 'none';
+        document.body.appendChild(testDiv);
+        new QRCode(testDiv, { text: 'test', width: 50, height: 50 });
+        document.body.removeChild(testDiv);
+        return 'Works';
+      } catch(e){
+        return 'Error: ' + e.message;
+      }
+    });
+
+    /* 14. Test QR parse (JSON) */
+    check('QR parse (JSON format)', function(){
+      try {
+        var data = JSON.parse('{"n":"Test","t":"ZNA-ABCD1234"}');
+        return data.n && data.t ? 'Works: ' + data.n : 'Invalid JSON';
+      } catch(e){
+        return 'Parse error';
+      }
+    });
+
+    /* 15. Checkcheckin_logs path format */
+    check('Firebase path format', function(){
+      return 'checkin_logs_' + SLUG;
+    });
+
+    setTimeout(function(){
+      updateStats();
+      log('info', '═══ DIAGNOSTIC COMPLETE ═══');
+    }, 1500);
+  };
+
+  function updateStats(){
+    document.getElementById('statChecks').textContent = checkStats.total;
+    document.getElementById('statOk').textContent = checkStats.ok;
+    document.getElementById('statFail').textContent = checkStats.fail;
+  }
+
+  /* ═══ TEST ACTIONS ═══ */
+  window.testManualToken = function(){
+    log('info', '🧪 Test manual token: ZNA-DEBUG99');
+
+    if (!window.db){
+      log('error', '❌ window.db not available');
+      return;
+    }
+
+    var tokenPath = 'checkin_logs_' + SLUG + '/ZNA-DEBUG99';
+
+    log('data', 'Writing to: ' + tokenPath);
+
+    window.db.ref(tokenPath).set({
+      nama: 'Debug Test ' + Date.now(),
+      token: 'ZNA-DEBUG99',
+      timestamp: Date.now(),
+      device: 'DebugDevice',
+      slug: SLUG
+    }).then(function(){
+      log('success', '✅ Firebase write SUCCESS');
+    }).catch(function(e){
+      log('error', '❌ Firebase write FAILED: ' + e.message);
+    });
+  };
+
+  window.testFirebaseWrite = function(){
+    log('info', '🔥 Testing Firebase write...');
+
+    if (!window.db){
+      log('error', '❌ window.db not available');
+      return;
+    }
+
+    var testPath = 'checkin_logs_' + SLUG + '/__debug_' + Date.now();
+
+    window.db.ref(testPath).set({
+      test: true,
+      ts: Date.now()
+    }).then(function(){
+      log('success', '✅ Write OK: ' + testPath);
+      // Cleanup
+      return window.db.ref(testPath).remove();
+    }).then(function(){
+      log('success', '✅ Cleanup OK');
+    }).catch(function(e){
+      log('error', '❌ Write failed: ' + e.message);
+    });
+  };
+
+  window.testFirebaseRead = function(){
+    log('info', '📖 Reading from Firebase...');
+
+    if (!window.db){
+      log('error', '❌ window.db not available');
+      return;
+    }
+
+    var path = 'checkin_logs_' + SLUG;
+
+    window.db.ref(path).once('value').then(function(snap){
+      var data = snap.val();
+      var count = data ? Object.keys(data).length : 0;
+      log('success', '✅ Read OK: ' + count + ' entries');
+      log('data', 'Data:', data);
+    }).catch(function(e){
+      log('error', '❌ Read failed: ' + e.message);
+    });
+  };
+
+  window.openScanner = function(){
+    window.open(SCANNER_URL + '?debug=1', '_blank');
+    log('info', '📱 Opened scanner in new tab');
+  };
+
+  window.loadScanner = function(){
+    document.getElementById('scanFrame').src = SCANNER_URL + '?debug=1&t=' + Date.now();
+    log('info', '📱 Scanner loaded in iframe');
+  };
+
+  window.reloadScanner = function(){
+    var frame = document.getElementById('scanFrame');
+    frame.src = 'about:blank';
+    setTimeout(function(){
+      frame.src = SCANNER_URL + '?debug=1&t=' + Date.now();
+      log('info', '🔄 Scanner reloaded');
+    }, 100);
+  };
+
+  /* ═══ INIT ═══ */
+  window.addEventListener('load', function(){
+    log('info', '🐛 Debug page loaded');
+    log('data', 'URL: ' + location.href);
+    log('data', 'User Agent: ' + navigator.userAgent);
+    runDiagnostic();
+  });
+
+})();
+</script>
+
+</body>
+</html>
